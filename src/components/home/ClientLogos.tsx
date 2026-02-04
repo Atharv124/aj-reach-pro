@@ -59,7 +59,7 @@ export function ClientLogos() {
               <img
                 src={client.logo}
                 alt={`${client.name} logo`}
-                className="max-h-16 max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-110"
               />
             </motion.div>
           ))}
