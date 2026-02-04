@@ -1,0 +1,96 @@
+import { motion } from 'framer-motion';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useCountUp } from '@/hooks/useCountUp';
+import { Calendar, Layers, Users } from 'lucide-react';
+
+const metrics = [
+  {
+    icon: Calendar,
+    value: 20,
+    suffix: '+',
+    label: 'Years of Experience',
+  },
+  {
+    icon: Layers,
+    value: 100,
+    suffix: 'M+',
+    label: 'Leaflets Distributed',
+  },
+  {
+    icon: Users,
+    value: 250,
+    suffix: '+',
+    label: 'Valued Clients',
+  },
+];
+
+function MetricCard({
+  icon: Icon,
+  value,
+  suffix,
+  label,
+  isInView,
+  delay,
+}: {
+  icon: React.ElementType;
+  value: number;
+  suffix: string;
+  label: string;
+  isInView: boolean;
+  delay: number;
+}) {
+  const count = useCountUp({ end: value, enabled: isInView, duration: 2000 });
+
+  return (
+    <motion.div
+      className="text-center p-8 rounded-2xl bg-card border border-border shadow-soft"
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+      transition={{ duration: 0.6, delay }}
+    >
+      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+        <Icon className="w-8 h-8 text-primary" />
+      </div>
+      <div className="text-4xl sm:text-5xl font-bold text-foreground mb-2">
+        {count}
+        <span className="text-primary">{suffix}</span>
+      </div>
+      <p className="text-muted-foreground font-medium">{label}</p>
+    </motion.div>
+  );
+}
+
+export function TrustMetrics() {
+  const { ref, isInView } = useScrollAnimation();
+
+  return (
+    <section ref={ref} className="py-20 bg-surface">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+            Why Businesses Trust A&J Distribution
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Decades of reliable service, millions of successful deliveries, and hundreds of satisfied clients.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          {metrics.map((metric, index) => (
+            <MetricCard
+              key={metric.label}
+              {...metric}
+              isInView={isInView}
+              delay={index * 0.15}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
