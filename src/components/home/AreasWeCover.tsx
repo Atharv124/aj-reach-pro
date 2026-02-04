@@ -37,18 +37,18 @@ export function AreasWeCover() {
           </p>
         </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-w-4xl mx-auto">
           {areas.map((area, index) => (
             <motion.div
               key={area}
-              className="group flex items-center gap-2 px-5 py-3 rounded-full bg-background border border-border hover:border-primary hover:bg-accent/50 transition-all duration-300 cursor-pointer"
+              className="group flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-background border border-border hover:border-primary hover:bg-accent/50 transition-all duration-300 cursor-pointer"
               initial={{ opacity: 0, scale: 0.8, y: 20 }}
               animate={isInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.8, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ scale: 1.05 }}
             >
-              <MapPin className="w-4 h-4 text-primary" />
-              <span className="font-medium text-foreground group-hover:text-primary transition-colors">
+              <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+              <span className="font-medium text-foreground group-hover:text-primary transition-colors text-sm">
                 {area}
               </span>
             </motion.div>
