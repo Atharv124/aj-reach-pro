@@ -4,6 +4,9 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { BrandValueStrip } from '@/components/home/BrandValueStrip';
 import { TrustMetrics } from '@/components/home/TrustMetrics';
 import { ClientLogos } from '@/components/home/ClientLogos';
+import { DesignServices } from '@/components/home/DesignServices';
+import { PrintingServices } from '@/components/home/PrintingServices';
+import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { CoreServices } from '@/components/home/CoreServices';
 import { AboutSection } from '@/components/home/AboutSection';
@@ -19,6 +22,9 @@ const Index = () => {
         <BrandValueStrip />
         <TrustMetrics />
         <ClientLogos />
+        <DesignServices />
+        <PrintingServices />
+        <LeafletDistributionSection />
         <AreasWeCover />
         <CoreServices />
         <AboutSection />
