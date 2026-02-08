@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Send } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -27,11 +27,6 @@ const contactInfo = [
     icon: MapPin,
     title: 'Address',
     details: ['Blackburn, Lancashire', 'BB2 3RY, UK'],
-  },
-  {
-    icon: Clock,
-    title: 'Business Hours',
-    details: ['Mon - Fri: 9am - 6pm', 'Sat: 10am - 4pm'],
   },
 ];
 
