@@ -61,10 +61,16 @@ export function PrintingServices() {
             </ul>
 
             <Link to="/contact">
-              <Button size="lg" className="text-lg px-8 shadow-elevated">
-                Get a Free Quote
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+              <motion.div 
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.98 }}
+                className="inline-block"
+              >
+                <Button size="lg" className="text-lg px-8 shadow-elevated">
+                  Get a Free Quote
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </motion.div>
             </Link>
           </motion.div>
 

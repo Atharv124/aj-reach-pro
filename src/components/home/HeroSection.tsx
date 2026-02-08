@@ -98,17 +98,21 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <Button size="lg" className="text-lg px-8 py-6 shadow-elevated">
-              Get a Free Quote
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg px-8 py-6"
-            >
-              View Services
-            </Button>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+              <Button size="lg" className="text-lg px-8 py-6 shadow-elevated">
+                Get a Free Quote
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                size="lg"
+                variant="outline"
+                className="text-lg px-8 py-6"
+              >
+                View Services
+              </Button>
+            </motion.div>
           </motion.div>
         </div>
       </div>
