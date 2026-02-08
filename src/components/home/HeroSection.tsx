@@ -4,7 +4,7 @@ import { MapPin, ArrowRight } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-surface via-background to-accent/30">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-primary/10 via-accent/40 to-primary/5">
       {/* Background decorations */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Abstract map pattern */}
