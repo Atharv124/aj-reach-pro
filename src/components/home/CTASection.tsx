@@ -45,7 +45,7 @@ export function CTASection() {
             <Button
               size="lg"
               variant="outline"
-              className="text-lg px-8 py-6 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+              className="text-lg px-8 py-6 border-white/50 text-white bg-white/10 hover:bg-white/20"
             >
               <Phone className="w-5 h-5 mr-2" />
               07473 444003

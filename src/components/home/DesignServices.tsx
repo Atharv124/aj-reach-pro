@@ -56,26 +56,28 @@ export function DesignServices() {
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              className="group relative p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-300 text-center"
+              className="group relative p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-300 text-center flex flex-col items-center"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -5 }}
             >
-              <div className="w-14 h-14 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
                 <service.icon className="w-7 h-7 text-primary" />
               </div>
               <h3 className="text-xl font-bold text-foreground mb-4">
                 {service.title}
               </h3>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setSelectedService(service)}
-                className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-              >
-                See Examples
-              </Button>
+              <div className="mt-auto">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelectedService(service)}
+                  className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                >
+                  See Examples
+                </Button>
+              </div>
             </motion.div>
           ))}
         </div>
