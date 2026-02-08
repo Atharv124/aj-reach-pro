@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Phone, Mail, MapPin, Send } from 'lucide-react';
 import { useState } from 'react';
-import { useToast } from '@/hooks/use-toast';
 
 const contactInfo = [
   {
@@ -61,25 +60,42 @@ function ContactHero() {
   );
 }
 
+const WHATSAPP_NUMBER = '447473444003';
+
 function ContactForm() {
   const { ref, isInView } = useScrollAnimation();
-  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const phone = formData.get('phone') as string;
+    const email = formData.get('email') as string;
+    const service = formData.get('service') as string;
+    const message = formData.get('message') as string;
 
-    toast({
-      title: 'Message sent!',
-      description: "We'll get back to you within 24 hours.",
-    });
+    // Build WhatsApp message
+    const whatsappMessage = `
+*New Enquiry from Website*
 
+*Name:* ${name}
+*Phone:* ${phone || 'Not provided'}
+*Email:* ${email}
+*Service Required:* ${service}
+
+*Message:*
+${message}
+    `.trim();
+
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    
+    // Open WhatsApp with the pre-filled message
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
+    
     setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
   };
 
   return (
