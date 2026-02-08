@@ -1,20 +1,22 @@
+import { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Palette, Printer, Package, Sparkles, CreditCard, FileText, Image, Calendar, Share2, Gift } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const designServices = [
-  { icon: Sparkles, title: 'Business Logo & Branding', description: 'Complete brand identity design' },
-  { icon: CreditCard, title: 'Business Cards', description: 'Professional card designs' },
-  { icon: FileText, title: 'Flyers & Brochures', description: 'Eye-catching promotional materials' },
-  { icon: Image, title: 'Posters & Banners', description: 'Large format designs' },
-  { icon: Calendar, title: 'Menu Design', description: 'Restaurant & café menus' },
-  { icon: Share2, title: 'Social Media Creatives', description: 'Digital marketing assets' },
-  { icon: Gift, title: 'Event & Promotional Design', description: 'Special occasion materials' },
-  { icon: Package, title: 'Packaging Design', description: 'Product packaging solutions' },
+  { icon: Sparkles, title: 'Business Logo & Branding', image: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80' },
+  { icon: CreditCard, title: 'Business Cards', image: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80' },
+  { icon: FileText, title: 'Flyers & Brochures', image: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80' },
+  { icon: Image, title: 'Posters & Banners', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80' },
+  { icon: Calendar, title: 'Menu Design', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80' },
+  { icon: Share2, title: 'Social Media Creatives', image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80' },
+  { icon: Gift, title: 'Event & Promotional Design', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80' },
+  { icon: Package, title: 'Packaging Design', image: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80' },
 ];
 
 const printFeatures = [
@@ -56,9 +58,6 @@ function PrintingHero() {
             <Button size="lg" className="text-lg px-8" asChild>
               <Link to="/contact">Get a Free Quote</Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8" asChild>
-              <Link to="/pricing">View Pricing</Link>
-            </Button>
           </div>
         </motion.div>
       </div>
@@ -68,6 +67,7 @@ function PrintingHero() {
 
 function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
+  const [selectedService, setSelectedService] = useState<typeof designServices[0] | null>(null);
 
   return (
     <section ref={ref} className="py-20 bg-background">
@@ -90,7 +90,7 @@ function DesignServices() {
           {designServices.map((service, index) => (
             <motion.div
               key={service.title}
-              className="bg-card rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-soft transition-all duration-300 group cursor-pointer"
+              className="bg-card rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-soft transition-all duration-300 group flex flex-col items-center text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
@@ -99,16 +99,49 @@ function DesignServices() {
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                 <service.icon className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-1">
+              <h3 className="text-lg font-semibold text-foreground mb-4">
                 {service.title}
               </h3>
-              <p className="text-sm text-muted-foreground">
-                {service.description}
-              </p>
+              <div className="mt-auto">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelectedService(service)}
+                  className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                >
+                  See Examples
+                </Button>
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
+
+      {/* Example Image Modal */}
+      <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
+        <DialogContent className="max-w-3xl p-0 overflow-hidden">
+          <DialogTitle className="sr-only">
+            {selectedService?.title} Example
+          </DialogTitle>
+          {selectedService && (
+            <div className="relative">
+              <div className="p-6 border-b border-border">
+                <h3 className="text-xl font-bold text-foreground flex items-center gap-3">
+                  <selectedService.icon className="w-6 h-6 text-primary" />
+                  {selectedService.title}
+                </h3>
+              </div>
+              <div className="p-6">
+                <img
+                  src={selectedService.image}
+                  alt={`${selectedService.title} example`}
+                  className="w-full h-auto rounded-lg object-cover max-h-[500px]"
+                />
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
