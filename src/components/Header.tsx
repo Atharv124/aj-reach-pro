@@ -9,7 +9,6 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Leaflet Distribution', href: '/distribution' },
   { label: 'Printing & Design', href: '/printing' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },
 ];
 
