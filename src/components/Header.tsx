@@ -7,8 +7,8 @@ import { Link, useLocation } from 'react-router-dom';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Leaflet Distribution', href: '/distribution' },
   { label: 'Printing & Design', href: '/printing' },
+  { label: 'Leaflet Distribution', href: '/distribution' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -8,7 +8,6 @@ import { DesignServices } from '@/components/home/DesignServices';
 import { PrintingServices } from '@/components/home/PrintingServices';
 import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
-import { CoreServices } from '@/components/home/CoreServices';
 import { AboutSection } from '@/components/home/AboutSection';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { CTASection } from '@/components/home/CTASection';
@@ -26,7 +25,6 @@ const Index = () => {
         <PrintingServices />
         <LeafletDistributionSection />
         <AreasWeCover />
-        <CoreServices />
         <AboutSection />
         <HowItWorks />
         <CTASection />
