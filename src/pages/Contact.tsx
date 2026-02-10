@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Phone, Mail, MapPin, Send } from 'lucide-react';
 import { useState } from 'react';
+import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 
 const contactInfo = [
   {
@@ -31,10 +32,8 @@ const contactInfo = [
 
 function ContactHero() {
   return (
-    <section className="relative pt-32 pb-16 bg-gradient-to-b from-primary/5 to-background overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
-      </div>
+    <section className="relative pt-32 pb-16 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
+      <VioletHeroBackground showWaves={false} compact />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
@@ -43,18 +42,24 @@ function ContactHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
             <Send className="w-4 h-4" />
             Get In Touch
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
             Let's Plan Your{' '}
-            <span className="text-primary">Leaflet Campaign</span>
+            <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Leaflet Campaign</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers.
           </p>
         </motion.div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 60" className="w-full h-auto fill-background" preserveAspectRatio="none">
+          <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" />
+        </svg>
       </div>
     </section>
   );
@@ -77,7 +82,6 @@ function ContactForm() {
     const service = formData.get('service') as string;
     const message = formData.get('message') as string;
 
-    // Build WhatsApp message
     const whatsappMessage = `
 *New Enquiry from Website*
 
@@ -91,10 +95,7 @@ ${message}
     `.trim();
 
     const encodedMessage = encodeURIComponent(whatsappMessage);
-    
-    // Open WhatsApp with the pre-filled message
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
-    
     setIsSubmitting(false);
   };
 
@@ -121,7 +122,7 @@ ${message}
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center flex-shrink-0">
                     <info.icon className="w-6 h-6 text-primary" />
                   </div>
                   <div>
@@ -144,9 +145,8 @@ ${message}
               ))}
             </div>
 
-            {/* Map placeholder */}
             <motion.div
-              className="mt-8 rounded-2xl overflow-hidden border border-border h-64 bg-secondary/50 flex items-center justify-center"
+              className="mt-8 rounded-2xl overflow-hidden border border-violet-100 h-64 bg-gradient-to-br from-violet-50/50 to-purple-50/30 flex items-center justify-center"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -173,33 +173,17 @@ ${message}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="name">Your Name</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      placeholder="John Smith"
-                      required
-                    />
+                    <Input id="name" name="name" placeholder="John Smith" required />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      placeholder="07123 456789"
-                    />
+                    <Input id="phone" name="phone" type="tel" placeholder="07123 456789" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="john@example.com"
-                    required
-                  />
+                  <Input id="email" name="email" type="email" placeholder="john@example.com" required />
                 </div>
 
                 <div className="space-y-2">
@@ -220,24 +204,11 @@ ${message}
 
                 <div className="space-y-2">
                   <Label htmlFor="message">Your Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Tell us about your project..."
-                    rows={5}
-                    required
-                  />
+                  <Textarea id="message" name="message" placeholder="Tell us about your project..." rows={5} required />
                 </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full text-lg"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    'Sending...'
-                  ) : (
+                <Button type="submit" size="lg" className="w-full text-lg" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending...' : (
                     <>
                       <Send className="w-5 h-5 mr-2" />
                       Send Message

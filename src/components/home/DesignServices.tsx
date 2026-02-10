@@ -33,7 +33,7 @@ export function DesignServices() {
   const [selectedService, setSelectedService] = useState<typeof services[0] | null>(null);
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-b from-background to-accent/20">
+    <section ref={ref} className="py-20 bg-gradient-to-b from-background to-violet-50/30">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-16"

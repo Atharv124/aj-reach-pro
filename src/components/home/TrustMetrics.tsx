@@ -64,8 +64,13 @@ export function TrustMetrics() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-surface">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="py-20 bg-gradient-to-b from-violet-50/40 to-purple-50/20 relative overflow-hidden">
+      <motion.div
+        className="absolute top-10 left-[10%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-200/15 to-violet-300/10 blur-3xl"
+        animate={{ y: [0, -10, 0], scale: [1, 1.08, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}

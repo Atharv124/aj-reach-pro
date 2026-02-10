@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Target, Users, CheckCircle, Home, TrendingUp, DollarSign, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 
 const features = [
   {
@@ -49,11 +50,8 @@ const benefits = [
 
 function DistributionHero() {
   return (
-    <section className="relative pt-32 pb-20 bg-gradient-to-b from-primary/5 to-background overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 right-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-10 w-48 h-48 bg-primary/5 rounded-full blur-2xl" />
-      </div>
+    <section className="relative pt-32 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
+      <VioletHeroBackground showPins compact />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
@@ -62,26 +60,37 @@ function DistributionHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
             <MapPin className="w-4 h-4" />
             Precision Distribution
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
             Targeted Leaflet Distribution That{' '}
-            <span className="text-primary">Delivers</span>
+            <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Delivers</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Professional door-to-door leaflet delivery designed to maximise local visibility and response. Reach the right households with precision.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8" asChild>
-              <Link to="/contact">Request a Quote</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8" asChild>
-              <Link to="/pricing">View Pricing</Link>
-            </Button>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+              <Button size="lg" className="text-lg px-8 shadow-elevated" asChild>
+                <Link to="/contact">Request a Quote</Link>
+              </Button>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+              <Button size="lg" variant="outline" className="text-lg px-8 bg-white/70 backdrop-blur-sm hover:bg-white" asChild>
+                <Link to="/pricing">View Pricing</Link>
+              </Button>
+            </motion.div>
           </div>
         </motion.div>
+      </div>
+
+      {/* Bottom curve */}
+      <div className="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 80" className="w-full h-auto fill-background" preserveAspectRatio="none">
+          <path d="M0,40 C480,80 960,0 1440,40 L1440,80 L0,80 Z" />
+        </svg>
       </div>
     </section>
   );
@@ -111,12 +120,12 @@ function FeatureBlocks() {
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
-              className="bg-card rounded-2xl p-8 border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-300"
+              className="bg-card rounded-2xl p-8 border border-border hover:border-violet-300/50 hover:shadow-elevated transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-6">
                 <feature.icon className="w-7 h-7 text-primary" />
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-3">
@@ -137,8 +146,15 @@ function WhyItWorks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="py-20 bg-gradient-to-b from-violet-50/50 to-purple-50/30 relative overflow-hidden">
+      {/* Subtle orb */}
+      <motion.div
+        className="absolute top-10 right-[5%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-200/20 to-violet-300/10 blur-3xl"
+        animate={{ y: [0, -15, 0], scale: [1, 1.1, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
@@ -157,12 +173,12 @@ function WhyItWorks() {
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.title}
-              className="bg-background rounded-xl p-6 border border-border hover:border-primary/30 transition-all duration-300"
+              className="bg-white/80 backdrop-blur-sm rounded-xl p-6 border border-violet-100 hover:border-violet-300/50 transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-4">
                 <benefit.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">

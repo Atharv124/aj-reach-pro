@@ -7,11 +7,16 @@ export function CTASection() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-24 bg-primary relative overflow-hidden">
+    <section ref={ref} className="py-24 bg-gradient-to-br from-primary via-violet-600 to-purple-700 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/4 translate-y-1/4" />
+        <motion.div
+          className="absolute top-[20%] right-[15%] w-56 h-56 rounded-full bg-white/5 blur-2xl"
+          animate={{ y: [0, -15, 0], scale: [1, 1.1, 1] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">

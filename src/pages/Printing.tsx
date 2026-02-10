@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Palette, Printer, Package, Sparkles, CreditCard, FileText, Image, Calendar, Share2, Gift } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 
 const designServices = [
   { icon: Sparkles, title: 'Business Logo & Branding', image: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80' },
@@ -30,11 +31,8 @@ const printFeatures = [
 
 function PrintingHero() {
   return (
-    <section className="relative pt-32 pb-20 bg-gradient-to-b from-primary/5 to-background overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-48 h-48 bg-primary/5 rounded-full blur-2xl" />
-      </div>
+    <section className="relative pt-32 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
+      <VioletHeroBackground compact />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
@@ -43,23 +41,31 @@ function PrintingHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
             <Palette className="w-4 h-4" />
             Design & Print
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
             Professional Leaflet{' '}
-            <span className="text-primary">Design & Printing</span>
+            <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Design & Printing</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             High-quality design and print services that support effective leaflet campaigns. From concept to creation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8" asChild>
-              <Link to="/contact">Get a Free Quote</Link>
-            </Button>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+              <Button size="lg" className="text-lg px-8 shadow-elevated" asChild>
+                <Link to="/contact">Get a Free Quote</Link>
+              </Button>
+            </motion.div>
           </div>
         </motion.div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 80" className="w-full h-auto fill-background" preserveAspectRatio="none">
+          <path d="M0,40 C480,80 960,0 1440,40 L1440,80 L0,80 Z" />
+        </svg>
       </div>
     </section>
   );
@@ -90,13 +96,13 @@ function DesignServices() {
           {designServices.map((service, index) => (
             <motion.div
               key={service.title}
-              className="bg-card rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-soft transition-all duration-300 group flex flex-col items-center text-center"
+              className="bg-card rounded-xl p-6 border border-border hover:border-violet-300/50 hover:shadow-soft transition-all duration-300 group flex flex-col items-center text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -4 }}
             >
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-4 group-hover:from-primary/20 group-hover:to-violet-200 transition-colors">
                 <service.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-4">
@@ -117,7 +123,6 @@ function DesignServices() {
         </div>
       </div>
 
-      {/* Example Image Modal */}
       <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
         <DialogContent className="max-w-3xl p-0 overflow-hidden">
           <DialogTitle className="sr-only">
@@ -150,15 +155,21 @@ function PrintingOverview() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="py-20 bg-gradient-to-b from-violet-50/50 to-purple-50/30 relative overflow-hidden">
+      <motion.div
+        className="absolute bottom-10 left-[5%] w-40 h-40 rounded-full bg-gradient-to-br from-purple-200/20 to-violet-300/10 blur-3xl"
+        animate={{ y: [0, 10, 0], scale: [1, 1.1, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <div className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 border border-primary/10">
               <Printer className="w-4 h-4" />
               Quality Printing
             </div>
@@ -178,7 +189,7 @@ function PrintingOverview() {
                   animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                   transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
                 >
-                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary/10 to-violet-200 flex items-center justify-center flex-shrink-0">
                     <div className="w-2 h-2 rounded-full bg-primary" />
                   </div>
                   <span className="text-foreground">{feature}</span>
@@ -197,21 +208,21 @@ function PrintingOverview() {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl p-8 aspect-square flex items-center justify-center">
+            <div className="bg-gradient-to-br from-violet-100/60 to-purple-100/40 rounded-3xl p-8 aspect-square flex items-center justify-center">
               <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
-                <div className="bg-background rounded-xl p-6 shadow-soft">
+                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
                   <FileText className="w-10 h-10 text-primary mb-2" />
                   <p className="font-medium text-foreground">Leaflets</p>
                 </div>
-                <div className="bg-background rounded-xl p-6 shadow-soft">
+                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
                   <CreditCard className="w-10 h-10 text-primary mb-2" />
                   <p className="font-medium text-foreground">Cards</p>
                 </div>
-                <div className="bg-background rounded-xl p-6 shadow-soft">
+                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
                   <Image className="w-10 h-10 text-primary mb-2" />
                   <p className="font-medium text-foreground">Posters</p>
                 </div>
-                <div className="bg-background rounded-xl p-6 shadow-soft">
+                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
                   <Calendar className="w-10 h-10 text-primary mb-2" />
                   <p className="font-medium text-foreground">Menus</p>
                 </div>
