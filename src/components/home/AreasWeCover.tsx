@@ -21,8 +21,13 @@ export function AreasWeCover() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-surface">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="py-20 bg-gradient-to-br from-violet-50/30 via-purple-50/20 to-blue-50/10 relative overflow-hidden">
+      <motion.div
+        className="absolute top-20 right-[12%] w-36 h-36 rounded-full bg-gradient-to-br from-purple-200/15 to-violet-300/10 blur-3xl"
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}

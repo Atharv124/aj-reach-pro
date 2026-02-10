@@ -24,7 +24,7 @@ export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-primary/5">
+    <section ref={ref} className="py-20 bg-gradient-to-br from-violet-50/40 to-purple-50/20">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
