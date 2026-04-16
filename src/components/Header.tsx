@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
+import ajLogo from '@/assets/aj-logo.jpeg';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -39,13 +40,15 @@ export function Header() {
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">A&J</span>
-            </div>
-            <div className="hidden sm:block">
-              <span className="font-bold text-lg text-foreground">A&J Distribution</span>
-              <span className="block text-xs text-muted-foreground">Leaflet Marketing Experts</span>
+          <Link to="/" className="flex items-center gap-3">
+            <img
+              src={ajLogo}
+              alt="A&J Leaflets logo"
+              className="w-11 h-11 rounded-lg object-cover shadow-soft"
+            />
+            <div className="hidden sm:block leading-tight">
+              <span className="font-bold text-lg text-foreground">A&J Leaflets</span>
+              <span className="block text-xs text-muted-foreground">Design | Print | Distribution</span>
             </div>
           </Link>
 
