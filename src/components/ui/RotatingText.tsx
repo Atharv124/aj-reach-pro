@@ -18,9 +18,9 @@ function cn(...classes: Array<string | undefined | false>) {
 export interface RotatingTextProps {
   texts: string[];
   transition?: Transition;
-  initial?: Record<string, unknown>;
-  animate?: Record<string, unknown>;
-  exit?: Record<string, unknown>;
+  initial?: any;
+  animate?: any;
+  exit?: any;
   animatePresenceMode?: 'wait' | 'sync' | 'popLayout';
   animatePresenceInitial?: boolean;
   rotationInterval?: number;
