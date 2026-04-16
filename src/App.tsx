@@ -9,6 +9,7 @@ import Printing from "./pages/Printing";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import { WhatsAppButton } from "./components/WhatsAppButton";
+import { ClickSpark } from "./components/ClickSpark";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
         </Routes>
         <WhatsAppButton />
       </BrowserRouter>
+      <ClickSpark sparkColor="#7b0cff" sparkSize={10} sparkRadius={15} sparkCount={8} duration={400} easing="ease-out" extraScale={1} />
     </TooltipProvider>
   </QueryClientProvider>
 );
