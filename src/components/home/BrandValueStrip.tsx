@@ -1,15 +1,34 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Paintbrush, Printer, Truck } from 'lucide-react';
-
-const values = [
-  { icon: Paintbrush, label: 'DESIGN' },
-  { icon: Printer, label: 'PRINT' },
-  { icon: Truck, label: 'DELIVER' },
-];
+import Dock, { type DockItemData } from '@/components/ui/Dock';
 
 export function BrandValueStrip() {
   const { ref, isInView } = useScrollAnimation();
+
+  const items: DockItemData[] = [
+    {
+      icon: <Paintbrush className="w-6 h-6" />,
+      label: 'DESIGN',
+      onClick: () => {
+        document.getElementById('design-services')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+    {
+      icon: <Printer className="w-6 h-6" />,
+      label: 'PRINT',
+      onClick: () => {
+        document.getElementById('printing-services')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+    {
+      icon: <Truck className="w-6 h-6" />,
+      label: 'DELIVER',
+      onClick: () => {
+        document.getElementById('leaflet-distribution')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+  ];
 
   return (
     <section ref={ref} className="py-16 bg-background">
@@ -20,20 +39,15 @@ export function BrandValueStrip() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          {/* Value pills */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-6">
-            {values.map((value, index) => (
-              <motion.div
-                key={value.label}
-                className="flex items-center gap-2 px-6 py-3 rounded-full bg-secondary border border-border"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-              >
-                <value.icon className="w-5 h-5 text-primary" />
-                <span className="font-semibold text-foreground tracking-wide">{value.label}</span>
-              </motion.div>
-            ))}
+          {/* Magnifying Dock with Design / Print / Deliver */}
+          <div className="flex justify-center mb-8">
+            <Dock
+              items={items}
+              panelHeight={80}
+              baseItemSize={60}
+              magnification={88}
+              distance={180}
+            />
           </div>
 
           {/* Tagline with animated underline */}
