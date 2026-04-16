@@ -40,13 +40,14 @@ export function BrandValueStrip() {
           transition={{ duration: 0.6 }}
         >
           {/* Magnifying Dock with Design / Print / Deliver */}
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-8 h-[90px] items-end">
             <Dock
               items={items}
-              panelHeight={80}
-              baseItemSize={60}
-              magnification={88}
-              distance={180}
+              panelHeight={64}
+              baseItemSize={52}
+              magnification={64}
+              dockHeight={90}
+              distance={140}
             />
           </div>
 
