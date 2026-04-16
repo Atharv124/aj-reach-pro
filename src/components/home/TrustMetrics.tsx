@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useCountUp } from '@/hooks/useCountUp';
 import { Calendar, Layers, Users } from 'lucide-react';
+import BorderGlow from '@/components/ui/BorderGlow';
 
 const metrics = [
   {
@@ -43,19 +44,31 @@ function MetricCard({
 
   return (
     <motion.div
-      className="text-center p-8 rounded-2xl bg-card border border-border shadow-soft"
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.6, delay }}
     >
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-        <Icon className="w-8 h-8 text-primary" />
-      </div>
-      <div className="text-4xl sm:text-5xl font-bold text-foreground mb-2">
-        {count}
-        <span className="text-primary">{suffix}</span>
-      </div>
-      <p className="text-muted-foreground font-medium">{label}</p>
+      <BorderGlow
+        backgroundColor="hsl(var(--card))"
+        glowColor="270 80 65"
+        colors={['#a855f7', '#c084fc', '#7c3aed']}
+        borderRadius={16}
+        glowRadius={28}
+        glowIntensity={0.85}
+        coneSpread={18}
+        rotationDuration={6 + delay * 4}
+      >
+        <div className="text-center p-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+            <Icon className="w-8 h-8 text-primary" />
+          </div>
+          <div className="text-4xl sm:text-5xl font-bold text-foreground mb-2">
+            {count}
+            <span className="text-primary">{suffix}</span>
+          </div>
+          <p className="text-muted-foreground font-medium">{label}</p>
+        </div>
+      </BorderGlow>
     </motion.div>
   );
 }
