@@ -74,11 +74,11 @@ export function DesignServices() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
                   <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-10 text-white">
-                    <div className="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center mb-4 border border-white/20">
+                    <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center mb-4 border border-white/30">
                       <service.icon className="w-7 h-7" />
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold mb-2">{service.title}</h3>
-                    <p className="text-white/85 text-base sm:text-lg max-w-xl">{service.description}</p>
+                    <h3 className="text-2xl sm:text-3xl font-bold mb-2" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>{service.title}</h3>
+                    <p className="text-white/90 text-base sm:text-lg max-w-xl" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.4)' }}>{service.description}</p>
                   </div>
                 </div>
               </ScrollStackItem>
