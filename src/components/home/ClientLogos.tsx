@@ -47,10 +47,10 @@ export function ClientLogos() {
           </p>
         </motion.div>
 
-        <div className="relative h-[500px] sm:h-[600px] w-full">
+        <div className="relative h-[400px] sm:h-[500px] w-full">
           <CircularGallery
             items={galleryItems}
-            bend={3}
+            bend={1}
             textColor="hsl(var(--foreground))"
             borderRadius={0.05}
             scrollEase={0.02}
