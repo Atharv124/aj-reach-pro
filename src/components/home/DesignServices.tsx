@@ -53,15 +53,15 @@ export function DesignServices() {
           </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto h-[600px]">
+        <div className="max-w-4xl mx-auto">
           <ScrollStack
             useWindowScroll
-            itemDistance={80}
-            itemScale={0.04}
-            itemStackDistance={24}
-            baseScale={0.88}
-            stackPosition="22%"
-            scaleEndPosition="12%"
+            itemDistance={60}
+            itemScale={0.03}
+            itemStackDistance={20}
+            baseScale={0.9}
+            stackPosition="25%"
+            scaleEndPosition="15%"
           >
             {services.map((service) => (
               <ScrollStackItem key={service.title}>
