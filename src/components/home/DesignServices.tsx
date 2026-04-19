@@ -64,12 +64,12 @@ function StickyCard({ service, index, total }: StickyCardProps) {
   return (
     <div
       ref={ref}
-      className="sticky h-screen w-full px-4 sm:px-6 lg:px-8"
+      className="sticky h-[70vh] sm:h-[75vh] w-full px-4 sm:px-6 lg:px-8"
       style={{ top: topOffset }}
     >
       <motion.div
         style={{ scale }}
-        className="relative w-full h-[calc(100vh-3rem)] sm:h-[calc(100vh-4rem)] overflow-hidden rounded-[28px] sm:rounded-[40px] shadow-2xl origin-top"
+        className="relative w-full h-[calc(70vh-2rem)] sm:h-[calc(75vh-3rem)] overflow-hidden rounded-[28px] sm:rounded-[40px] shadow-2xl origin-top"
       >
         <img
           src={service.image}
