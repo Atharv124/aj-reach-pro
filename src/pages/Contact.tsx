@@ -310,7 +310,7 @@ const Contact = () => {
       <Header />
       <main>
         <ContactHero />
-        <ClientLogos />
+        <ContactClientLogos />
         <ContactFormSection />
         <ContactInfoCards />
       </main>
