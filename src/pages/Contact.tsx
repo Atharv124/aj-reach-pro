@@ -44,8 +44,8 @@ function ContactClientLogos() {
           logos={clientLogos}
           speed={60}
           direction="left"
-          logoHeight={56}
-          gap={64}
+          logoHeight={96}
+          gap={96}
           fadeOut
           fadeOutColor="hsl(var(--background))"
           scaleOnHover
