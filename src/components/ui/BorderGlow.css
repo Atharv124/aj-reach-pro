@@ -89,4 +89,5 @@
   position: relative;
   z-index: 1;
   border-radius: inherit;
+  background: var(--card-bg, #120F17);
 }
