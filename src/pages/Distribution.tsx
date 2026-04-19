@@ -62,14 +62,14 @@ function DistributionHero() {
         >
           <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
             <MapPin className="w-4 h-4" />
-            Precision Distribution
+            100,000+ Leaflets Delivered Every Day
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-            Targeted Leaflet Distribution That{' '}
+            GPS-Tracked Leaflet Distribution That{' '}
             <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Delivers</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Professional door-to-door leaflet delivery designed to maximise local visibility and response. Reach the right households with precision.
+            Over 100,000 leaflets distributed every day, GPS-tracked throughout — with route maps shared with you daily for full transparency.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
