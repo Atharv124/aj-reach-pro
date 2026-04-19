@@ -109,6 +109,7 @@ function StickyCard({ service, index, total }: StickyCardProps) {
           </p>
         </div>
       </motion.div>
+      </div>
     </div>
   );
 }
