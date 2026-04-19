@@ -3,7 +3,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin } from 'lucide-react';
 import GlassIcons from '@/components/ui/GlassIcons';
 
-const BRAND_GRADIENT = 'linear-gradient(hsl(270, 85%, 58%), hsl(255, 85%, 50%))';
+const BRAND_GRADIENT = 'linear-gradient(hsl(260, 35%, 72%), hsl(250, 30%, 62%))';
 
 const areas: { label: string; color: string }[] = [
   { label: 'Manchester', color: BRAND_GRADIENT },
