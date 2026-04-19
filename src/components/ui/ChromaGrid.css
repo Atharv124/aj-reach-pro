@@ -60,6 +60,11 @@
   inset: 0;
   background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
   z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.chroma-card:hover .chroma-card-scrim {
+  opacity: 0.35;
 }
 
 .chroma-card::before {
