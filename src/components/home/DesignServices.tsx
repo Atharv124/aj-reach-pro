@@ -62,15 +62,15 @@ function StickyCard({ service, index, total }: StickyCardProps) {
   const topOffset = `${index * 1.5}rem`;
 
   return (
-    <div ref={ref} className="h-screen w-full">
-      <div
-        className="sticky w-full px-4 sm:px-6 lg:px-8"
-        style={{ top: topOffset }}
+    <div
+      ref={ref}
+      className="sticky h-screen w-full px-4 sm:px-6 lg:px-8"
+      style={{ top: topOffset }}
+    >
+      <motion.div
+        style={{ scale }}
+        className="relative w-full h-[calc(100vh-3rem)] sm:h-[calc(100vh-4rem)] overflow-hidden rounded-[28px] sm:rounded-[40px] shadow-2xl origin-top"
       >
-        <motion.div
-          style={{ scale }}
-          className="relative w-full h-[calc(100vh-3rem)] sm:h-[calc(100vh-4rem)] overflow-hidden rounded-[28px] sm:rounded-[40px] shadow-2xl origin-top"
-        >
         <img
           src={service.image}
           alt={service.title}
@@ -109,7 +109,6 @@ function StickyCard({ service, index, total }: StickyCardProps) {
           </p>
         </div>
       </motion.div>
-      </div>
     </div>
   );
 }
