@@ -3,6 +3,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
 import { Check, FileText, CreditCard, Image, BookOpen, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ChromaGrid, { ChromaItem } from '@/components/ui/ChromaGrid';
 
 const features = [
   'Full-colour printing on premium paper',
@@ -13,11 +14,31 @@ const features = [
   'Folding options available',
 ];
 
-const products = [
-  { icon: FileText, name: 'Leaflets' },
-  { icon: CreditCard, name: 'Cards' },
-  { icon: Image, name: 'Posters' },
-  { icon: BookOpen, name: 'Menus' },
+const products: ChromaItem[] = [
+  {
+    title: 'Leaflets',
+    icon: <FileText className="w-8 h-8 text-white" />,
+    borderColor: '#7C3AED',
+    gradient: 'linear-gradient(145deg, #7C3AED, #1a0b2e)',
+  },
+  {
+    title: 'Cards',
+    icon: <CreditCard className="w-8 h-8 text-white" />,
+    borderColor: '#A855F7',
+    gradient: 'linear-gradient(210deg, #A855F7, #1a0b2e)',
+  },
+  {
+    title: 'Posters',
+    icon: <Image className="w-8 h-8 text-white" />,
+    borderColor: '#8B5CF6',
+    gradient: 'linear-gradient(165deg, #8B5CF6, #1a0b2e)',
+  },
+  {
+    title: 'Menus',
+    icon: <BookOpen className="w-8 h-8 text-white" />,
+    borderColor: '#C084FC',
+    gradient: 'linear-gradient(195deg, #C084FC, #1a0b2e)',
+  },
 ];
 
 export function PrintingServices() {
@@ -74,30 +95,13 @@ export function PrintingServices() {
             </Link>
           </motion.div>
 
-          {/* Product Cards */}
+          {/* Product Cards - ChromaGrid */}
           <motion.div
-            className="grid grid-cols-2 gap-4"
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {products.map((product, index) => (
-              <motion.div
-                key={product.name}
-                className="group relative p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-300 text-center"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                whileHover={{ y: -5 }}
-              >
-                <div className="w-16 h-16 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <product.icon className="w-8 h-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground">
-                  {product.name}
-                </h3>
-              </motion.div>
-            ))}
+            <ChromaGrid items={products} columns={2} radius={260} />
           </motion.div>
         </div>
       </div>
