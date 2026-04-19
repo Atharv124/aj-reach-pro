@@ -5,6 +5,7 @@ import './ChromaGrid.css';
 export interface ChromaItem {
   title: string;
   icon: ReactNode;
+  image?: string;
   borderColor?: string;
   gradient?: string;
 }
@@ -101,6 +102,13 @@ export const ChromaGrid = ({
             } as React.CSSProperties
           }
         >
+          {c.image && (
+            <div
+              className="chroma-card-bg"
+              style={{ backgroundImage: `url(${c.image})` }}
+            />
+          )}
+          <div className="chroma-card-scrim" />
           <div className="chroma-card-content">
             <div className="chroma-card-icon">{c.icon}</div>
             <h3 className="chroma-card-title">{c.title}</h3>
