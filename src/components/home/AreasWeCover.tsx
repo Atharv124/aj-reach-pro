@@ -3,19 +3,21 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin } from 'lucide-react';
 import GlassIcons from '@/components/ui/GlassIcons';
 
+const BRAND_GRADIENT = 'linear-gradient(hsl(270, 85%, 58%), hsl(255, 85%, 50%))';
+
 const areas: { label: string; color: string }[] = [
-  { label: 'Manchester', color: 'violet' },
-  { label: 'Preston', color: 'purple' },
-  { label: 'Blackpool', color: 'blue' },
-  { label: 'Salford', color: 'indigo' },
-  { label: 'Burnley', color: 'fuchsia' },
-  { label: 'Warrington', color: 'violet' },
-  { label: 'Wigan', color: 'purple' },
-  { label: 'Bolton', color: 'indigo' },
-  { label: 'Stockport', color: 'blue' },
-  { label: 'Bury', color: 'fuchsia' },
-  { label: 'Oldham', color: 'violet' },
-  { label: 'Lancaster', color: 'purple' },
+  { label: 'Manchester', color: BRAND_GRADIENT },
+  { label: 'Preston', color: BRAND_GRADIENT },
+  { label: 'Blackpool', color: BRAND_GRADIENT },
+  { label: 'Salford', color: BRAND_GRADIENT },
+  { label: 'Burnley', color: BRAND_GRADIENT },
+  { label: 'Warrington', color: BRAND_GRADIENT },
+  { label: 'Wigan', color: BRAND_GRADIENT },
+  { label: 'Bolton', color: BRAND_GRADIENT },
+  { label: 'Stockport', color: BRAND_GRADIENT },
+  { label: 'Bury', color: BRAND_GRADIENT },
+  { label: 'Oldham', color: BRAND_GRADIENT },
+  { label: 'Lancaster', color: BRAND_GRADIENT },
 ];
 
 export function AreasWeCover() {
