@@ -88,45 +88,58 @@ export function HowItWorks() {
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
                   transition={{ duration: 0.6, delay: index * 0.15, ease: [0.21, 1.02, 0.73, 1] }}
                 >
-                  {/* Card */}
-                  <motion.div
-                    whileHover={{ y: -8 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                    className="relative h-full rounded-3xl bg-white/60 backdrop-blur-xl border border-white/80 p-6 shadow-soft hover:shadow-elevated transition-shadow duration-500 overflow-hidden"
+                  {/* Card with animated border glow */}
+                  <BorderGlow
+                    borderRadius={24}
+                    glowRadius={28}
+                    glowIntensity={0.7}
+                    coneSpread={18}
+                    rotationDuration={6 + index * 0.5}
+                    edgeProximity={85}
+                    backgroundColor="hsl(0 0% 100% / 0.7)"
+                    glowColor="270 80 65"
+                    colors={['#a855f7', '#d946ef', '#7c3aed']}
+                    className="h-full"
                   >
-                    {/* Glow */}
-                    <div className={`absolute -top-12 -right-12 w-40 h-40 rounded-full ${step.glow} blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
+                    <motion.div
+                      whileHover={{ y: -4 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                      className="relative h-full p-6 overflow-hidden"
+                    >
+                      {/* Glow */}
+                      <div className={`absolute -top-12 -right-12 w-40 h-40 rounded-full ${step.glow} blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
 
-                    {/* Big step number watermark */}
-                    <span className="absolute top-3 right-4 text-6xl font-black text-foreground/[0.04] select-none leading-none">
-                      {step.number}
-                    </span>
+                      {/* Big step number watermark */}
+                      <span className="absolute top-3 right-4 text-6xl font-black text-foreground/[0.04] select-none leading-none">
+                        {step.number}
+                      </span>
 
-                    {/* Icon */}
-                    <div className="relative mb-5">
-                      <motion.div
-                        whileHover={{ rotate: 6, scale: 1.05 }}
-                        transition={{ type: 'spring', stiffness: 300 }}
-                        className={`relative w-14 h-14 rounded-2xl bg-gradient-to-br ${step.gradient} flex items-center justify-center shadow-lg`}
-                      >
-                        <step.icon className="w-7 h-7 text-white" strokeWidth={2.2} />
-                        <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${step.gradient} blur-xl opacity-50 -z-10`} />
-                      </motion.div>
-                    </div>
+                      {/* Icon */}
+                      <div className="relative mb-5">
+                        <motion.div
+                          whileHover={{ rotate: 6, scale: 1.05 }}
+                          transition={{ type: 'spring', stiffness: 300 }}
+                          className={`relative w-14 h-14 rounded-2xl bg-gradient-to-br ${step.gradient} flex items-center justify-center shadow-lg`}
+                        >
+                          <step.icon className="w-7 h-7 text-white" strokeWidth={2.2} />
+                          <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${step.gradient} blur-xl opacity-50 -z-10`} />
+                        </motion.div>
+                      </div>
 
-                    {/* Step badge */}
-                    <span className="inline-block text-xs font-bold tracking-widest text-primary/70 mb-2">
-                      STEP {step.number}
-                    </span>
+                      {/* Step badge */}
+                      <span className="inline-block text-xs font-bold tracking-widest text-primary/70 mb-2">
+                        STEP {step.number}
+                      </span>
 
-                    {/* Content */}
-                    <h3 className="text-lg font-bold text-foreground mb-2 leading-tight">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {step.description}
-                    </p>
-                  </motion.div>
+                      {/* Content */}
+                      <h3 className="text-lg font-bold text-foreground mb-2 leading-tight">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {step.description}
+                      </p>
+                    </motion.div>
+                  </BorderGlow>
                 </motion.div>
 
                 {/* Connector arrow */}
