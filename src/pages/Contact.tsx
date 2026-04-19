@@ -35,24 +35,24 @@ const clientLogos = [
 
 function ContactClientLogos() {
   return (
-    <section className="py-14 bg-background border-b border-violet-100/60">
+    <section className="py-14 bg-background border-b border-violet-100/60 overflow-hidden">
       <div className="container mx-auto px-4">
         <h2 className="text-center text-2xl sm:text-3xl font-bold text-foreground mb-8">
           Trusted by Local Businesses
         </h2>
-        <LogoLoop
-          logos={clientLogos}
-          speed={60}
-          direction="left"
-          logoHeight={96}
-          gap={96}
-          fadeOut
-          fadeOutColor="hsl(var(--background))"
-          scaleOnHover
-          pauseOnHover
-          ariaLabel="Clients we've worked with"
-        />
       </div>
+      <LogoLoop
+        logos={clientLogos}
+        speed={60}
+        direction="left"
+        logoHeight={96}
+        gap={96}
+        fadeOut
+        fadeOutColor="hsl(var(--background))"
+        scaleOnHover
+        pauseOnHover
+        ariaLabel="Clients we've worked with"
+      />
     </section>
   );
 }

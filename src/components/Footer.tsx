@@ -158,15 +158,15 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="bg-foreground">
-        <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-          <div className="flex items-center gap-4 text-background/70">
+        <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-background/70">
             <a href="#" className="hover:text-background transition-colors">Privacy Policy</a>
             <span className="text-background/30">|</span>
             <a href="/#about" className="hover:text-background transition-colors">Our Story</a>
             <span className="text-background/30">|</span>
             <a href="/distribution" className="hover:text-background transition-colors">What We Do</a>
           </div>
-          <p className="text-background/60">
+          <p className="text-background/60 text-xs sm:text-sm">
             © {currentYear} A&amp;J Distribution. All rights reserved.
           </p>
         </div>
