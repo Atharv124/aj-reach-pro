@@ -26,53 +26,9 @@ const footerLinks = {
 export function Footer() {
   const { ref, isInView } = useScrollAnimation();
   const currentYear = new Date().getFullYear();
-  const [email, setEmail] = useState('');
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    toast.success("Thanks! We'll be in touch soon.");
-    setEmail('');
-  };
 
   return (
     <footer ref={ref} className="bg-background">
-      {/* Subscribe row */}
-      <div className="border-b border-border">
-        <div className="container mx-auto px-4 py-10">
-          <motion.div
-            className="grid md:grid-cols-2 gap-8 items-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div>
-              <h3 className="text-3xl font-bold text-foreground mb-2">Subscribe</h3>
-              <p className="text-muted-foreground">
-                Get leaflet marketing tips, free design offers and local distribution updates straight to your inbox.
-              </p>
-            </div>
-            <form onSubmit={handleSubscribe} className="flex w-full">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Write Email"
-                className="flex-1 h-14 px-5 bg-muted/40 text-foreground placeholder:text-muted-foreground rounded-l-md focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              <button
-                type="submit"
-                className="h-14 w-14 bg-primary text-primary-foreground rounded-r-md flex items-center justify-center hover:bg-primary/90 transition-colors"
-                aria-label="Subscribe"
-              >
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </form>
-          </motion.div>
-        </div>
-      </div>
-
       {/* Main columns */}
       <div className="container mx-auto px-4 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
