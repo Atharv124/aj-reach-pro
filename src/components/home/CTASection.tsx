@@ -2,21 +2,19 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Phone } from 'lucide-react';
-import { HoleBackground } from '@/components/ui/HoleBackground';
+import { HexagonBackground } from '@/components/ui/HexagonBackground';
 
 export function CTASection() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-white">
-      <HoleBackground
-        strokeColor="#e9b8ff"
-        numberOfLines={50}
-        numberOfDiscs={50}
-        particleRGBColor={[192, 132, 252]}
-        className="min-h-[560px] flex items-center justify-center py-24"
+    <section ref={ref} className="relative overflow-hidden">
+      <HexagonBackground
+        hexagonSize={80}
+        hexagonMargin={4}
+        className="min-h-[560px] flex items-center justify-center py-24 bg-background"
       >
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-10 flex items-center justify-center min-h-[460px]">
           <motion.div
             className="text-center max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
@@ -58,7 +56,7 @@ export function CTASection() {
             </motion.div>
           </motion.div>
         </div>
-      </HoleBackground>
+      </HexagonBackground>
     </section>
   );
 }
