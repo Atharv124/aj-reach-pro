@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MessageSquare, ClipboardList, Palette, Truck, ArrowRight } from 'lucide-react';
+import BorderGlow from '@/components/ui/BorderGlow';
 
 const steps = [
   {
