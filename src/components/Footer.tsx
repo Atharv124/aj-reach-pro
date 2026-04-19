@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Phone, Mail, Facebook, Twitter, Linkedin, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import ajLogo from '@/assets/aj-logo.jpeg';
 
 const footerLinks = {
   about: [
@@ -28,14 +30,23 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer ref={ref} className="bg-background">
+    <footer ref={ref} className="relative bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50">
       {/* Main columns */}
-      <div className="container mx-auto px-4 py-14">
+      <div className="container mx-auto px-4 py-14 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <h2 className="text-3xl font-bold text-foreground tracking-tight">A&amp;J DISTRIBUTION</h2>
-            <p className="text-primary font-semibold mt-2">Design. Print. Deliver.</p>
+            <Link to="/" className="flex items-center gap-3">
+              <img
+                src={ajLogo}
+                alt="A&J Leaflets logo"
+                className="w-12 h-12 rounded-lg object-cover shadow-soft"
+              />
+              <div className="leading-tight">
+                <span className="font-bold text-xl text-foreground">A&amp;J Leaflets</span>
+                <span className="block text-xs text-muted-foreground">Design | Print | Distribution</span>
+              </div>
+            </Link>
             <div className="w-16 h-px bg-border my-5" />
             <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
               Professional leaflet design, printing and GPS-tracked door-to-door distribution across Lancashire and the North-West of England.
