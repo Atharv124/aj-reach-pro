@@ -30,8 +30,6 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer ref={ref} className="bg-background">
-      {/* Main columns */}
     <footer ref={ref} className="relative bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50">
       {/* Main columns */}
       <div className="container mx-auto px-4 py-14 relative z-10">
