@@ -8,7 +8,54 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
-import { ClientLogos } from '@/components/home/ClientLogos';
+import LogoLoop from '@/components/ui/LogoLoop';
+import grovebite from '@/assets/clients/grovebite.png';
+import fourElephants from '@/assets/clients/four-elephants.png';
+import chesters from '@/assets/clients/chesters.png';
+import daisyTandoori from '@/assets/clients/daisy-tandoori.png';
+import gulshan from '@/assets/clients/gulshan.png';
+import kanoha from '@/assets/clients/kanoha.png';
+import krunchys from '@/assets/clients/krunchys.png';
+import naafiah from '@/assets/clients/naafiah.png';
+import smokies from '@/assets/clients/smokies.png';
+import venicePapas from '@/assets/clients/venice-papas.png';
+
+const clientLogos = [
+  { src: grovebite, alt: 'Grovebite' },
+  { src: fourElephants, alt: 'Four Elephants' },
+  { src: chesters, alt: 'Chesters' },
+  { src: daisyTandoori, alt: 'Daisy Tandoori' },
+  { src: gulshan, alt: 'Gulshan' },
+  { src: kanoha, alt: 'Kanoha' },
+  { src: krunchys, alt: "Krunchy's" },
+  { src: naafiah, alt: 'Naafiah' },
+  { src: smokies, alt: 'Smokies' },
+  { src: venicePapas, alt: 'Venice Papas' },
+];
+
+function ContactClientLogos() {
+  return (
+    <section className="py-14 bg-background border-b border-violet-100/60">
+      <div className="container mx-auto px-4">
+        <h2 className="text-center text-2xl sm:text-3xl font-bold text-foreground mb-8">
+          Trusted by Local Businesses
+        </h2>
+        <LogoLoop
+          logos={clientLogos}
+          speed={60}
+          direction="left"
+          logoHeight={56}
+          gap={64}
+          fadeOut
+          fadeOutColor="hsl(var(--background))"
+          scaleOnHover
+          pauseOnHover
+          ariaLabel="Clients we've worked with"
+        />
+      </div>
+    </section>
+  );
+}
 
 const WHATSAPP_NUMBER = '447473444003';
 
@@ -263,7 +310,7 @@ const Contact = () => {
       <Header />
       <main>
         <ContactHero />
-        <ClientLogos />
+        <ContactClientLogos />
         <ContactFormSection />
         <ContactInfoCards />
       </main>
