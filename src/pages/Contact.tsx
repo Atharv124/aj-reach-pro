@@ -146,19 +146,14 @@ ${message}
           >
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
-                <Input name="email" type="email" placeholder="Email" required className="h-14 bg-violet-50/60 border-violet-100 rounded-xl px-5" />
-                <Input name="phone" type="tel" placeholder="Phone" className="h-14 bg-violet-50/60 border-violet-100 rounded-xl px-5" />
+                <Input name="email" type="email" placeholder="Email" required className="h-14 bg-violet-50 border-violet-100 rounded-full px-6" />
+                <Input name="phone" type="tel" placeholder="Phone" className="h-14 bg-violet-50 border-violet-100 rounded-full px-6" />
               </div>
-              <Input name="name" placeholder="Name" required className="h-14 bg-violet-50/60 border-violet-100 rounded-xl px-5" />
-              <Textarea name="message" placeholder="Message" rows={6} required className="bg-violet-50/60 border-violet-100 rounded-xl px-5 py-4 resize-none" />
+              <Input name="name" placeholder="Name" required className="h-14 bg-violet-50 border-violet-100 rounded-full px-6" />
+              <Textarea name="message" placeholder="Message" rows={7} required className="bg-violet-50 border-violet-100 rounded-3xl px-6 py-4 resize-none" />
 
-              <Button type="submit" size="lg" disabled={isSubmitting} className="rounded-full px-8 h-12 bg-gradient-to-r from-primary to-violet-600 hover:opacity-90">
-                {isSubmitting ? 'Sending...' : (
-                  <>
-                    <Send className="w-4 h-4 mr-2" />
-                    Submit Message
-                  </>
-                )}
+              <Button type="submit" disabled={isSubmitting} className="rounded-full px-7 h-11 bg-primary hover:bg-primary/90 text-primary-foreground">
+                {isSubmitting ? 'Sending...' : 'Submit Message'}
               </Button>
             </form>
           </motion.div>
@@ -221,19 +216,21 @@ function ContactInfoCards() {
               >
                 <Wrapper
                   {...(card.action ? { href: card.action } : {})}
-                  className={`block rounded-2xl p-6 h-full transition-all hover:-translate-y-1 hover:shadow-lg ${
+                  className={`flex gap-4 items-start rounded-2xl p-6 h-full transition-all hover:-translate-y-1 hover:shadow-lg ${
                     isHighlight
                       ? 'bg-card border-2 border-primary/20 shadow-soft'
-                      : 'bg-violet-50/60 border border-violet-100'
+                      : 'bg-violet-50 border border-violet-100'
                   }`}
                 >
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${
+                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 ${
                     isHighlight ? 'bg-gradient-to-br from-primary to-violet-600 text-white' : 'bg-white text-primary shadow-soft'
                   }`}>
                     <card.icon className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-lg text-foreground mb-2">{card.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{card.description}</p>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-base sm:text-lg text-foreground mb-1.5 break-words">{card.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{card.description}</p>
+                  </div>
                 </Wrapper>
               </motion.div>
             );
