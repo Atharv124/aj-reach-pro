@@ -21,13 +21,15 @@ const designServices = [
 ];
 
 const printFeatures = [
+  'Quantities from 5,000 to 100,000+',
+  'Sizes: A6, A5, A4, A4 Extended & A3',
   'Full-colour printing on premium paper',
-  'Multiple sizes available (A5, A4, A3 and more)',
   'Matte or gloss finishes',
-  'Bulk quantities at competitive prices',
-  'Fast turnaround times',
+  'Fast turnaround — printed today',
   'Folding options available',
 ];
+
+const printSizes = ['A6', 'A5', 'A4', 'A4 Extended', 'A3'];
 
 function PrintingHero() {
   return (
@@ -42,16 +44,30 @@ function PrintingHero() {
           transition={{ duration: 0.6 }}
         >
           <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
-            <Palette className="w-4 h-4" />
-            Design & Print
+            <Printer className="w-4 h-4" />
+            Get Your Leaflets Printed Today
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
             Professional Leaflet{' '}
             <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Design & Printing</span>
           </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            High-quality design and print services that support effective leaflet campaigns. From concept to creation.
+          <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
+            Print runs from 5,000 to 100,000+ — available in A6, A5, A4, A4 Extended and A3.
+            High-quality finishes with fast turnaround.
           </p>
+
+          {/* Sizes pill strip */}
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {printSizes.map((size) => (
+              <span
+                key={size}
+                className="px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-primary/15 text-sm font-semibold text-primary shadow-soft"
+              >
+                {size}
+              </span>
+            ))}
+          </div>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
               <Button size="lg" className="text-lg px-8 shadow-elevated" asChild>

@@ -176,7 +176,7 @@ export function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm text-primary text-sm font-medium mb-6 shadow-soft border border-primary/10">
-              Trusted by 250+ businesses across the North-West
+              ✨ Free leaflet design on your first order
             </span>
           </motion.div>
 
@@ -186,8 +186,8 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Precision Leaflet Distribution for Businesses That{' '}
-            <span className="text-primary bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Want Results</span>
+            Design, Print &amp; GPS-Tracked{' '}
+            <span className="text-primary bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Door-to-Door Delivery</span>
           </motion.h1>
 
           <motion.p
@@ -196,8 +196,8 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Targeted door-to-door leaflet distribution, professional printing, and custom design 
-            delivered with accuracy and reliability across Lancashire and beyond.
+            Design your leaflets, get them printed, and let us deliver them — fully GPS-tracked
+            door-to-door distribution across Lancashire and the North-West.
           </motion.p>
 
           <motion.div
