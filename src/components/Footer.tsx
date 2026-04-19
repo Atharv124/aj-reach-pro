@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, ArrowRight, Facebook, Twitter, Linkedin, MessageCircle } from 'lucide-react';
-import { useState } from 'react';
-import { toast } from 'sonner';
+import { Phone, Mail, Facebook, Twitter, Linkedin, MessageCircle } from 'lucide-react';
 
 const footerLinks = {
   about: [
