@@ -8,13 +8,13 @@ export function CTASection() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-[#0b0418]">
+    <section ref={ref} className="relative overflow-hidden bg-white">
       <HoleBackground
-        strokeColor="#7c3aed"
+        strokeColor="#e9b8ff"
         numberOfLines={50}
         numberOfDiscs={50}
         particleRGBColor={[192, 132, 252]}
-        className="min-h-[520px] flex items-center justify-center py-24"
+        className="min-h-[560px] flex items-center justify-center py-24"
       >
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
@@ -23,10 +23,10 @@ export function CTASection() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-lg">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6">
               Ready to Reach More Local Customers?
             </h2>
-            <p className="text-xl text-white/85 mb-10 drop-shadow">
+            <p className="text-xl text-muted-foreground mb-10">
               Get your free leaflet distribution quote today and start seeing real results.
             </p>
 
@@ -39,8 +39,7 @@ export function CTASection() {
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
                 <Button
                   size="lg"
-                  variant="secondary"
-                  className="text-lg px-8 py-6 bg-white text-primary hover:bg-white/90 shadow-elevated"
+                  className="text-lg px-8 py-6 bg-primary text-primary-foreground hover:bg-primary/90 shadow-elevated"
                 >
                   Get a Free Quote
                   <ArrowRight className="w-5 h-5 ml-2" />
@@ -50,7 +49,7 @@ export function CTASection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="text-lg px-8 py-6 border-white/50 text-white bg-white/10 hover:bg-white/20"
+                  className="text-lg px-8 py-6 border-primary/30 text-primary bg-white/70 backdrop-blur hover:bg-white"
                 >
                   <Phone className="w-5 h-5 mr-2" />
                   07473 444003
