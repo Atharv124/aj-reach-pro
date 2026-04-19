@@ -6,7 +6,7 @@ import { TrustMetrics } from '@/components/home/TrustMetrics';
 import { ClientLogos } from '@/components/home/ClientLogos';
 import { DesignServices } from '@/components/home/DesignServices';
 import { PrintingServices } from '@/components/home/PrintingServices';
-import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
+import { BouncyCardsFeatures } from '@/components/ui/bounce-card-features';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { AboutSection } from '@/components/home/AboutSection';
 import { HowItWorks } from '@/components/home/HowItWorks';
@@ -23,7 +23,7 @@ const Index = () => {
         <ClientLogos />
         <DesignServices />
         <PrintingServices />
-        <LeafletDistributionSection />
+        <BouncyCardsFeatures />
         <AreasWeCover />
         <AboutSection />
         <HowItWorks />
