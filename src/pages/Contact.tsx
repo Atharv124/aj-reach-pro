@@ -3,37 +3,63 @@ import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, MapPin, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
+import { ClientLogos } from '@/components/home/ClientLogos';
 
-const contactInfo = [
+const WHATSAPP_NUMBER = '447473444003';
+
+const contactCards = [
   {
     icon: Phone,
-    title: 'Phone',
-    details: ['07473 444003', '07518 002770'],
+    title: '(+44) 7473 444003',
+    description: 'Call us anytime for a quick chat about your leaflet campaign or to get a fast quote.',
     action: 'tel:07473444003',
   },
   {
     icon: Mail,
-    title: 'Email',
-    details: ['info@ajdistribution.co.uk'],
+    title: 'info@ajdistribution.co.uk',
+    description: 'Drop us an email with your brief and our team will get back to you within one working day.',
     action: 'mailto:info@ajdistribution.co.uk',
   },
   {
     icon: MapPin,
-    title: 'Address',
-    details: ['Blackburn, Lancashire', 'BB2 3RY, UK'],
+    title: 'Blackburn, Lancashire',
+    description: 'Based in BB2 3RY, serving businesses across Lancashire and the wider North-West.',
   },
 ];
 
 function ContactHero() {
   return (
-    <section className="relative pt-32 pb-16 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
+    <section className="relative pt-32 pb-24 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
       <VioletHeroBackground showWaves={false} compact />
+
+      {/* Decorative chevrons - left */}
+      <motion.div
+        className="hidden md:flex absolute top-1/2 left-[8%] -translate-y-1/2 text-primary/30"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+        <ChevronsRight className="w-12 h-12" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+      </motion.div>
+
+      {/* Decorative chevrons - right */}
+      <motion.div
+        className="hidden md:flex absolute top-1/2 right-[8%] -translate-y-1/2 text-primary/30"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+        <ChevronsRight className="w-12 h-12" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+      </motion.div>
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
@@ -46,12 +72,16 @@ function ContactHero() {
             <Send className="w-4 h-4" />
             Get In Touch
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-            Let's Plan Your{' '}
-            <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Leaflet Campaign</span>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-4">
+            Contact{' '}
+            <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Us</span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers.
+          {/* Wavy underline */}
+          <svg viewBox="0 0 200 12" className="w-40 h-3 mx-auto mb-6 text-primary/60" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M2,6 Q25,1 50,6 T100,6 T150,6 T198,6" />
+          </svg>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers across the North-West.
           </p>
         </motion.div>
       </div>
@@ -65,9 +95,7 @@ function ContactHero() {
   );
 }
 
-const WHATSAPP_NUMBER = '447473444003';
-
-function ContactForm() {
+function ContactFormSection() {
   const { ref, isInView } = useScrollAnimation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -79,7 +107,6 @@ function ContactForm() {
     const name = formData.get('name') as string;
     const phone = formData.get('phone') as string;
     const email = formData.get('email') as string;
-    const service = formData.get('service') as string;
     const message = formData.get('message') as string;
 
     const whatsappMessage = `
@@ -88,7 +115,6 @@ function ContactForm() {
 *Name:* ${name}
 *Phone:* ${phone || 'Not provided'}
 *Email:* ${email}
-*Service Required:* ${service}
 
 *Message:*
 ${message}
@@ -99,126 +125,136 @@ ${message}
     setIsSubmitting(false);
   };
 
+  const handleQuoteSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('quote-email') as string;
+    const msg = `*Quick Quote Request*\n\n*Email:* ${email}\n\nPlease send me a quick quote for leaflet distribution.`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+
   return (
     <section ref={ref} className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Info */}
+        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* Contact Form - 2 cols */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            className="lg:col-span-2"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl font-bold text-foreground mb-8">
-              Contact Details
-            </h2>
-
-            <div className="space-y-6">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={info.title}
-                  className="flex gap-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center flex-shrink-0">
-                    <info.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">{info.title}</h3>
-                    {info.details.map((detail, i) => (
-                      info.action ? (
-                        <a
-                          key={i}
-                          href={info.action}
-                          className="block text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {detail}
-                        </a>
-                      ) : (
-                        <p key={i} className="text-muted-foreground">{detail}</p>
-                      )
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              className="mt-8 rounded-2xl overflow-hidden border border-violet-100 h-64 bg-gradient-to-br from-violet-50/50 to-purple-50/30 flex items-center justify-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <div className="text-center">
-                <MapPin className="w-12 h-12 text-primary/50 mx-auto mb-2" />
-                <p className="text-muted-foreground">Blackburn, Lancashire, UK</p>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <Input name="email" type="email" placeholder="Email" required className="h-14 bg-violet-50/60 border-violet-100 rounded-xl px-5" />
+                <Input name="phone" type="tel" placeholder="Phone" className="h-14 bg-violet-50/60 border-violet-100 rounded-xl px-5" />
               </div>
-            </motion.div>
+              <Input name="name" placeholder="Name" required className="h-14 bg-violet-50/60 border-violet-100 rounded-xl px-5" />
+              <Textarea name="message" placeholder="Message" rows={6} required className="bg-violet-50/60 border-violet-100 rounded-xl px-5 py-4 resize-none" />
+
+              <Button type="submit" size="lg" disabled={isSubmitting} className="rounded-full px-8 h-12 bg-gradient-to-r from-primary to-violet-600 hover:opacity-90">
+                {isSubmitting ? 'Sending...' : (
+                  <>
+                    <Send className="w-4 h-4 mr-2" />
+                    Submit Message
+                  </>
+                )}
+              </Button>
+            </form>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Quick Quote Card - 1 col */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="bg-card rounded-2xl border border-border p-8">
-              <h2 className="text-2xl font-bold text-foreground mb-6">
-                Send Us a Message
-              </h2>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Your Name</Label>
-                    <Input id="name" name="name" placeholder="John Smith" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" name="phone" type="tel" placeholder="07123 456789" />
-                  </div>
+            <div className="relative bg-gradient-to-br from-primary to-violet-700 rounded-2xl p-8 text-primary-foreground overflow-hidden h-full shadow-lg">
+              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
+              <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
+              <div className="relative">
+                <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-4">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Quick Quote
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input id="email" name="email" type="email" placeholder="john@example.com" required />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="service">Service Required</Label>
-                  <select
-                    id="service"
-                    name="service"
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                <h3 className="text-2xl font-bold mb-3">Get a Fast Quote</h3>
+                <p className="text-sm text-white/85 mb-6 leading-relaxed">
+                  Pop in your email and we'll send you a tailored quote for leaflet design, print or door-to-door distribution within hours.
+                </p>
+                <form onSubmit={handleQuoteSubmit} className="space-y-3">
+                  <Input
+                    name="quote-email"
+                    type="email"
+                    placeholder="Your email"
                     required
-                  >
-                    <option value="">Select a service</option>
-                    <option value="distribution">Leaflet Distribution</option>
-                    <option value="printing">Printing</option>
-                    <option value="design">Graphic Design</option>
-                    <option value="full">Full Service (Design + Print + Distribution)</option>
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="message">Your Message</Label>
-                  <Textarea id="message" name="message" placeholder="Tell us about your project..." rows={5} required />
-                </div>
-
-                <Button type="submit" size="lg" className="w-full text-lg" disabled={isSubmitting}>
-                  {isSubmitting ? 'Sending...' : (
-                    <>
-                      <Send className="w-5 h-5 mr-2" />
-                      Send Message
-                    </>
-                  )}
-                </Button>
-              </form>
+                    className="h-12 bg-white/95 border-0 text-foreground placeholder:text-muted-foreground rounded-xl px-4"
+                  />
+                  <Button type="submit" className="w-full h-12 bg-foreground text-background hover:bg-foreground/90 rounded-xl">
+                    Request Quote
+                  </Button>
+                </form>
+              </div>
             </div>
           </motion.div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactInfoCards() {
+  const { ref, isInView } = useScrollAnimation();
+
+  return (
+    <section ref={ref} className="pb-20 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {contactCards.map((card, i) => {
+            const isHighlight = i === 2;
+            const Wrapper = card.action ? 'a' : 'div';
+            return (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                <Wrapper
+                  {...(card.action ? { href: card.action } : {})}
+                  className={`block rounded-2xl p-6 h-full transition-all hover:-translate-y-1 hover:shadow-lg ${
+                    isHighlight
+                      ? 'bg-card border-2 border-primary/20 shadow-soft'
+                      : 'bg-violet-50/60 border border-violet-100'
+                  }`}
+                >
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${
+                    isHighlight ? 'bg-gradient-to-br from-primary to-violet-600 text-white' : 'bg-white text-primary shadow-soft'
+                  }`}>
+                    <card.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-bold text-lg text-foreground mb-2">{card.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{card.description}</p>
+                </Wrapper>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Map */}
+        <motion.div
+          className="mt-10 max-w-6xl mx-auto rounded-2xl overflow-hidden border border-violet-100 shadow-soft"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <iframe
+            title="A&J Distribution Location"
+            src="https://www.google.com/maps?q=Blackburn,Lancashire,BB2+3RY,UK&output=embed"
+            className="w-full h-80 border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </motion.div>
       </div>
     </section>
   );
@@ -230,7 +266,9 @@ const Contact = () => {
       <Header />
       <main>
         <ContactHero />
-        <ContactForm />
+        <ClientLogos />
+        <ContactFormSection />
+        <ContactInfoCards />
       </main>
       <Footer />
     </div>
