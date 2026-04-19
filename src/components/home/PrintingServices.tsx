@@ -4,6 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Check, FileText, CreditCard, Image, BookOpen, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ChromaGrid, { ChromaItem } from '@/components/ui/ChromaGrid';
+import leafletsImg from '@/assets/print-leaflets.jpg';
+import cardsImg from '@/assets/print-cards.jpg';
+import postersImg from '@/assets/print-posters.jpg';
+import menusImg from '@/assets/print-menus.jpg';
 
 const features = [
   'Full-colour printing on premium paper',
@@ -18,24 +22,28 @@ const products: ChromaItem[] = [
   {
     title: 'Leaflets',
     icon: <FileText className="w-8 h-8 text-white" />,
+    image: leafletsImg,
     borderColor: '#7C3AED',
     gradient: 'linear-gradient(145deg, #7C3AED, #1a0b2e)',
   },
   {
     title: 'Cards',
     icon: <CreditCard className="w-8 h-8 text-white" />,
+    image: cardsImg,
     borderColor: '#A855F7',
     gradient: 'linear-gradient(210deg, #A855F7, #1a0b2e)',
   },
   {
     title: 'Posters',
     icon: <Image className="w-8 h-8 text-white" />,
+    image: postersImg,
     borderColor: '#8B5CF6',
     gradient: 'linear-gradient(165deg, #8B5CF6, #1a0b2e)',
   },
   {
     title: 'Menus',
     icon: <BookOpen className="w-8 h-8 text-white" />,
+    image: menusImg,
     borderColor: '#C084FC',
     gradient: 'linear-gradient(195deg, #C084FC, #1a0b2e)',
   },
