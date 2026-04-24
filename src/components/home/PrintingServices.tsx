@@ -76,15 +76,25 @@ export function PrintingServices() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-violet-100 shadow-elevated bg-white">
-              <img
-                src={leafletsImg}
-                alt="Premium printed leaflets and marketing materials"
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent" />
-            </div>
+            <BorderGlow
+              borderRadius={16}
+              glowRadius={28}
+              glowIntensity={1}
+              rotationDuration={6}
+              edgeProximity={100}
+              colors={['#a855f7', '#c084fc', '#7c3aed']}
+              className="w-full"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-card">
+                <img
+                  src={leafletsImg}
+                  alt="Premium printed leaflets and marketing materials"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent" />
+              </div>
+            </BorderGlow>
 
             {/* Decorative floating accent */}
             <motion.div
