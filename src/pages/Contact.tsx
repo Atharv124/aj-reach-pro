@@ -284,21 +284,6 @@ function ContactInfoCards() {
           })}
         </div>
 
-        {/* Map */}
-        <motion.div
-          className="mt-10 max-w-6xl mx-auto rounded-2xl overflow-hidden border border-violet-100 shadow-soft"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <iframe
-            title="A&J Distribution Location"
-            src="https://www.google.com/maps?q=Blackburn,Lancashire,BB2+3RY,UK&output=embed"
-            className="w-full h-80 border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </motion.div>
       </div>
     </section>
   );

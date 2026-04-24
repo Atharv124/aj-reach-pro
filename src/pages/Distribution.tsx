@@ -6,6 +6,8 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Target, Users, CheckCircle, Home, TrendingUp, DollarSign, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
+import { TrustMetrics } from '@/components/home/TrustMetrics';
+import { HowItWorks } from '@/components/home/HowItWorks';
 
 const features = [
   {
@@ -213,6 +215,8 @@ const Distribution = () => {
       <main>
         <DistributionHero />
         <FeatureBlocks />
+        <TrustMetrics />
+        <HowItWorks />
         <WhyItWorks />
       </main>
       <Footer />

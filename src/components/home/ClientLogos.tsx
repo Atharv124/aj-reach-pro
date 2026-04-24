@@ -1,8 +1,13 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import CircularGallery from '@/components/ui/CircularGallery';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
-// Import client logos
 import grovebite from '@/assets/clients/grovebite.png';
 import fourElephants from '@/assets/clients/four-elephants.png';
 import chesters from '@/assets/clients/chesters.png';
@@ -14,48 +19,67 @@ import naafiah from '@/assets/clients/naafiah.png';
 import smokies from '@/assets/clients/smokies.png';
 import venicePapas from '@/assets/clients/venice-papas.png';
 
-const galleryItems = [
-  { image: grovebite, text: 'Grovebite' },
-  { image: fourElephants, text: 'Four Elephants' },
-  { image: chesters, text: 'Chesters' },
-  { image: daisyTandoori, text: 'Daisy Tandoori' },
-  { image: gulshan, text: 'Gulshan' },
-  { image: kanoha, text: 'Kanoha' },
-  { image: krunchys, text: "Krunchy's" },
-  { image: naafiah, text: 'Naafiah' },
-  { image: smokies, text: 'Smokies' },
-  { image: venicePapas, text: 'Venice Papas' },
+const clients = [
+  { src: grovebite, name: 'Grovebite' },
+  { src: fourElephants, name: 'Four Elephants' },
+  { src: chesters, name: 'Chesters' },
+  { src: daisyTandoori, name: 'Daisy Tandoori' },
+  { src: gulshan, name: 'Gulshan' },
+  { src: kanoha, name: 'Kanoha' },
+  { src: krunchys, name: "Krunchy's" },
+  { src: naafiah, name: 'Naafiah' },
+  { src: smokies, name: 'Smokies' },
+  { src: venicePapas, name: 'Venice Papas' },
 ];
 
 export function ClientLogos() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-background">
+    <section ref={ref} className="py-16 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
             Trusted by Local Businesses
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Service providers and growing brands across Lancashire and surrounding areas choose A&J Distribution.
-          </p>
         </motion.div>
 
-        <div className="relative h-[400px] sm:h-[500px] w-full">
-          <CircularGallery
-            items={galleryItems}
-            bend={1}
-            textColor="hsl(var(--foreground))"
-            borderRadius={0.05}
-            scrollEase={0.02}
-          />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="max-w-6xl mx-auto"
+        >
+          <Carousel
+            opts={{ align: 'start', loop: true }}
+            className="px-10 sm:px-12"
+          >
+            <CarouselContent className="-ml-4">
+              {clients.map((client) => (
+                <CarouselItem
+                  key={client.name}
+                  className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
+                >
+                  <div className="h-24 sm:h-28 flex items-center justify-center rounded-xl bg-violet-50/50 border border-violet-100/60 px-4 transition-all hover:border-primary/30 hover:bg-violet-50">
+                    <img
+                      src={client.src}
+                      alt={client.name}
+                      className="max-h-16 sm:max-h-20 w-auto object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="-left-2 sm:-left-4 bg-white shadow-soft border-violet-200" />
+            <CarouselNext className="-right-2 sm:-right-4 bg-white shadow-soft border-violet-200" />
+          </Carousel>
+        </motion.div>
       </div>
     </section>
   );

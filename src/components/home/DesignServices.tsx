@@ -1,151 +1,167 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { CreditCard, FileText, Image, BookOpen, LucideIcon } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-interface Service {
-  icon: LucideIcon;
-  title: string;
+interface SizeTab {
+  id: 'A3' | 'A4' | 'A5';
+  label: string;
   description: string;
-  image: string;
+  dimensions: string;
+  examples: { src: string; alt: string }[];
 }
 
-const services: Service[] = [
+const sizeTabs: SizeTab[] = [
   {
-    icon: CreditCard,
-    title: 'Business Cards',
-    description: 'Premium, tactile business cards that make a lasting first impression.',
-    image: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1600&q=80',
+    id: 'A3',
+    label: 'A3',
+    description: 'Bold, large-format designs that command attention — perfect for posters, window displays, and high-impact campaigns.',
+    dimensions: '297 × 420 mm',
+    examples: [
+      { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: 'A3 poster design' },
+      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'A3 promotional poster' },
+      { src: 'https://images.unsplash.com/photo-1503011809194-c80c70efe5e8?w=800&q=80', alt: 'A3 event poster' },
+    ],
   },
   {
-    icon: FileText,
-    title: 'Flyers & Brochures',
-    description: 'Eye-catching flyers and brochures designed to convert readers into customers.',
-    image: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=1600&q=80',
+    id: 'A4',
+    label: 'A4',
+    description: 'Versatile and professional — ideal for menus, brochures, service sheets, and corporate marketing materials.',
+    dimensions: '210 × 297 mm',
+    examples: [
+      { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80', alt: 'A4 brochure design' },
+      { src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80', alt: 'A4 menu design' },
+      { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'A4 marketing flyer' },
+    ],
   },
   {
-    icon: Image,
-    title: 'Posters & Banners',
-    description: 'Bold, large-format prints that command attention wherever they go.',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80',
-  },
-  {
-    icon: BookOpen,
-    title: 'Menu Design',
-    description: 'Beautifully crafted menus that elevate your brand and tempt your guests.',
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80',
+    id: 'A5',
+    label: 'A5',
+    description: 'Compact and cost-effective — the most popular size for door-to-door leaflet distribution and direct mail.',
+    dimensions: '148 × 210 mm',
+    examples: [
+      { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80', alt: 'A5 leaflet design' },
+      { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80', alt: 'A5 promotional leaflet' },
+      { src: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&q=80', alt: 'A5 service flyer' },
+    ],
   },
 ];
 
-interface StickyCardProps {
-  service: Service;
-  index: number;
-  total: number;
-}
-
-function StickyCard({ service, index, total }: StickyCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
-
-  // Cards beneath shrink slightly and darken as the next card covers them.
-  // Last card doesn't need to shrink (nothing covers it).
-  const isLast = index === total - 1;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, isLast ? 1 : 0.92]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0, isLast ? 0 : 0.5]);
-
-  const Icon = service.icon;
-
-  // Each card sticks at the top, slightly offset so the stack edge is visible
-  const topOffset = `${index * 1.5}rem`;
-
-  return (
-    <div
-      ref={ref}
-      className="sticky h-[70vh] sm:h-[75vh] w-full px-4 sm:px-6 lg:px-8"
-      style={{ top: topOffset }}
-    >
-      <motion.div
-        style={{ scale }}
-        className="relative w-full h-[calc(70vh-2rem)] sm:h-[calc(75vh-3rem)] overflow-hidden rounded-[28px] sm:rounded-[40px] shadow-2xl origin-top"
-      >
-        <img
-          src={service.image}
-          alt={service.title}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
-
-        {/* Dark overlay that intensifies as next card covers this one */}
-        <motion.div
-          style={{ opacity: overlayOpacity }}
-          className="absolute inset-0 bg-black pointer-events-none"
-        />
-
-        <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="text-white/70 text-sm font-mono">
-              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-            <div className="h-px flex-1 bg-white/20 max-w-[120px]" />
-          </div>
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 flex items-center justify-center mb-5 border border-white/25">
-            <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
-          </div>
-          <h3
-            className="text-3xl sm:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 max-w-3xl"
-            style={{ textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}
-          >
-            {service.title}
-          </h3>
-          <p
-            className="text-white/90 text-base sm:text-lg lg:text-xl max-w-2xl"
-            style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}
-          >
-            {service.description}
-          </p>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
 export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
+  const [active, setActive] = useState<SizeTab['id']>('A5');
+  const activeTab = sizeTabs.find((t) => t.id === active)!;
 
   return (
-    <section ref={ref} className="bg-gradient-to-b from-background to-violet-50/30">
-      <div className="container mx-auto px-4 pt-20 pb-12">
+    <section ref={ref} className="py-20 bg-gradient-to-b from-background to-violet-50/30">
+      <div className="container mx-auto px-4">
         <motion.div
-          className="text-center mb-8"
+          className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
             Creative Design
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Professional Design Services
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            From concept to creation, we design materials that capture your brand's essence and connect with your audience.
+            Beautifully crafted designs across every standard print size — built to capture attention and convert.
           </p>
         </motion.div>
-      </div>
 
-      {/* Sticky stacking cards */}
-      <div className="relative">
-        {services.map((service, i) => (
-          <StickyCard key={service.title} service={service} index={i} total={services.length} />
-        ))}
-      </div>
+        {/* Size Tabs */}
+        <motion.div
+          className="flex justify-center mb-10"
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+        >
+          <div className="inline-flex bg-violet-50 border border-violet-100 rounded-full p-1.5">
+            {sizeTabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActive(tab.id)}
+                className={cn(
+                  'px-6 sm:px-8 py-2.5 text-sm sm:text-base font-semibold rounded-full transition-all',
+                  active === tab.id
+                    ? 'bg-gradient-to-r from-primary to-violet-600 text-white shadow-md'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </motion.div>
 
-      {/* Spacer so the last card releases cleanly */}
-      <div className="h-24" />
+        <div className="grid lg:grid-cols-5 gap-8 max-w-6xl mx-auto items-center">
+          {/* Description (left) */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`info-${active}`}
+              className="lg:col-span-2"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="text-6xl sm:text-7xl font-black bg-gradient-to-br from-primary to-violet-600 bg-clip-text text-transparent mb-3">
+                {activeTab.label}
+              </div>
+              <p className="text-sm text-primary font-semibold mb-4 tracking-wide">
+                {activeTab.dimensions}
+              </p>
+              <p className="text-foreground text-lg leading-relaxed mb-6">
+                {activeTab.description}
+              </p>
+              <Link to="/printing">
+                <Button size="lg" className="shadow-elevated">
+                  Know More About Design
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Examples (right) */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`examples-${active}`}
+              className="lg:col-span-3 grid grid-cols-3 gap-3 sm:gap-4"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.3 }}
+            >
+              {activeTab.examples.map((ex, i) => (
+                <motion.div
+                  key={ex.src}
+                  className={cn(
+                    'relative overflow-hidden rounded-xl border border-violet-100 shadow-soft bg-white',
+                    i === 0 ? 'aspect-[3/4] col-span-2 row-span-2' : 'aspect-[3/4]'
+                  )}
+                  whileHover={{ y: -4 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                >
+                  <img
+                    src={ex.src}
+                    alt={ex.alt}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
     </section>
   );
 }
