@@ -215,6 +215,8 @@ const Distribution = () => {
       <main>
         <DistributionHero />
         <FeatureBlocks />
+        <TrustMetrics />
+        <HowItWorks />
         <WhyItWorks />
       </main>
       <Footer />
