@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { CreditCard, FileText, Image, BookOpen, LucideIcon } from 'lucide-react';
+import { CreditCard, FileText, Image, BookOpen, LucideIcon, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 
 interface Service {
   icon: LucideIcon;
