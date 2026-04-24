@@ -1,14 +1,9 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
 import leafletsImg from '@/assets/print-leaflets.jpg';
-import cardsImg from '@/assets/print-cards.jpg';
-import postersImg from '@/assets/print-posters.jpg';
-import menusImg from '@/assets/print-menus.jpg';
 
 const features = [
   'Full-colour printing on premium paper',
@@ -19,24 +14,8 @@ const features = [
   'Folding options available',
 ];
 
-interface PrintCategory {
-  id: string;
-  label: string;
-  image: string;
-  blurb: string;
-}
-
-const categories: PrintCategory[] = [
-  { id: 'leaflets', label: 'Leaflets', image: leafletsImg, blurb: 'High-impact A5/A4 leaflets ready for door-to-door distribution.' },
-  { id: 'cards', label: 'Business Cards', image: cardsImg, blurb: 'Premium tactile cards that make a lasting first impression.' },
-  { id: 'posters', label: 'Posters', image: postersImg, blurb: 'Bold A3 and large-format posters that command attention.' },
-  { id: 'menus', label: 'Menus', image: menusImg, blurb: 'Beautifully crafted menus that elevate your brand.' },
-];
-
 export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
-  const [active, setActive] = useState(categories[0].id);
-  const activeCat = categories.find((c) => c.id === active)!;
 
   return (
     <section ref={ref} className="py-20 bg-gradient-to-br from-violet-50/40 to-purple-50/20">
@@ -89,51 +68,34 @@ export function PrintingServices() {
             </Link>
           </motion.div>
 
-          {/* Tabbed Showcase */}
+          {/* Image */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 30, scale: 0.95 }}
+            animate={isInView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 30, scale: 0.95 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="w-full"
+            className="relative"
           >
-            {/* Single-line tab nav */}
-            <div className="flex items-center gap-1 sm:gap-2 mb-4 overflow-x-auto scrollbar-hide -mx-1 px-1 pb-1">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setActive(cat.id)}
-                  className={cn(
-                    'whitespace-nowrap px-4 sm:px-5 py-2 text-sm font-semibold rounded-full transition-all border',
-                    active === cat.id
-                      ? 'bg-primary text-primary-foreground border-primary shadow-soft'
-                      : 'bg-white text-muted-foreground border-violet-100 hover:border-primary/40 hover:text-foreground'
-                  )}
-                >
-                  {cat.label}
-                </button>
-              ))}
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-violet-100 shadow-elevated bg-white">
+              <img
+                src={leafletsImg}
+                alt="Premium printed leaflets and marketing materials"
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent" />
             </div>
 
-            {/* Image swap */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-violet-100 shadow-elevated bg-white">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeCat.id}
-                  src={activeCat.image}
-                  alt={activeCat.label}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.35 }}
-                  loading="lazy"
-                />
-              </AnimatePresence>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5">
-                <h3 className="text-white text-xl font-bold mb-1">{activeCat.label}</h3>
-                <p className="text-white/85 text-sm">{activeCat.blurb}</p>
-              </div>
-            </div>
+            {/* Decorative floating accent */}
+            <motion.div
+              className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl"
+              animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            />
+            <motion.div
+              className="absolute -bottom-4 -left-4 w-32 h-32 bg-purple-300/30 rounded-full blur-2xl"
+              animate={{ scale: [1.2, 1, 1.2], opacity: [0.6, 0.9, 0.6] }}
+              transition={{ duration: 5, repeat: Infinity }}
+            />
           </motion.div>
         </div>
       </div>
