@@ -289,9 +289,6 @@ function ContactInfoCards() {
   );
 }
 
-// Removed map section — business operates without a physical storefront.
-function _RemovedMap() { return null; }
-
 const Contact = () => {
   return (
     <div className="min-h-screen bg-background">
