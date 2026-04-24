@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
+import Autoplay from 'embla-carousel-autoplay';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import {
   Carousel,
@@ -34,6 +36,9 @@ const clients = [
 
 export function ClientLogos() {
   const { ref, isInView } = useScrollAnimation();
+  const autoplay = useRef(
+    Autoplay({ delay: 2200, stopOnInteraction: false, stopOnMouseEnter: true })
+  );
 
   return (
     <section ref={ref} className="py-16 bg-background">
@@ -57,6 +62,7 @@ export function ClientLogos() {
         >
           <Carousel
             opts={{ align: 'start', loop: true }}
+            plugins={[autoplay.current]}
             className="px-10 sm:px-12"
           >
             <CarouselContent className="-ml-4">
@@ -65,11 +71,11 @@ export function ClientLogos() {
                   key={client.name}
                   className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
                 >
-                  <div className="h-24 sm:h-28 flex items-center justify-center rounded-xl bg-violet-50/50 border border-violet-100/60 px-4 transition-all hover:border-primary/30 hover:bg-violet-50">
+                  <div className="h-24 sm:h-28 flex items-center justify-center rounded-xl bg-violet-50/50 border border-violet-100/60 px-3 transition-all hover:border-primary/30 hover:bg-violet-50">
                     <img
                       src={client.src}
                       alt={client.name}
-                      className="max-h-16 sm:max-h-20 w-auto object-contain"
+                      className="max-h-[88px] sm:max-h-[104px] w-auto object-contain"
                       loading="lazy"
                     />
                   </div>
