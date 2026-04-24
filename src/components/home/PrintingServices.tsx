@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import leafletsImg from '@/assets/print-leaflets.jpg';
+import BorderGlow from '@/components/ui/BorderGlow';
 
 const features = [
   'Full-colour printing on premium paper',
