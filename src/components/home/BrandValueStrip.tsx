@@ -8,6 +8,14 @@ const ROTATING_WORDS = ['Design', 'Print', 'Delivery', 'All In One Place'];
 
 export function BrandValueStrip() {
   const { ref, isInView } = useScrollAnimation();
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setWordIndex((i) => (i + 1) % ROTATING_WORDS.length);
+    }, 1800);
+    return () => clearInterval(id);
+  }, []);
 
   const items: DockItemData[] = [
     {
