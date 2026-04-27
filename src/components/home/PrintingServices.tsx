@@ -120,13 +120,13 @@ export function PrintingServices() {
               colors={['#a855f7', '#c084fc', '#7c3aed']}
               className="w-full"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-card">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-card">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={current.id}
                     src={current.img}
                     alt={current.alt}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover grayscale-[100%] saturate-[0.2] brightness-95 transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-[1.03]"
                     loading="lazy"
                     initial={{ opacity: 0, scale: 1.04 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -134,7 +134,7 @@ export function PrintingServices() {
                     transition={{ duration: 0.4 }}
                   />
                 </AnimatePresence>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-0" />
               </div>
             </BorderGlow>
 
