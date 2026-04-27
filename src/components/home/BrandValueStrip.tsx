@@ -1,21 +1,10 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Paintbrush, Printer, Truck } from 'lucide-react';
 import Dock, { type DockItemData } from '@/components/ui/Dock';
 
-const ROTATING_WORDS = ['Design', 'Print', 'Delivery', 'All In One Place'];
-
 export function BrandValueStrip() {
   const { ref, isInView } = useScrollAnimation();
-  const [wordIndex, setWordIndex] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setWordIndex((i) => (i + 1) % ROTATING_WORDS.length);
-    }, 1800);
-    return () => clearInterval(id);
-  }, []);
 
   const items: DockItemData[] = [
     {
@@ -62,32 +51,38 @@ export function BrandValueStrip() {
             />
           </div>
 
-          {/* Tagline with rotating words */}
+          {/* Static service summary */}
           <motion.div
             className="relative inline-block"
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="flex flex-wrap items-center justify-center gap-x-2 text-xl sm:text-2xl text-foreground font-medium">
-              <span>Everything You Need,</span>
-              <span className="relative inline-grid px-3 py-1 rounded-lg bg-gradient-to-r from-primary to-purple-600 text-primary-foreground shadow-md overflow-hidden">
-                <span aria-hidden className="invisible whitespace-nowrap [grid-area:1/1]">All In One Place</span>
-                <span className="relative [grid-area:1/1] flex items-center justify-center overflow-hidden">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={ROTATING_WORDS[wordIndex]}
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: '-100%', opacity: 0 }}
-                      transition={{ duration: 0.35, ease: 'easeOut' }}
-                      className="block whitespace-nowrap"
-                    >
-                      {ROTATING_WORDS[wordIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-              </span>
+            <div className="space-y-4 text-center">
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-xl sm:text-2xl text-foreground font-medium">
+                <span>Everything You Need</span>
+                <span className="text-muted-foreground">for door-to-door growth</span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                {[
+                  { icon: Paintbrush, label: 'Design' },
+                  { icon: Printer, label: 'Print' },
+                  { icon: Truck, label: 'Deliver' },
+                ].map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="inline-flex min-w-[120px] items-center justify-center gap-2 rounded-lg border border-border/60 bg-card/80 px-4 py-2 text-sm font-semibold text-foreground shadow-sm backdrop-blur-sm sm:text-base"
+                  >
+                    <Icon className="h-4 w-4 text-primary" />
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-sm sm:text-base text-muted-foreground">
+                One team to plan it, print it and put it through the right doors.
+              </p>
             </div>
             <motion.div
               className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-0.5 bg-primary rounded-full"
