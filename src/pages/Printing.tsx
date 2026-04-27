@@ -8,6 +8,7 @@ import { Palette, Printer, Package, Sparkles, CreditCard, FileText, Image, Calen
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import { cn } from '@/lib/utils';
+import { ChromaGrid } from '@/components/ui/ChromaGrid';
 
 type DesignService = {
   id: string;
