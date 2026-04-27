@@ -102,7 +102,7 @@ const designServices: DesignService[] = [
     images: [
       { src: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80', alt: 'Packaging 1' },
       { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 2' },
-      { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 3' },
+      { src: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800&q=80', alt: 'Packaging 3' },
       { src: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80', alt: 'Packaging 4' },
     ],
   },
