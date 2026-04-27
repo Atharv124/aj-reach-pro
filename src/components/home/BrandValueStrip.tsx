@@ -1,8 +1,10 @@
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Paintbrush, Printer, Truck } from 'lucide-react';
 import Dock, { type DockItemData } from '@/components/ui/Dock';
-import RotatingText from '@/components/ui/RotatingText';
+
+const ROTATING_WORDS = ['Design', 'Print', 'Delivery', 'All In One Place'];
 
 export function BrandValueStrip() {
   const { ref, isInView } = useScrollAnimation();
