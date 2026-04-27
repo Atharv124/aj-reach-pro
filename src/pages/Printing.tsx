@@ -311,25 +311,41 @@ function PrintingOverview() {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="bg-gradient-to-br from-violet-100/60 to-purple-100/40 rounded-3xl p-8 aspect-square flex items-center justify-center">
-              <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
-                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
-                  <FileText className="w-10 h-10 text-primary mb-2" />
-                  <p className="font-medium text-foreground">Leaflets</p>
-                </div>
-                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
-                  <CreditCard className="w-10 h-10 text-primary mb-2" />
-                  <p className="font-medium text-foreground">Cards</p>
-                </div>
-                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
-                  <Image className="w-10 h-10 text-primary mb-2" />
-                  <p className="font-medium text-foreground">Posters</p>
-                </div>
-                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-soft">
-                  <Calendar className="w-10 h-10 text-primary mb-2" />
-                  <p className="font-medium text-foreground">Menus</p>
-                </div>
-              </div>
+            <div className="rounded-3xl p-2 sm:p-4 min-h-[520px] flex items-center justify-center">
+              <ChromaGrid
+                radius={260}
+                columns={2}
+                items={[
+                  {
+                    title: 'Leaflets',
+                    icon: <FileText className="w-7 h-7" />,
+                    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80',
+                    borderColor: '#8B5CF6',
+                    gradient: 'linear-gradient(145deg, #8B5CF6, #1a1033)',
+                  },
+                  {
+                    title: 'Cards',
+                    icon: <CreditCard className="w-7 h-7" />,
+                    image: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=800&q=80',
+                    borderColor: '#A855F7',
+                    gradient: 'linear-gradient(180deg, #A855F7, #1a1033)',
+                  },
+                  {
+                    title: 'Posters',
+                    icon: <Image className="w-7 h-7" />,
+                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+                    borderColor: '#7C3AED',
+                    gradient: 'linear-gradient(210deg, #7C3AED, #1a1033)',
+                  },
+                  {
+                    title: 'Menus',
+                    icon: <Calendar className="w-7 h-7" />,
+                    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80',
+                    borderColor: '#9333EA',
+                    gradient: 'linear-gradient(225deg, #9333EA, #1a1033)',
+                  },
+                ]}
+              />
             </div>
           </motion.div>
         </div>
