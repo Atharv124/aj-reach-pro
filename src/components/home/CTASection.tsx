@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export function CTASection() {
   const { ref, isInView } = useScrollAnimation();
@@ -139,9 +140,27 @@ export function CTASection() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" className="text-lg px-8 py-6 shadow-elevated">
-                Get a Free Quote
-                <ArrowRight className="w-5 h-5 ml-2" />
+              <Button size="lg" className="text-lg px-8 py-6 shadow-elevated" asChild>
+                <Link to="/contact">
+                  Get a Free Quote
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </Button>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                size="lg"
+                className="text-lg px-8 py-6 shadow-elevated bg-[#25D366] hover:bg-[#1fb855] text-white"
+                asChild
+              >
+                <a
+                  href="https://wa.me/447473444003"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="w-5 h-5 mr-2" />
+                  WhatsApp Us
+                </a>
               </Button>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
@@ -149,9 +168,12 @@ export function CTASection() {
                 size="lg"
                 variant="outline"
                 className="text-lg px-8 py-6 bg-white/70 backdrop-blur-sm hover:bg-white"
+                asChild
               >
-                <Phone className="w-5 h-5 mr-2" />
-                07473 444003
+                <a href="tel:07473444003">
+                  <Phone className="w-5 h-5 mr-2" />
+                  07473 444003
+                </a>
               </Button>
             </motion.div>
           </motion.div>
