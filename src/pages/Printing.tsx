@@ -242,9 +242,8 @@ function DesignServices() {
                   src={img.src}
                   alt={img.alt}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover grayscale-[100%] saturate-[0.2] brightness-95 transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-[1.04]"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-0" />
               </motion.div>
             ))}
           </motion.div>
