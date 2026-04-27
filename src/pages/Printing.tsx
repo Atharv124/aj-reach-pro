@@ -176,13 +176,14 @@ function PrintingHero() {
 
 function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
-  const [selectedService, setSelectedService] = useState<typeof designServices[0] | null>(null);
+  const [activeId, setActiveId] = useState<string>(designServices[0].id);
+  const active = designServices.find((s) => s.id === activeId) ?? designServices[0];
 
   return (
     <section ref={ref} className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
@@ -195,61 +196,60 @@ function DesignServices() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {designServices.map((service, index) => (
-            <motion.div
-              key={service.title}
-              className="bg-card rounded-xl p-6 border border-border hover:border-violet-300/50 hover:shadow-soft transition-all duration-300 group flex flex-col items-center text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              whileHover={{ y: -4 }}
-            >
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-4 group-hover:from-primary/20 group-hover:to-violet-200 transition-colors">
-                <service.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-4">
+        {/* Pill tabs */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 max-w-5xl mx-auto">
+          {designServices.map((service) => {
+            const isActive = service.id === activeId;
+            const Icon = service.icon;
+            return (
+              <button
+                key={service.id}
+                onClick={() => setActiveId(service.id)}
+                className={cn(
+                  'inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold border transition-all duration-300',
+                  isActive
+                    ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
+                    : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                )}
+              >
+                <Icon className="w-4 h-4" />
                 {service.title}
-              </h3>
-              <div className="mt-auto">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedService(service)}
-                  className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                >
-                  See Examples
-                </Button>
-              </div>
-            </motion.div>
-          ))}
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
-        <DialogContent className="max-w-3xl p-0 overflow-hidden">
-          <DialogTitle className="sr-only">
-            {selectedService?.title} Example
-          </DialogTitle>
-          {selectedService && (
-            <div className="relative">
-              <div className="p-6 border-b border-border">
-                <h3 className="text-xl font-bold text-foreground flex items-center gap-3">
-                  <selectedService.icon className="w-6 h-6 text-primary" />
-                  {selectedService.title}
-                </h3>
-              </div>
-              <div className="p-6">
+        {/* Image grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35 }}
+          >
+            {active.images.map((img, i) => (
+              <motion.div
+                key={img.src + i}
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
+                whileHover={{ y: -4 }}
+              >
                 <img
-                  src={selectedService.image}
-                  alt={`${selectedService.title} example`}
-                  className="w-full h-auto rounded-lg object-cover max-h-[500px]"
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover grayscale-[100%] saturate-[0.2] brightness-95 transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-[1.04]"
                 />
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-0" />
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 }
