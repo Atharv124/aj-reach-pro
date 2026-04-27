@@ -2,22 +2,109 @@ import { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Palette, Printer, Package, Sparkles, CreditCard, FileText, Image, Calendar, Share2, Gift } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
+import { cn } from '@/lib/utils';
 
-const designServices = [
-  { icon: Sparkles, title: 'Business Logo & Branding', image: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80' },
-  { icon: CreditCard, title: 'Business Cards', image: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80' },
-  { icon: FileText, title: 'Flyers & Brochures', image: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80' },
-  { icon: Image, title: 'Posters & Banners', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80' },
-  { icon: Calendar, title: 'Menu Design', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80' },
-  { icon: Share2, title: 'Social Media Creatives', image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80' },
-  { icon: Gift, title: 'Event & Promotional Design', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80' },
-  { icon: Package, title: 'Packaging Design', image: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80' },
+type DesignService = {
+  id: string;
+  icon: typeof Sparkles;
+  title: string;
+  images: { src: string; alt: string }[];
+};
+
+const designServices: DesignService[] = [
+  {
+    id: 'logo',
+    icon: Sparkles,
+    title: 'Logo & Branding',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80', alt: 'Logo design 1' },
+      { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'Logo design 2' },
+      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'Logo design 3' },
+      { src: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80', alt: 'Logo design 4' },
+    ],
+  },
+  {
+    id: 'cards',
+    icon: CreditCard,
+    title: 'Business Cards',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'Business card 1' },
+      { src: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=800&q=80', alt: 'Business card 2' },
+      { src: 'https://images.unsplash.com/photo-1606293459339-cb8a3f56b7e2?w=800&q=80', alt: 'Business card 3' },
+      { src: 'https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=800&q=80', alt: 'Business card 4' },
+    ],
+  },
+  {
+    id: 'flyers',
+    icon: FileText,
+    title: 'Flyers & Brochures',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80', alt: 'Flyer 1' },
+      { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80', alt: 'Flyer 2' },
+      { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80', alt: 'Brochure 1' },
+      { src: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&q=80', alt: 'Brochure 2' },
+    ],
+  },
+  {
+    id: 'posters',
+    icon: Image,
+    title: 'Posters & Banners',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: 'Poster 1' },
+      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'Poster 2' },
+      { src: 'https://images.unsplash.com/photo-1503011809194-c80c70efe5e8?w=800&q=80', alt: 'Poster 3' },
+      { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=800&q=80', alt: 'Banner' },
+    ],
+  },
+  {
+    id: 'menus',
+    icon: Calendar,
+    title: 'Menu Design',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80', alt: 'Menu 1' },
+      { src: 'https://images.unsplash.com/photo-1543353071-10c8ba85a904?w=800&q=80', alt: 'Menu 2' },
+      { src: 'https://images.unsplash.com/photo-1551218372-a8789b81b253?w=800&q=80', alt: 'Menu 3' },
+      { src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80', alt: 'Menu 4' },
+    ],
+  },
+  {
+    id: 'social',
+    icon: Share2,
+    title: 'Social Media Creatives',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80', alt: 'Social 1' },
+      { src: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80', alt: 'Social 2' },
+      { src: 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&q=80', alt: 'Social 3' },
+      { src: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80', alt: 'Social 4' },
+    ],
+  },
+  {
+    id: 'event',
+    icon: Gift,
+    title: 'Event & Promotional',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80', alt: 'Event 1' },
+      { src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80', alt: 'Event 2' },
+      { src: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80', alt: 'Promo 1' },
+      { src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80', alt: 'Promo 2' },
+    ],
+  },
+  {
+    id: 'packaging',
+    icon: Package,
+    title: 'Packaging Design',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80', alt: 'Packaging 1' },
+      { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 2' },
+      { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 3' },
+      { src: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80', alt: 'Packaging 4' },
+    ],
+  },
 ];
 
 const printFeatures = [
