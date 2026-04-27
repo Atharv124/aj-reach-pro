@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import { TrustMetrics } from '@/components/home/TrustMetrics';
 import { HowItWorks } from '@/components/home/HowItWorks';
+import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
 
 const features = [
   {
@@ -215,6 +216,7 @@ const Distribution = () => {
       <main>
         <DistributionHero />
         <FeatureBlocks />
+        <GpsTrackedRoutes />
         <TrustMetrics />
         <HowItWorks />
         <WhyItWorks />
