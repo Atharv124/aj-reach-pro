@@ -2,22 +2,109 @@ import { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Palette, Printer, Package, Sparkles, CreditCard, FileText, Image, Calendar, Share2, Gift } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
+import { cn } from '@/lib/utils';
 
-const designServices = [
-  { icon: Sparkles, title: 'Business Logo & Branding', image: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80' },
-  { icon: CreditCard, title: 'Business Cards', image: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80' },
-  { icon: FileText, title: 'Flyers & Brochures', image: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80' },
-  { icon: Image, title: 'Posters & Banners', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80' },
-  { icon: Calendar, title: 'Menu Design', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80' },
-  { icon: Share2, title: 'Social Media Creatives', image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80' },
-  { icon: Gift, title: 'Event & Promotional Design', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80' },
-  { icon: Package, title: 'Packaging Design', image: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80' },
+type DesignService = {
+  id: string;
+  icon: typeof Sparkles;
+  title: string;
+  images: { src: string; alt: string }[];
+};
+
+const designServices: DesignService[] = [
+  {
+    id: 'logo',
+    icon: Sparkles,
+    title: 'Logo & Branding',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80', alt: 'Logo design 1' },
+      { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'Logo design 2' },
+      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'Logo design 3' },
+      { src: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80', alt: 'Logo design 4' },
+    ],
+  },
+  {
+    id: 'cards',
+    icon: CreditCard,
+    title: 'Business Cards',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'Business card 1' },
+      { src: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=800&q=80', alt: 'Business card 2' },
+      { src: 'https://images.unsplash.com/photo-1606293459339-cb8a3f56b7e2?w=800&q=80', alt: 'Business card 3' },
+      { src: 'https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=800&q=80', alt: 'Business card 4' },
+    ],
+  },
+  {
+    id: 'flyers',
+    icon: FileText,
+    title: 'Flyers & Brochures',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80', alt: 'Flyer 1' },
+      { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80', alt: 'Flyer 2' },
+      { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80', alt: 'Brochure 1' },
+      { src: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&q=80', alt: 'Brochure 2' },
+    ],
+  },
+  {
+    id: 'posters',
+    icon: Image,
+    title: 'Posters & Banners',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: 'Poster 1' },
+      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'Poster 2' },
+      { src: 'https://images.unsplash.com/photo-1503011809194-c80c70efe5e8?w=800&q=80', alt: 'Poster 3' },
+      { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=800&q=80', alt: 'Banner' },
+    ],
+  },
+  {
+    id: 'menus',
+    icon: Calendar,
+    title: 'Menu Design',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80', alt: 'Menu 1' },
+      { src: 'https://images.unsplash.com/photo-1543353071-10c8ba85a904?w=800&q=80', alt: 'Menu 2' },
+      { src: 'https://images.unsplash.com/photo-1551218372-a8789b81b253?w=800&q=80', alt: 'Menu 3' },
+      { src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80', alt: 'Menu 4' },
+    ],
+  },
+  {
+    id: 'social',
+    icon: Share2,
+    title: 'Social Media Creatives',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80', alt: 'Social 1' },
+      { src: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80', alt: 'Social 2' },
+      { src: 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&q=80', alt: 'Social 3' },
+      { src: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80', alt: 'Social 4' },
+    ],
+  },
+  {
+    id: 'event',
+    icon: Gift,
+    title: 'Event & Promotional',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80', alt: 'Event 1' },
+      { src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80', alt: 'Event 2' },
+      { src: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80', alt: 'Promo 1' },
+      { src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80', alt: 'Promo 2' },
+    ],
+  },
+  {
+    id: 'packaging',
+    icon: Package,
+    title: 'Packaging Design',
+    images: [
+      { src: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80', alt: 'Packaging 1' },
+      { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 2' },
+      { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 3' },
+      { src: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80', alt: 'Packaging 4' },
+    ],
+  },
 ];
 
 const printFeatures = [
@@ -89,13 +176,14 @@ function PrintingHero() {
 
 function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
-  const [selectedService, setSelectedService] = useState<typeof designServices[0] | null>(null);
+  const [activeId, setActiveId] = useState<string>(designServices[0].id);
+  const active = designServices.find((s) => s.id === activeId) ?? designServices[0];
 
   return (
     <section ref={ref} className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
@@ -108,61 +196,60 @@ function DesignServices() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {designServices.map((service, index) => (
-            <motion.div
-              key={service.title}
-              className="bg-card rounded-xl p-6 border border-border hover:border-violet-300/50 hover:shadow-soft transition-all duration-300 group flex flex-col items-center text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              whileHover={{ y: -4 }}
-            >
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-4 group-hover:from-primary/20 group-hover:to-violet-200 transition-colors">
-                <service.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-4">
+        {/* Pill tabs */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 max-w-5xl mx-auto">
+          {designServices.map((service) => {
+            const isActive = service.id === activeId;
+            const Icon = service.icon;
+            return (
+              <button
+                key={service.id}
+                onClick={() => setActiveId(service.id)}
+                className={cn(
+                  'inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold border transition-all duration-300',
+                  isActive
+                    ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
+                    : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                )}
+              >
+                <Icon className="w-4 h-4" />
                 {service.title}
-              </h3>
-              <div className="mt-auto">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedService(service)}
-                  className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                >
-                  See Examples
-                </Button>
-              </div>
-            </motion.div>
-          ))}
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
-        <DialogContent className="max-w-3xl p-0 overflow-hidden">
-          <DialogTitle className="sr-only">
-            {selectedService?.title} Example
-          </DialogTitle>
-          {selectedService && (
-            <div className="relative">
-              <div className="p-6 border-b border-border">
-                <h3 className="text-xl font-bold text-foreground flex items-center gap-3">
-                  <selectedService.icon className="w-6 h-6 text-primary" />
-                  {selectedService.title}
-                </h3>
-              </div>
-              <div className="p-6">
+        {/* Image grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35 }}
+          >
+            {active.images.map((img, i) => (
+              <motion.div
+                key={img.src + i}
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
+                whileHover={{ y: -4 }}
+              >
                 <img
-                  src={selectedService.image}
-                  alt={`${selectedService.title} example`}
-                  className="w-full h-auto rounded-lg object-cover max-h-[500px]"
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover grayscale-[100%] saturate-[0.2] brightness-95 transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-[1.04]"
                 />
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-0" />
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 }
