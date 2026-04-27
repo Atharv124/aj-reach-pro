@@ -71,18 +71,23 @@ export function BrandValueStrip() {
           >
             <div className="flex flex-wrap items-center justify-center gap-x-2 text-xl sm:text-2xl text-foreground font-medium">
               <span>Everything You Need,</span>
-              <RotatingText
-                texts={['Design', 'Print', 'Delivery', 'All In One Place']}
-                mainClassName="px-3 py-1 bg-gradient-to-r from-primary to-purple-600 text-primary-foreground overflow-hidden rounded-lg shadow-md"
-                staggerFrom={'last'}
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                exit={{ y: '-120%' }}
-                staggerDuration={0.025}
-                splitLevelClassName="overflow-hidden pb-1"
-                transition={{ type: 'spring', damping: 30, stiffness: 400 }}
-                rotationInterval={2200}
-              />
+              <span className="relative inline-grid px-3 py-1 rounded-lg bg-gradient-to-r from-primary to-purple-600 text-primary-foreground shadow-md overflow-hidden">
+                <span aria-hidden className="invisible whitespace-nowrap [grid-area:1/1]">All In One Place</span>
+                <span className="relative [grid-area:1/1] flex items-center justify-center overflow-hidden">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={ROTATING_WORDS[wordIndex]}
+                      initial={{ y: '100%', opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: '-100%', opacity: 0 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="block whitespace-nowrap"
+                    >
+                      {ROTATING_WORDS[wordIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </span>
             </div>
             <motion.div
               className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-0.5 bg-primary rounded-full"
