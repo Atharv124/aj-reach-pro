@@ -22,8 +22,8 @@ const sizeTabs: SizeTab[] = [
     dimensions: '297 × 420 mm',
     examples: [
       { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: 'A3 poster design' },
-      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'A3 promotional poster' },
-      { src: 'https://images.unsplash.com/photo-1503011809194-c80c70efe5e8?w=800&q=80', alt: 'A3 event poster' },
+      { src: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=800&q=80', alt: 'A3 promotional poster' },
+      { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=800&q=80', alt: 'A3 event poster' },
     ],
   },
   {

@@ -25,7 +25,7 @@ const designServices: DesignService[] = [
     images: [
       { src: 'https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80', alt: 'Logo design 1' },
       { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'Logo design 2' },
-      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'Logo design 3' },
+      { src: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=800&q=80', alt: 'Logo design 3' },
       { src: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80', alt: 'Logo design 4' },
     ],
   },
@@ -36,7 +36,7 @@ const designServices: DesignService[] = [
     images: [
       { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'Business card 1' },
       { src: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=800&q=80', alt: 'Business card 2' },
-      { src: 'https://images.unsplash.com/photo-1606293459339-cb8a3f56b7e2?w=800&q=80', alt: 'Business card 3' },
+      { src: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80', alt: 'Business card 3' },
       { src: 'https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=800&q=80', alt: 'Business card 4' },
     ],
   },
@@ -57,8 +57,8 @@ const designServices: DesignService[] = [
     title: 'Posters & Banners',
     images: [
       { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: 'Poster 1' },
-      { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b8?w=800&q=80', alt: 'Poster 2' },
-      { src: 'https://images.unsplash.com/photo-1503011809194-c80c70efe5e8?w=800&q=80', alt: 'Poster 3' },
+      { src: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=800&q=80', alt: 'Poster 2' },
+      { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=800&q=80', alt: 'Poster 3' },
       { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=800&q=80', alt: 'Banner' },
     ],
   },
@@ -102,7 +102,7 @@ const designServices: DesignService[] = [
     images: [
       { src: 'https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80', alt: 'Packaging 1' },
       { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 2' },
-      { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80', alt: 'Packaging 3' },
+      { src: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800&q=80', alt: 'Packaging 3' },
       { src: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800&q=80', alt: 'Packaging 4' },
     ],
   },

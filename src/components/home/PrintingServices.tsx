@@ -126,7 +126,7 @@ export function PrintingServices() {
                     key={current.id}
                     src={current.img}
                     alt={current.alt}
-                    className="absolute inset-0 w-full h-full object-cover grayscale-[100%] saturate-[0.2] brightness-95 transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-[1.03]"
+                    className="absolute inset-0 w-full h-full object-cover transition-[filter,transform] duration-700 ease-out md:grayscale-[100%] md:saturate-[0.2] md:brightness-95 md:group-hover:grayscale-0 md:group-hover:saturate-100 md:group-hover:brightness-100 md:group-hover:scale-[1.03]"
                     loading="lazy"
                     initial={{ opacity: 0, scale: 1.04 }}
                     animate={{ opacity: 1, scale: 1 }}
