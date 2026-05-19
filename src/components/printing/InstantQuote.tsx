@@ -75,10 +75,10 @@ export function InstantQuote() {
           transition={{ duration: 0.6 }}
           className="max-w-6xl mx-auto"
         >
-          <div className="relative rounded-3xl bg-gradient-to-br from-violet-50 via-white to-purple-50 border border-primary/10 shadow-elevated overflow-hidden">
-            {/* Decorative orb */}
-            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br from-violet-300/30 to-primary/10 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gradient-to-tr from-purple-300/20 to-primary/10 blur-3xl pointer-events-none" />
+          <div className="relative rounded-3xl bg-white border border-border shadow-elevated overflow-hidden">
+            {/* Subtle decorative orb */}
+            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-violet-100/40 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-purple-100/30 blur-3xl pointer-events-none" />
 
             <div className="relative grid lg:grid-cols-[1.5fr_1fr]">
               {/* Selectors */}
