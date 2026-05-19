@@ -361,6 +361,7 @@ const Printing = () => {
       <Header />
       <main>
         <PrintingHero />
+        <InstantQuote />
         <DesignServices />
         <PrintingOverview />
       </main>
