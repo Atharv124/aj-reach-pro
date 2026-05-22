@@ -76,9 +76,9 @@ export function InstantQuote() {
           className="max-w-6xl mx-auto"
         >
           <div className="relative rounded-3xl bg-white border border-border shadow-elevated overflow-hidden">
-            {/* Subtle decorative orb */}
-            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-violet-100/40 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-purple-100/30 blur-3xl pointer-events-none" />
+            {/* Subtle decorative orbs */}
+            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-slate-200/30 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-slate-200/20 blur-3xl pointer-events-none" />
 
             <div className="relative grid lg:grid-cols-[1.5fr_1fr]">
               {/* Selectors */}
