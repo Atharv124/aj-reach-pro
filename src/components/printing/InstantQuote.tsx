@@ -144,10 +144,10 @@ export function InstantQuote() {
                         key={f}
                         onClick={() => setFold(f)}
                         className={cn(
-                          'px-4 py-2 rounded-full text-sm font-semibold border transition-all',
+                          'px-4 py-2 rounded-full text-sm font-semibold border-2 transition-all',
                           fold === f
-                            ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
-                            : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-transparent bg-muted text-muted-foreground hover:bg-muted/80'
                         )}
                       >
                         {f}
