@@ -95,10 +95,10 @@ export function InstantQuote() {
                         key={s.key}
                         onClick={() => setSize(s.key)}
                         className={cn(
-                          'px-3 py-2.5 rounded-xl text-sm font-semibold border transition-all',
+                          'px-3 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all',
                           size === s.key
-                            ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
-                            : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-transparent bg-muted text-muted-foreground hover:bg-muted/80'
                         )}
                       >
                         {s.label}
