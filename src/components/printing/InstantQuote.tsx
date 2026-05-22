@@ -76,9 +76,9 @@ export function InstantQuote() {
           className="max-w-6xl mx-auto"
         >
           <div className="relative rounded-3xl bg-white border border-border shadow-elevated overflow-hidden">
-            {/* Subtle decorative orb */}
-            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-violet-100/40 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-purple-100/30 blur-3xl pointer-events-none" />
+            {/* Subtle decorative orbs */}
+            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-slate-200/30 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-slate-200/20 blur-3xl pointer-events-none" />
 
             <div className="relative grid lg:grid-cols-[1.5fr_1fr]">
               {/* Selectors */}
@@ -95,10 +95,10 @@ export function InstantQuote() {
                         key={s.key}
                         onClick={() => setSize(s.key)}
                         className={cn(
-                          'px-3 py-2.5 rounded-xl text-sm font-semibold border transition-all',
+                          'px-3 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all',
                           size === s.key
-                            ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
-                            : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-transparent bg-muted text-muted-foreground hover:bg-muted/80'
                         )}
                       >
                         {s.label}
@@ -119,10 +119,10 @@ export function InstantQuote() {
                         key={q}
                         onClick={() => setQty(q)}
                         className={cn(
-                          'px-2 py-2.5 rounded-xl text-sm font-semibold border transition-all',
+                          'px-2 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all',
                           qty === q
-                            ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
-                            : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-transparent bg-muted text-muted-foreground hover:bg-muted/80'
                         )}
                       >
                         {formatQty(q)}
@@ -144,10 +144,10 @@ export function InstantQuote() {
                         key={f}
                         onClick={() => setFold(f)}
                         className={cn(
-                          'px-4 py-2 rounded-full text-sm font-semibold border transition-all',
+                          'px-4 py-2 rounded-full text-sm font-semibold border-2 transition-all',
                           fold === f
-                            ? 'bg-gradient-to-r from-primary to-violet-600 text-white border-transparent shadow-elevated'
-                            : 'bg-white text-foreground border-border hover:border-primary/40 hover:text-primary'
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-transparent bg-muted text-muted-foreground hover:bg-muted/80'
                         )}
                       >
                         {f}
@@ -158,9 +158,9 @@ export function InstantQuote() {
               </div>
 
               {/* Price card */}
-              <div className="relative bg-gradient-to-br from-primary to-violet-700 text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div className="relative bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
-                  <p className="uppercase tracking-wider text-xs text-white/70 mb-2">Indicative Price</p>
+                  <p className="uppercase tracking-wider text-xs text-slate-400 mb-2">Indicative Price</p>
                   <motion.div
                     key={`${size}-${qty}`}
                     initial={{ opacity: 0, y: 10 }}
@@ -171,25 +171,25 @@ export function InstantQuote() {
                     <span className="text-5xl sm:text-6xl font-bold tabular-nums">
                       £{price.toFixed(0)}
                     </span>
-                    <span className="text-white/70 text-lg">.00</span>
+                    <span className="text-slate-400 text-lg">.00</span>
                   </motion.div>
 
-                  <div className="space-y-2 text-sm text-white/85 border-t border-white/20 pt-4">
+                  <div className="space-y-2 text-sm text-slate-300 border-t border-white/10 pt-4">
                     <div className="flex justify-between">
                       <span>Size</span>
-                      <span className="font-semibold">{sizes.find(s => s.key === size)?.label}</span>
+                      <span className="font-semibold text-white">{sizes.find(s => s.key === size)?.label}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Quantity</span>
-                      <span className="font-semibold">{formatQty(qty)} leaflets</span>
+                      <span className="font-semibold text-white">{formatQty(qty)} leaflets</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Fold</span>
-                      <span className="font-semibold">{fold}</span>
+                      <span className="font-semibold text-white">{fold}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Per unit</span>
-                      <span className="font-semibold">{perUnit.toFixed(2)}p</span>
+                      <span className="font-semibold text-white">{perUnit.toFixed(2)}p</span>
                     </div>
                   </div>
                 </div>
@@ -198,7 +198,7 @@ export function InstantQuote() {
                   <Button
                     asChild
                     size="lg"
-                    className="w-full bg-white text-primary hover:bg-white/90 font-semibold shadow-elevated"
+                    className="w-full bg-white text-slate-900 hover:bg-slate-100 font-semibold"
                   >
                     <a
                       href={`https://wa.me/447473444003?text=${waMessage}`}
@@ -212,11 +212,11 @@ export function InstantQuote() {
                     asChild
                     variant="outline"
                     size="lg"
-                    className="w-full bg-transparent border-white/40 text-white hover:bg-white/10 hover:text-white"
+                    className="w-full bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white"
                   >
                     <Link to="/contact">Request Full Quote</Link>
                   </Button>
-                  <p className="text-[11px] text-white/60 text-center pt-1">
+                  <p className="text-[11px] text-slate-500 text-center pt-1">
                     Prices are indicative. Final quote may vary based on artwork & finish.
                   </p>
                 </div>
