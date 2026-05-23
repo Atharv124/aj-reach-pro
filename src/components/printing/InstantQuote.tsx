@@ -155,14 +155,8 @@ export function InstantQuote() {
 
               {/* Price card — Spruce Teal */}
               <div className="relative bg-teal-700 text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden">
-                <div className="absolute inset-0 opacity-10 pointer-events-none">
-                  <svg width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <pattern id="pattern-spruce" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M0 40L40 0" stroke="currentColor" strokeWidth="1" />
-                    </pattern>
-                    <rect width="100%" height="100%" fill="url(#pattern-spruce)" />
-                  </svg>
-                </div>
+
+
 
                 <div className="relative z-10">
                   <p className="uppercase tracking-widest text-[10px] font-bold text-teal-100 mb-2">Indicative Price</p>
