@@ -75,7 +75,7 @@ export function InstantQuote() {
           transition={{ duration: 0.6 }}
           className="max-w-6xl mx-auto"
         >
-          <div className="relative rounded-3xl bg-white border border-border shadow-elevated overflow-hidden">
+          <div className="relative rounded-3xl bg-white border border-blue-100 shadow-xl shadow-blue-900/5 overflow-hidden">
             <div className="relative grid lg:grid-cols-[1.5fr_1fr]">
               {/* Selectors */}
               <div className="p-6 sm:p-8 lg:p-10 space-y-7">
