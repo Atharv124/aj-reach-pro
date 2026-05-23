@@ -153,10 +153,19 @@ export function InstantQuote() {
                 </div>
               </div>
 
-              {/* Price card — Light Slate */}
-              <div className="relative bg-muted/60 border-l border-border p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                <div>
-                  <p className="uppercase tracking-wider text-[10px] font-bold text-muted-foreground mb-2">Indicative Price</p>
+              {/* Price card — Spruce Teal */}
+              <div className="relative bg-teal-700 text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden">
+                <div className="absolute inset-0 opacity-10 pointer-events-none">
+                  <svg width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <pattern id="pattern-spruce" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M0 40L40 0" stroke="currentColor" strokeWidth="1" />
+                    </pattern>
+                    <rect width="100%" height="100%" fill="url(#pattern-spruce)" />
+                  </svg>
+                </div>
+
+                <div className="relative z-10">
+                  <p className="uppercase tracking-widest text-[10px] font-bold text-teal-100 mb-2">Indicative Price</p>
                   <motion.div
                     key={`${size}-${qty}`}
                     initial={{ opacity: 0, y: 10 }}
@@ -164,37 +173,37 @@ export function InstantQuote() {
                     transition={{ duration: 0.3 }}
                     className="flex items-baseline gap-1 mb-4"
                   >
-                    <span className="text-5xl sm:text-6xl font-extrabold tabular-nums text-foreground leading-none">
+                    <span className="text-5xl sm:text-6xl font-extrabold tabular-nums text-white leading-none">
                       £{price.toFixed(0)}
                     </span>
-                    <span className="text-xl font-bold text-muted-foreground">.00</span>
+                    <span className="text-xl font-bold text-teal-200">.00</span>
                   </motion.div>
 
                   <div className="space-y-3 text-sm mt-8">
                     <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Size</span>
-                      <span className="font-semibold text-foreground">{sizes.find(s => s.key === size)?.label}</span>
+                      <span className="text-teal-100/80">Size</span>
+                      <span className="font-semibold text-white">{sizes.find(s => s.key === size)?.label}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Quantity</span>
-                      <span className="font-semibold text-foreground">{formatQty(qty)} leaflets</span>
+                      <span className="text-teal-100/80">Quantity</span>
+                      <span className="font-semibold text-white">{formatQty(qty)} leaflets</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Fold</span>
-                      <span className="font-semibold text-foreground">{fold}</span>
+                      <span className="text-teal-100/80">Fold</span>
+                      <span className="font-semibold text-white">{fold}</span>
                     </div>
-                    <div className="flex justify-between items-center pt-3 border-t border-border">
-                      <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Per unit</span>
-                      <span className="text-lg font-bold text-primary">{perUnit.toFixed(2)}p</span>
+                    <div className="flex justify-between items-center pt-3 border-t border-teal-600">
+                      <span className="text-xs font-medium text-teal-100 uppercase tracking-wider">Per unit</span>
+                      <span className="text-lg font-bold text-teal-200">{perUnit.toFixed(2)}p</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 space-y-2">
+                <div className="relative z-10 mt-6 space-y-2">
                   <Button
                     asChild
                     size="lg"
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-soft"
+                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
                   >
                     <a
                       href={`https://wa.me/447473444003?text=${waMessage}`}
@@ -208,11 +217,11 @@ export function InstantQuote() {
                     asChild
                     variant="outline"
                     size="lg"
-                    className="w-full bg-white border-border text-foreground hover:bg-muted font-semibold"
+                    className="w-full bg-transparent border-teal-400/40 text-teal-50 hover:bg-teal-800/40 hover:text-white font-semibold"
                   >
                     <Link to="/contact">Request Full Quote</Link>
                   </Button>
-                  <p className="text-[11px] text-muted-foreground text-center pt-1">
+                  <p className="text-[11px] text-teal-100/80 text-center pt-1">
                     Prices are indicative. Final quote may vary based on artwork & finish.
                   </p>
                 </div>
