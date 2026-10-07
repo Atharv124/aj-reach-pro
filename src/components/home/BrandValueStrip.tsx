@@ -6,13 +6,14 @@ import BorderGlow from '@/components/ui/BorderGlow';
 interface ServiceButton {
   icon: LucideIcon;
   label: string;
+  description: string;
   targetId: string;
 }
 
 const SERVICES: ServiceButton[] = [
-  { icon: Paintbrush, label: 'Design', targetId: 'design-services' },
-  { icon: Printer, label: 'Print', targetId: 'printing-services' },
-  { icon: Truck, label: 'Deliver', targetId: 'leaflet-distribution' },
+  { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', targetId: 'design-services' },
+  { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', targetId: 'printing-services' },
+  { icon: Truck, label: 'Deliver', description: 'GPS-tracked door-to-door distribution', targetId: 'leaflet-distribution' },
 ];
 
 export function BrandValueStrip() {
@@ -45,7 +46,7 @@ export function BrandValueStrip() {
 
               {/* Glowing service buttons */}
               <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2">
-                {SERVICES.map(({ icon: Icon, label, targetId }, idx) => (
+                {SERVICES.map(({ icon: Icon, label, description, targetId }, idx) => (
                   <motion.div
                     key={label}
                     initial={{ opacity: 0, y: 16 }}
