@@ -176,20 +176,27 @@ function WhyItWorks() {
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.title}
-              className="bg-white/80 backdrop-blur-sm rounded-xl p-6 border border-violet-100 hover:border-violet-300/50 transition-all duration-300"
+              className="group relative overflow-hidden bg-white rounded-2xl p-7 border border-violet-100 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-primary/40 transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-4">
-                <benefit.icon className="w-6 h-6 text-primary" />
+              {/* Gradient accent bar */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-violet-500 to-purple-400 opacity-70 group-hover:opacity-100 transition-opacity" />
+              {/* Soft corner glow */}
+              <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-gradient-to-br from-primary/15 to-violet-200/20 blur-2xl group-hover:from-primary/25 transition-all" />
+
+              <div className="relative">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-violet-600 flex items-center justify-center mb-5 shadow-lg shadow-primary/25 group-hover:scale-110 transition-transform duration-300">
+                  <benefit.icon className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-2">
+                  {benefit.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {benefit.description}
+                </p>
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                {benefit.title}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {benefit.description}
-              </p>
             </motion.div>
           ))}
         </div>
