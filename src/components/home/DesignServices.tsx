@@ -99,7 +99,7 @@ export function DesignServices() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.5, delay: 0.15 }}
         >
-          <div className="inline-flex bg-violet-50 border border-violet-100 rounded-full p-1.5">
+          <div className="inline-flex flex-wrap justify-center bg-violet-50 border border-violet-100 rounded-full p-1.5">
             {sizeTabs.map((tab) => (
               <button
                 key={tab.id}

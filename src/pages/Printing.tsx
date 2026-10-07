@@ -110,12 +110,12 @@ const designServices: DesignService[] = [
 ];
 
 const printFeatures = [
+  'Full-colour printing on various paper weights — 90gsm, 130gsm, 170gsm & 250gsm',
+  'Sizes from A6 up to A3, plus A2 & A1 posters',
   'Quantities from 5,000 to 100,000+',
-  'Sizes: A6, A5, A4, A4 Extended & A3',
-  'Full-colour printing on premium paper',
   'Matte or gloss finishes',
+  'Half, tri, Z, roll & W folding options',
   'Fast turnaround — printed today',
-  'Folding options available',
 ];
 
 const printSizes = ['A6', 'A5', 'A4', 'A4 Extended', 'A3'];
@@ -281,7 +281,7 @@ function PrintingOverview() {
               High-Quality Printing Services
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              We handle design, print, and distribution together - ensuring consistency and quality control at every step. Your materials arrive ready to make an impact.
+              Crisp, vibrant full-colour printing on the paper weight that suits your campaign — from lightweight 90gsm leaflets to premium 250gsm card. Every run is quality-checked before it leaves us.
             </p>
 
             <ul className="space-y-4 mb-8">
