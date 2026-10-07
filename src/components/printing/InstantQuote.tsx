@@ -47,7 +47,7 @@ export function InstantQuote() {
   );
 
   return (
-    <section className="py-16 sm:py-20 bg-background relative overflow-hidden">
+    <section id="instant-quote" className="py-16 sm:py-20 bg-background relative overflow-hidden scroll-mt-24">
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -198,7 +198,7 @@ export function InstantQuote() {
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-600/20 active:scale-[0.98]"
                   >
                     <a
-                      href={`https://wa.me/447473444003?text=${waMessage}`}
+                      href={`https://wa.me/447429477541?text=${waMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

@@ -7,46 +7,62 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface SizeTab {
-  id: 'A3' | 'A4' | 'A5';
+  id: 'A5' | 'A4' | 'A3' | 'A2' | 'A1';
   label: string;
   description: string;
   dimensions: string;
   examples: { src: string; alt: string }[];
 }
 
+const leafletExamples = (size: string) => [
+  { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80', alt: `${size} leaflet design` },
+  { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80', alt: `${size} promotional leaflet` },
+  { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80', alt: `${size} folded leaflet` },
+];
+
+const posterExamples = (size: string) => [
+  { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: `${size} poster design` },
+  { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=800&q=80', alt: `${size} event poster` },
+  { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=800&q=80', alt: `${size} display poster` },
+];
+
+const posterDescription = 'Bold, large-format poster designs that command attention — perfect for shop windows, walls, and high-impact advertising campaigns.';
+
 const sizeTabs: SizeTab[] = [
   {
-    id: 'A3',
-    label: 'A3',
-    description: 'Bold, large-format designs that command attention — perfect for posters, window displays, and high-impact campaigns.',
-    dimensions: '297 × 420 mm',
-    examples: [
-      { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: 'A3 poster design' },
-      { src: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=800&q=80', alt: 'A3 promotional poster' },
-      { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=800&q=80', alt: 'A3 event poster' },
-    ],
+    id: 'A5',
+    label: 'A5',
+    description: 'Compact and cost-effective — the most popular leaflet size for door-to-door distribution and direct mail campaigns.',
+    dimensions: '148 × 210 mm',
+    examples: leafletExamples('A5'),
   },
   {
     id: 'A4',
     label: 'A4',
-    description: 'Versatile and professional — ideal for menus, brochures, service sheets, and corporate marketing materials.',
+    description: 'Versatile and professional leaflets — ideal for menus, service lists, offers and detailed promotions, flat or folded.',
     dimensions: '210 × 297 mm',
-    examples: [
-      { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80', alt: 'A4 brochure design' },
-      { src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80', alt: 'A4 menu design' },
-      { src: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80', alt: 'A4 marketing flyer' },
-    ],
+    examples: leafletExamples('A4'),
   },
   {
-    id: 'A5',
-    label: 'A5',
-    description: 'Compact and cost-effective — the most popular size for door-to-door leaflet distribution and direct mail.',
-    dimensions: '148 × 210 mm',
-    examples: [
-      { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80', alt: 'A5 leaflet design' },
-      { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80', alt: 'A5 promotional leaflet' },
-      { src: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&q=80', alt: 'A5 service flyer' },
-    ],
+    id: 'A3',
+    label: 'A3',
+    description: 'Our largest leaflet format — maximum space for menus, multi-offer layouts and folded campaigns that really stand out on the doormat.',
+    dimensions: '297 × 420 mm',
+    examples: leafletExamples('A3'),
+  },
+  {
+    id: 'A2',
+    label: 'A2',
+    description: posterDescription,
+    dimensions: '420 × 594 mm',
+    examples: posterExamples('A2'),
+  },
+  {
+    id: 'A1',
+    label: 'A1',
+    description: posterDescription,
+    dimensions: '594 × 841 mm',
+    examples: posterExamples('A1'),
   },
 ];
 
@@ -83,13 +99,13 @@ export function DesignServices() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.5, delay: 0.15 }}
         >
-          <div className="inline-flex bg-violet-50 border border-violet-100 rounded-full p-1.5">
+          <div className="inline-flex flex-wrap justify-center bg-violet-50 border border-violet-100 rounded-full p-1.5">
             {sizeTabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActive(tab.id)}
                 className={cn(
-                  'px-6 sm:px-8 py-2.5 text-sm sm:text-base font-semibold rounded-full transition-all',
+                  'px-5 sm:px-7 py-2.5 text-sm sm:text-base font-semibold rounded-full transition-all',
                   active === tab.id
                     ? 'bg-gradient-to-r from-primary to-violet-600 text-white shadow-md'
                     : 'text-muted-foreground hover:text-foreground'

@@ -18,13 +18,13 @@ const Index = () => {
       <main>
         <HeroSection />
         <BrandValueStrip />
+        <AboutSection />
         <HowItWorks />
         <ClientLogos />
         <DesignServices />
         <PrintingServices />
         <LeafletDistributionSection />
         <AreasWeCover />
-        <AboutSection />
         <CTASection />
       </main>
       <Footer />

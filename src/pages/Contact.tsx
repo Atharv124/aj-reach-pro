@@ -57,14 +57,14 @@ function ContactClientLogos() {
   );
 }
 
-const WHATSAPP_NUMBER = '447473444003';
+const WHATSAPP_NUMBER = '447429477541';
 
 const contactCards = [
   {
     icon: Phone,
     title: '(+44) 7473 444003',
     description: 'Call us anytime for a quick chat about your leaflet campaign or to get a fast quote.',
-    action: 'tel:07473444003',
+    action: 'tel:07429477541',
   },
   {
     icon: Mail,

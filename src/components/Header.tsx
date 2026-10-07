@@ -37,29 +37,29 @@ export function Header() {
       )}
     >
       {/* Main navigation */}
-      <nav className="container mx-auto px-4 py-4">
+      <nav className="container mx-auto px-4 py-5">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3.5">
             <img
               src={ajLogo}
               alt="A&J Leaflets logo"
-              className="w-11 h-11 rounded-lg object-cover shadow-soft"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shadow-soft"
             />
             <div className="hidden sm:block leading-tight">
-              <span className="font-bold text-lg text-foreground">A&J Leaflets</span>
-              <span className="block text-xs text-muted-foreground">Design | Print | Distribution</span>
+              <span className="font-bold text-xl sm:text-2xl text-foreground">A&J Leaflets</span>
+              <span className="block text-sm text-muted-foreground">Design | Print | Distribution</span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-9">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors",
+                  "text-base font-medium transition-colors",
                   location.pathname === link.href
                     ? "text-primary"
                     : "text-foreground/80 hover:text-primary"
@@ -73,7 +73,7 @@ export function Header() {
           {/* CTA Buttons */}
           <div className="flex items-center gap-2 sm:gap-3">
             <a
-              href="https://wa.me/447473444003?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
+              href="https://wa.me/447429477541?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#25D366] text-white shadow-soft hover:scale-105 transition-transform"
@@ -117,7 +117,7 @@ export function Header() {
                     </Link>
                   </Button>
                   <a
-                    href="https://wa.me/447473444003?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
+                    href="https://wa.me/447429477541?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsMobileMenuOpen(false)}

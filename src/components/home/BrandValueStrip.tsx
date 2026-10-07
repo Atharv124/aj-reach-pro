@@ -6,13 +6,14 @@ import BorderGlow from '@/components/ui/BorderGlow';
 interface ServiceButton {
   icon: LucideIcon;
   label: string;
+  description: string;
   targetId: string;
 }
 
 const SERVICES: ServiceButton[] = [
-  { icon: Paintbrush, label: 'Design', targetId: 'design-services' },
-  { icon: Printer, label: 'Print', targetId: 'printing-services' },
-  { icon: Truck, label: 'Deliver', targetId: 'leaflet-distribution' },
+  { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', targetId: 'design-services' },
+  { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', targetId: 'printing-services' },
+  { icon: Truck, label: 'Deliver', description: 'GPS-tracked door-to-door distribution', targetId: 'leaflet-distribution' },
 ];
 
 export function BrandValueStrip() {
@@ -45,7 +46,7 @@ export function BrandValueStrip() {
 
               {/* Glowing service buttons */}
               <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2">
-                {SERVICES.map(({ icon: Icon, label, targetId }, idx) => (
+                {SERVICES.map(({ icon: Icon, label, description, targetId }, idx) => (
                   <motion.div
                     key={label}
                     initial={{ opacity: 0, y: 16 }}
@@ -64,10 +65,15 @@ export function BrandValueStrip() {
                       <button
                         type="button"
                         onClick={() => scrollTo(targetId)}
-                        className="group flex min-w-[170px] sm:min-w-[200px] items-center justify-center gap-3 px-7 py-4 text-base sm:text-lg font-semibold text-foreground transition-colors hover:text-primary"
+                        className="group flex min-w-[190px] sm:min-w-[220px] flex-col items-center justify-center gap-1.5 px-7 py-5 text-foreground transition-colors hover:text-primary"
                       >
-                        <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
-                        <span>{label}</span>
+                        <span className="flex items-center gap-3 text-base sm:text-lg font-semibold">
+                          <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
+                          {label}
+                        </span>
+                        <span className="text-xs sm:text-sm font-normal text-muted-foreground text-center leading-snug">
+                          {description}
+                        </span>
                       </button>
                     </BorderGlow>
                   </motion.div>
