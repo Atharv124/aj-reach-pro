@@ -198,7 +198,7 @@ export function InstantQuote() {
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-600/20 active:scale-[0.98]"
                   >
                     <a
-                      href={`https://wa.me/447473444003?text=${waMessage}`}
+                      href={`https://wa.me/447429477541?text=${waMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

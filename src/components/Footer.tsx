@@ -54,7 +54,7 @@ export function Footer() {
 
             <div className="flex items-center gap-3 mt-6">
               <a
-                href="https://wa.me/447473444003"
+                href="https://wa.me/447429477541"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 transition-transform"
@@ -124,8 +124,8 @@ export function Footer() {
                 <p className="font-semibold text-foreground flex items-center gap-2">
                   <Phone className="w-4 h-4 text-primary" /> Call:
                 </p>
-                <a href="tel:07473444003" className="text-muted-foreground hover:text-primary transition-colors">
-                  07473 444003
+                <a href="tel:07429477541" className="text-muted-foreground hover:text-primary transition-colors">
+                  07429 477541
                 </a>
               </div>
               <div>

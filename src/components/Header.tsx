@@ -73,7 +73,7 @@ export function Header() {
           {/* CTA Buttons */}
           <div className="flex items-center gap-2 sm:gap-3">
             <a
-              href="https://wa.me/447473444003?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
+              href="https://wa.me/447429477541?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#25D366] text-white shadow-soft hover:scale-105 transition-transform"
@@ -117,7 +117,7 @@ export function Header() {
                     </Link>
                   </Button>
                   <a
-                    href="https://wa.me/447473444003?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
+                    href="https://wa.me/447429477541?text=Hi%21%20I%20would%20like%20to%20enquire%20about%20your%20leaflet%20distribution%20services."
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsMobileMenuOpen(false)}

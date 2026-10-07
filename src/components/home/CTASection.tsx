@@ -154,7 +154,7 @@ export function CTASection() {
                 asChild
               >
                 <a
-                  href="https://wa.me/447473444003"
+                  href="https://wa.me/447429477541"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -170,9 +170,9 @@ export function CTASection() {
                 className="text-lg px-8 py-6 bg-white/70 backdrop-blur-sm hover:bg-white"
                 asChild
               >
-                <a href="tel:07473444003">
+                <a href="tel:07429477541">
                   <Phone className="w-5 h-5 mr-2" />
-                  07473 444003
+                  07429 477541
                 </a>
               </Button>
             </motion.div>
