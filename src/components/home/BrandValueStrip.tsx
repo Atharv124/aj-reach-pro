@@ -65,10 +65,15 @@ export function BrandValueStrip() {
                       <button
                         type="button"
                         onClick={() => scrollTo(targetId)}
-                        className="group flex min-w-[170px] sm:min-w-[200px] items-center justify-center gap-3 px-7 py-4 text-base sm:text-lg font-semibold text-foreground transition-colors hover:text-primary"
+                        className="group flex min-w-[190px] sm:min-w-[220px] flex-col items-center justify-center gap-1.5 px-7 py-5 text-foreground transition-colors hover:text-primary"
                       >
-                        <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
-                        <span>{label}</span>
+                        <span className="flex items-center gap-3 text-base sm:text-lg font-semibold">
+                          <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
+                          {label}
+                        </span>
+                        <span className="text-xs sm:text-sm font-normal text-muted-foreground text-center leading-snug">
+                          {description}
+                        </span>
                       </button>
                     </BorderGlow>
                   </motion.div>
