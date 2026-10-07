@@ -159,8 +159,12 @@ function PrintingHero() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" className="text-lg px-8 shadow-elevated" asChild>
-                <Link to="/contact">Get a Free Quote</Link>
+              <Button
+                size="lg"
+                className="text-lg px-8 shadow-elevated"
+                onClick={() => document.getElementById('instant-quote')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Get a Free Quote
               </Button>
             </motion.div>
           </div>
