@@ -9,6 +9,7 @@ import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import { TrustMetrics } from '@/components/home/TrustMetrics';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
+import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
 
 const features = [
   {
@@ -224,6 +225,7 @@ const Distribution = () => {
         <DistributionHero />
         <FeatureBlocks />
         <AreasWeCover />
+        <GpsTrackedRoutes />
         <TrustMetrics />
         <HowItWorks />
         <WhyItWorks />
