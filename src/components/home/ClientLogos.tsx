@@ -10,29 +10,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 
-import grovebite from '@/assets/clients/grovebite.png';
-import fourElephants from '@/assets/clients/four-elephants.png';
-import chesters from '@/assets/clients/chesters.png';
-import daisyTandoori from '@/assets/clients/daisy-tandoori.png';
-import gulshan from '@/assets/clients/gulshan.png';
-import kanoha from '@/assets/clients/kanoha.png';
-import krunchys from '@/assets/clients/krunchys.png';
-import naafiah from '@/assets/clients/naafiah.png';
-import smokies from '@/assets/clients/smokies.png';
-import venicePapas from '@/assets/clients/venice-papas.png';
-
-const baseClients = [
-  { src: grovebite, name: 'Grovebite' },
-  { src: fourElephants, name: 'Four Elephants' },
-  { src: chesters, name: 'Chesters' },
-  { src: daisyTandoori, name: 'Daisy Tandoori' },
-  { src: gulshan, name: 'Gulshan' },
-  { src: kanoha, name: 'Kanoha' },
-  { src: krunchys, name: "Krunchy's" },
-  { src: naafiah, name: 'Naafiah' },
-  { src: smokies, name: 'Smokies' },
-  { src: venicePapas, name: 'Venice Papas' },
-];
+import { clientLogos as baseClients } from '@/lib/clientLogos';
 
 // Duplicated (shuffled) so the auto-scrolling loop always looks full
 const clients = [...baseClients, ...[...baseClients].reverse()];
@@ -74,11 +52,11 @@ export function ClientLogos() {
                   key={`${client.name}-${i}`}
                   className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
                 >
-                  <div className="h-24 sm:h-28 flex items-center justify-center rounded-xl bg-violet-50/50 border border-violet-100/60 px-3 transition-all hover:border-primary/30 hover:bg-violet-50">
+                  <div className="h-24 sm:h-28 flex items-center justify-center rounded-xl bg-card border border-border p-1 transition-all hover:border-primary/30 hover:bg-violet-50">
                     <img
                       src={client.src}
                       alt={client.name}
-                      className="max-h-[88px] sm:max-h-[104px] w-auto object-contain"
+                      className="h-full w-full object-contain"
                       loading="lazy"
                     />
                   </div>
