@@ -1,0 +1,4 @@
+# Project rules
+- Shared client-logo data lives in one module consumed by home and contact, so supplied identities remain consistent.
+- Route-level scroll handling resets ordinary page navigation and resolves explicit hash targets, so page changes never inherit the previous page's scroll position.
+- Printing and design showcases belong to Printing & Design rather than the homepage, keeping the home focused on company overview and distribution.

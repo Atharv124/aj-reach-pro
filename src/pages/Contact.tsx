@@ -9,29 +9,9 @@ import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles } from 'lucide-react
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import LogoLoop from '@/components/ui/LogoLoop';
-import grovebite from '@/assets/clients/grovebite.png';
-import fourElephants from '@/assets/clients/four-elephants.png';
-import chesters from '@/assets/clients/chesters.png';
-import daisyTandoori from '@/assets/clients/daisy-tandoori.png';
-import gulshan from '@/assets/clients/gulshan.png';
-import kanoha from '@/assets/clients/kanoha.png';
-import krunchys from '@/assets/clients/krunchys.png';
-import naafiah from '@/assets/clients/naafiah.png';
-import smokies from '@/assets/clients/smokies.png';
-import venicePapas from '@/assets/clients/venice-papas.png';
+import { clientLogos as clients } from '@/lib/clientLogos';
 
-const clientLogos = [
-  { src: grovebite, alt: 'Grovebite' },
-  { src: fourElephants, alt: 'Four Elephants' },
-  { src: chesters, alt: 'Chesters' },
-  { src: daisyTandoori, alt: 'Daisy Tandoori' },
-  { src: gulshan, alt: 'Gulshan' },
-  { src: kanoha, alt: 'Kanoha' },
-  { src: krunchys, alt: "Krunchy's" },
-  { src: naafiah, alt: 'Naafiah' },
-  { src: smokies, alt: 'Smokies' },
-  { src: venicePapas, alt: 'Venice Papas' },
-];
+const clientLogos = clients.map(({ src, name }) => ({ src, alt: name }));
 
 function ContactClientLogos() {
   return (
@@ -62,7 +42,7 @@ const WHATSAPP_NUMBER = '447429477541';
 const contactCards = [
   {
     icon: Phone,
-    title: '(+44) 7473 444003',
+    title: '(+44) 7429 477541',
     description: 'Call us anytime for a quick chat about your leaflet campaign or to get a fast quote.',
     action: 'tel:07429477541',
   },
@@ -75,7 +55,7 @@ const contactCards = [
   {
     icon: MapPin,
     title: 'Blackburn, Lancashire',
-    description: 'Based in BB2 3RY, serving businesses across Lancashire and the wider North-West.',
+    description: 'Based in BB2 3RY, serving businesses across Lancashire.',
   },
 ];
 
@@ -128,7 +108,7 @@ function ContactHero() {
             <path d="M2,6 Q25,1 50,6 T100,6 T150,6 T198,6" />
           </svg>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers across the North-West.
+            Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers across Lancashire.
           </p>
         </motion.div>
       </div>
@@ -162,6 +142,10 @@ function ContactFormSection() {
 *Name:* ${name}
 *Phone:* ${phone || 'Not provided'}
 *Email:* ${email}
+*Business:* ${formData.get('business') || 'Not provided'}
+*Services:* ${formData.getAll('services').join(', ') || 'Not specified'}
+*Quantity:* ${formData.get('quantity') || 'Not specified'}
+*Area:* ${formData.get('area') || 'Not specified'}
 
 *Message:*
 ${message}
@@ -172,73 +156,36 @@ ${message}
     setIsSubmitting(false);
   };
 
-  const handleQuoteSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const email = formData.get('quote-email') as string;
-    const msg = `*Quick Quote Request*\n\n*Email:* ${email}\n\nPlease send me a quick quote for leaflet distribution.`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-  };
-
   return (
-    <section ref={ref} className="py-20 bg-background">
+    <section ref={ref} id="quote-request" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {/* Contact Form - 2 cols */}
-          <motion.div
-            className="lg:col-span-2"
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6 }}
-          >
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <Input name="email" type="email" placeholder="Email" required className="h-14 bg-violet-50 border-violet-100 rounded-full px-6" />
-                <Input name="phone" type="tel" placeholder="Phone" className="h-14 bg-violet-50 border-violet-100 rounded-full px-6" />
-              </div>
-              <Input name="name" placeholder="Name" required className="h-14 bg-violet-50 border-violet-100 rounded-full px-6" />
-              <Textarea name="message" placeholder="Message" rows={7} required className="bg-violet-50 border-violet-100 rounded-3xl px-6 py-4 resize-none" />
-
-              <Button type="submit" disabled={isSubmitting} className="rounded-full px-7 h-11 bg-primary hover:bg-primary/90 text-primary-foreground">
-                {isSubmitting ? 'Sending...' : 'Submit Message'}
-              </Button>
-            </form>
-          </motion.div>
-
-          {/* Quick Quote Card - 1 col */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="relative bg-gradient-to-br from-primary to-violet-700 rounded-2xl p-8 text-primary-foreground overflow-hidden h-full shadow-lg">
-              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
-              <div className="relative">
-                <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-4">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Quick Quote
-                </div>
-                <h3 className="text-2xl font-bold mb-3">Get a Fast Quote</h3>
-                <p className="text-sm text-white/85 mb-6 leading-relaxed">
-                  Pop in your email and we'll send you a tailored quote for leaflet design, print or door-to-door distribution within hours.
-                </p>
-                <form onSubmit={handleQuoteSubmit} className="space-y-3">
-                  <Input
-                    name="quote-email"
-                    type="email"
-                    placeholder="Your email"
-                    required
-                    className="h-12 bg-white/95 border-0 text-foreground placeholder:text-muted-foreground rounded-xl px-4"
-                  />
-                  <Button type="submit" className="w-full h-12 bg-foreground text-background hover:bg-foreground/90 rounded-xl">
-                    Request Quote
-                  </Button>
-                </form>
-              </div>
+        <motion.div className="max-w-4xl mx-auto" initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }} transition={{ duration: 0.6 }}>
+          <div className="mb-10">
+            <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-3"><Sparkles className="w-4 h-4" /> Quick Quote</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">Get a Fast Quote</h2>
+            <p className="text-muted-foreground text-lg">Tell us what you need for your design, printing or distribution campaign.</p>
+          </div>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid sm:grid-cols-2 gap-6">
+              <label className="space-y-2 block text-sm font-medium text-foreground">Name<Input name="name" autoComplete="name" required className="h-12 bg-card" /></label>
+              <label className="space-y-2 block text-sm font-medium text-foreground">Business name<Input name="business" autoComplete="organization" className="h-12 bg-card" /></label>
+              <label className="space-y-2 block text-sm font-medium text-foreground">Email<Input name="email" type="email" autoComplete="email" required className="h-12 bg-card" /></label>
+              <label className="space-y-2 block text-sm font-medium text-foreground">Phone<Input name="phone" type="tel" autoComplete="tel" className="h-12 bg-card" /></label>
             </div>
-          </motion.div>
-        </div>
+            <fieldset>
+              <legend className="text-sm font-medium text-foreground mb-3">Services required</legend>
+              <div className="flex flex-wrap gap-6">
+                {['Design', 'Printing', 'Distribution'].map(service => <label key={service} className="flex items-center gap-2 text-sm text-foreground"><input type="checkbox" name="services" value={service} className="h-4 w-4 accent-primary" />{service}</label>)}
+              </div>
+            </fieldset>
+            <div className="grid sm:grid-cols-2 gap-6">
+              <label className="space-y-2 block text-sm font-medium text-foreground">Quantity<Input name="quantity" type="number" min="1" className="h-12 bg-card" /></label>
+              <label className="space-y-2 block text-sm font-medium text-foreground">Delivery area / postcode<Input name="area" className="h-12 bg-card" /></label>
+            </div>
+            <label className="space-y-2 block text-sm font-medium text-foreground">Campaign details<Textarea name="message" rows={5} required className="bg-card resize-none" /></label>
+            <Button type="submit" disabled={isSubmitting} size="lg" className="gap-2"><Send className="w-4 h-4" />{isSubmitting ? 'Opening WhatsApp...' : 'Request Quote on WhatsApp'}</Button>
+          </form>
+        </motion.div>
       </div>
     </section>
   );

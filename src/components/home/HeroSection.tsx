@@ -197,7 +197,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             Design your leaflets, get them printed, and let us deliver them — fully GPS-tracked
-            door-to-door distribution across Lancashire and the North-West.
+            door-to-door distribution across Lancashire.
           </motion.p>
 
           <motion.div

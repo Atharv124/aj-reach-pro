@@ -3,7 +3,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { CheckCircle } from 'lucide-react';
 
 const highlights = [
-  'Over 20 years of leaflet marketing experience across the North-West',
+  'Over 20 years of leaflet marketing experience across Lancashire',
   '100,000+ leaflets designed, printed and delivered every single day',
   'Every round GPS-tracked — you see exactly where your leaflets went',
   'One team for design, print and distribution — no middlemen, no delays',
