@@ -9,6 +9,8 @@ import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import { cn } from '@/lib/utils';
 import { ChromaGrid } from '@/components/ui/ChromaGrid';
+import { DesignServices as SizeDesignServices } from '@/components/home/DesignServices';
+import { PrintingServices } from '@/components/home/PrintingServices';
 import { InstantQuote } from '@/components/printing/InstantQuote';
 
 type DesignService = {
@@ -366,7 +368,9 @@ const Printing = () => {
       <main>
         <PrintingHero />
         <InstantQuote />
+        <SizeDesignServices />
         <DesignServices />
+        <PrintingServices />
         <PrintingOverview />
       </main>
       <Footer />

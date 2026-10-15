@@ -49,7 +49,7 @@ export function Footer() {
             </Link>
             <div className="w-16 h-px bg-border my-5" />
             <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
-              Professional leaflet design, printing and GPS-tracked door-to-door distribution across Lancashire and the North-West of England.
+              Professional leaflet design, printing and GPS-tracked door-to-door distribution across Lancashire.
             </p>
 
             <div className="flex items-center gap-3 mt-6">

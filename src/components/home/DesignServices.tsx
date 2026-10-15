@@ -69,7 +69,7 @@ const sizeTabs: SizeTab[] = [
 export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
   const [active, setActive] = useState<SizeTab['id']>('A5');
-  const activeTab = sizeTabs.find((t) => t.id === active)!;
+  const activeTab = sizeTabs.find((t) => t.id === active) ?? sizeTabs[0];
 
   return (
     <section ref={ref} className="py-20 bg-gradient-to-b from-background to-violet-50/30">
@@ -137,9 +137,9 @@ export function DesignServices() {
               <p className="text-foreground text-lg leading-relaxed mb-6">
                 {activeTab.description}
               </p>
-              <Link to="/printing">
+              <Link to="/contact">
                 <Button size="lg" className="shadow-elevated">
-                  Know More About Design
+                  Request a Design Quote
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>

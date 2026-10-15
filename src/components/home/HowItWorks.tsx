@@ -31,7 +31,7 @@ const steps = [
   {
     icon: Truck,
     number: '04',
-    title: 'Distribute with Precision',
+    title: 'Door-to-Door Distribution',
     description: 'Your leaflets delivered to the right doors at the right time.',
     gradient: 'from-indigo-500 to-violet-600',
     glow: 'bg-indigo-400/30',
@@ -42,7 +42,7 @@ export function HowItWorks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-24 relative overflow-hidden">
+    <section id="how-it-works" ref={ref} className="py-24 relative overflow-hidden">
       {/* Ambient background orbs */}
       <motion.div
         className="absolute top-10 left-[5%] w-72 h-72 rounded-full bg-gradient-to-br from-violet-300/20 to-purple-300/10 blur-3xl"

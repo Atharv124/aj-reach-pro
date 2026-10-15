@@ -12,7 +12,7 @@ import BorderGlow from '@/components/ui/BorderGlow';
 import { cn } from '@/lib/utils';
 
 const features = [
-  'Full-colour printing on premium paper',
+  'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
   'Multiple sizes available (A5, A4, A3 and more)',
   'Matte or gloss finishes',
   'Bulk quantities at competitive prices',
@@ -49,7 +49,7 @@ export function PrintingServices() {
               High-Quality Printing Services
             </h2>
             <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              We handle design, print, and distribution together — ensuring consistency and quality control at every step. Quantities from 500 to 100,000+ available with fast turnaround.
+              Crisp, full-colour printing on various paper weights — 90gsm, 130gsm, 170gsm and 250gsm. Choose your size, finish and folding options, with quality-checked print runs and fast turnaround.
             </p>
 
             <ul className="space-y-3 mb-8">
@@ -69,14 +69,14 @@ export function PrintingServices() {
               ))}
             </ul>
 
-            <Link to="/printing">
+            <Link to="/contact">
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-block"
               >
                 <Button size="lg" className="text-lg px-8 shadow-elevated">
-                  Know More About Printing
+                  Get a Printing Quote
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </motion.div>

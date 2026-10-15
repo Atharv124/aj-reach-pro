@@ -62,7 +62,7 @@ const WHATSAPP_NUMBER = '447429477541';
 const contactCards = [
   {
     icon: Phone,
-    title: '(+44) 7473 444003',
+    title: '(+44) 7429 477541',
     description: 'Call us anytime for a quick chat about your leaflet campaign or to get a fast quote.',
     action: 'tel:07429477541',
   },
@@ -75,7 +75,7 @@ const contactCards = [
   {
     icon: MapPin,
     title: 'Blackburn, Lancashire',
-    description: 'Based in BB2 3RY, serving businesses across Lancashire and the wider North-West.',
+    description: 'Based in BB2 3RY, serving businesses across Lancashire.',
   },
 ];
 
@@ -128,7 +128,7 @@ function ContactHero() {
             <path d="M2,6 Q25,1 50,6 T100,6 T150,6 T198,6" />
           </svg>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers across the North-West.
+            Speak to our team about leaflet distribution, printing, or design. We're here to help you reach more local customers across Lancashire.
           </p>
         </motion.div>
       </div>

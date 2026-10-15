@@ -1,27 +1,26 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Paintbrush, Printer, Truck, type LucideIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 import BorderGlow from '@/components/ui/BorderGlow';
 
 interface ServiceButton {
   icon: LucideIcon;
   label: string;
   description: string;
-  targetId: string;
+  href: string;
 }
 
 const SERVICES: ServiceButton[] = [
-  { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', targetId: 'design-services' },
-  { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', targetId: 'printing-services' },
-  { icon: Truck, label: 'Deliver', description: 'GPS-tracked door-to-door distribution', targetId: 'leaflet-distribution' },
+  { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', href: '/printing' },
+  { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', href: '/printing' },
+  { icon: Truck, label: 'Deliver', description: 'GPS-tracked door-to-door distribution', href: '/distribution' },
 ];
 
 export function BrandValueStrip() {
   const { ref, isInView } = useScrollAnimation();
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section ref={ref} className="py-16 bg-background">
@@ -46,7 +45,7 @@ export function BrandValueStrip() {
 
               {/* Glowing service buttons */}
               <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2">
-                {SERVICES.map(({ icon: Icon, label, description, targetId }, idx) => (
+                {SERVICES.map(({ icon: Icon, label, description, href }, idx) => (
                   <motion.div
                     key={label}
                     initial={{ opacity: 0, y: 16 }}
@@ -54,7 +53,7 @@ export function BrandValueStrip() {
                     transition={{ duration: 0.5, delay: 0.3 + idx * 0.1 }}
                     whileHover={{ y: -4, scale: 1.04 }}
                     whileTap={{ scale: 0.97 }}
-                    className="cursor-pointer"
+                    className="w-full sm:w-[300px]"
                   >
                     <BorderGlow
                       borderRadius={18}
@@ -62,19 +61,19 @@ export function BrandValueStrip() {
                       rotationDuration={5}
                       glowIntensity={1}
                     >
-                      <button
-                        type="button"
-                        onClick={() => scrollTo(targetId)}
-                        className="group flex min-w-[190px] sm:min-w-[220px] flex-col items-center justify-center gap-1.5 px-7 py-5 text-foreground transition-colors hover:text-primary"
+                      <Button asChild variant="ghost"
+                        className="group flex h-auto min-h-[160px] w-full whitespace-normal flex-col items-center justify-center gap-4 px-6 py-8 text-foreground transition-colors hover:text-primary"
                       >
-                        <span className="flex items-center gap-3 text-base sm:text-lg font-semibold">
-                          <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
+                        <Link to={href}>
+                        <span className="flex items-center gap-3 text-2xl font-semibold">
+                          <Icon className="h-9 w-9 text-primary transition-transform duration-300 group-hover:scale-110" />
                           {label}
                         </span>
-                        <span className="text-xs sm:text-sm font-normal text-muted-foreground text-center leading-snug">
+                        <span className="text-base font-normal text-muted-foreground text-center leading-snug">
                           {description}
                         </span>
-                      </button>
+                      </Link>
+                      </Button>
                     </BorderGlow>
                   </motion.div>
                 ))}
