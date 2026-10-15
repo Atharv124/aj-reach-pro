@@ -365,7 +365,7 @@ const Printing = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main className="overflow-x-clip">
         <PrintingHero />
         <InstantQuote />
         <SizeDesignServices />

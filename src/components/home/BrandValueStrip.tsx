@@ -66,7 +66,7 @@ export function BrandValueStrip() {
                       >
                         <Link to={href}>
                         <span className="flex items-center gap-3 text-2xl font-semibold">
-                          <Icon className="h-9 w-9 text-primary transition-transform duration-300 group-hover:scale-110" />
+                          <Icon className="!h-9 !w-9 text-primary transition-transform duration-300 group-hover:scale-110" />
                           {label}
                         </span>
                         <span className="text-base font-normal text-muted-foreground text-center leading-snug">
