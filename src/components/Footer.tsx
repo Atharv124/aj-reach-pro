@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Phone, Mail, Facebook, Twitter, Linkedin, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ajLogo from '@/assets/aj-logo.jpeg';
+import ajLogo from '@/assets/aj-logo.webp';
 
 const footerLinks = {
   about: [
