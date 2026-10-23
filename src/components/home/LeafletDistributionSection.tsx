@@ -79,14 +79,14 @@ export function LeafletDistributionSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <Link to="/distribution">
+          <Link to="/contact">
             <motion.div 
               whileHover={{ scale: 1.05 }} 
               whileTap={{ scale: 0.98 }}
               className="inline-block"
             >
               <Button size="lg" className="text-lg px-8 shadow-elevated">
-                Learn More About Distribution
+                Request a Quote
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </motion.div>

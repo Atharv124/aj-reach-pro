@@ -13,11 +13,11 @@ import { cn } from '@/lib/utils';
 
 const features = [
   'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
-  'Multiple sizes available (A5, A4, A3 and more)',
+  'Sizes from A6 up to A3, plus A2 & A1 posters',
+  'Quantities from 5,000 to 100,000+',
   'Matte or gloss finishes',
-  'Bulk quantities at competitive prices',
-  'Fast turnaround times',
-  'Folding options available',
+  'Half, tri, Z, roll & W folding options',
+  'Fast turnaround — printed today',
 ];
 
 const products = [
