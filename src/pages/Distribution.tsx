@@ -6,7 +6,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Target, Users, CheckCircle, Home, TrendingUp, DollarSign, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
-import { TrustMetrics } from '@/components/home/TrustMetrics';
+import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
@@ -223,12 +223,12 @@ const Distribution = () => {
       <Header />
       <main>
         <DistributionHero />
+        <HowItWorks />
+        <WhyItWorks />
+        <LeafletDistributionSection />
         <FeatureBlocks />
         <AreasWeCover />
         <GpsTrackedRoutes />
-        <TrustMetrics />
-        <HowItWorks />
-        <WhyItWorks />
       </main>
       <Footer />
     </div>

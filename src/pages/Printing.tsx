@@ -8,7 +8,6 @@ import { Palette, Printer, Package, Sparkles, CreditCard, FileText, Image, Calen
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import { cn } from '@/lib/utils';
-import { ChromaGrid } from '@/components/ui/ChromaGrid';
 import { DesignServices as SizeDesignServices } from '@/components/home/DesignServices';
 import { PrintingServices } from '@/components/home/PrintingServices';
 import { InstantQuote } from '@/components/printing/InstantQuote';
@@ -109,15 +108,6 @@ const designServices: DesignService[] = [
       { src: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?w=600&q=70&auto=format', alt: 'Packaging 4' },
     ],
   },
-];
-
-const printFeatures = [
-  'Full-colour printing on various paper weights — 90gsm, 130gsm, 170gsm & 250gsm',
-  'Sizes from A6 up to A3, plus A2 & A1 posters',
-  'Quantities from 5,000 to 100,000+',
-  'Matte or gloss finishes',
-  'Half, tri, Z, roll & W folding options',
-  'Fast turnaround — printed today',
 ];
 
 const printSizes = ['A6', 'A5', 'A4', 'A4 Extended', 'A3'];
@@ -262,106 +252,6 @@ function DesignServices() {
   );
 }
 
-function PrintingOverview() {
-  const { ref, isInView } = useScrollAnimation();
-
-  return (
-    <section ref={ref} className="py-20 bg-gradient-to-b from-violet-50/50 to-purple-50/30 relative overflow-hidden">
-      <motion.div
-        className="absolute bottom-10 left-[5%] w-40 h-40 rounded-full bg-gradient-to-br from-purple-200/20 to-violet-300/10 blur-3xl"
-        animate={{ y: [0, 10, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 border border-primary/10">
-              <Printer className="w-4 h-4" />
-              Quality Printing
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-              High-Quality Printing Services
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Crisp, vibrant full-colour printing on the paper weight that suits your campaign — from lightweight 90gsm leaflets to premium 250gsm card. Every run is quality-checked before it leaves us.
-            </p>
-
-            <ul className="space-y-4 mb-8">
-              {printFeatures.map((feature, index) => (
-                <motion.li
-                  key={feature}
-                  className="flex items-center gap-3"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary/10 to-violet-200 flex items-center justify-center flex-shrink-0">
-                    <div className="w-2 h-2 rounded-full bg-primary" />
-                  </div>
-                  <span className="text-foreground">{feature}</span>
-                </motion.li>
-              ))}
-            </ul>
-
-            <Button size="lg" className="text-lg px-8" asChild>
-              <Link to="/contact">Get a Free Quote</Link>
-            </Button>
-          </motion.div>
-
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="rounded-3xl p-2 sm:p-4 min-h-[520px] flex items-center justify-center">
-              <ChromaGrid
-                radius={260}
-                columns={2}
-                items={[
-                  {
-                    title: 'Leaflets',
-                    icon: <FileText className="w-7 h-7" />,
-                    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=70&auto=format',
-                    borderColor: '#8B5CF6',
-                    gradient: 'linear-gradient(145deg, #8B5CF6, #1a1033)',
-                  },
-                  {
-                    title: 'Cards',
-                    icon: <CreditCard className="w-7 h-7" />,
-                    image: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=600&q=70&auto=format',
-                    borderColor: '#A855F7',
-                    gradient: 'linear-gradient(180deg, #A855F7, #1a1033)',
-                  },
-                  {
-                    title: 'Posters',
-                    icon: <Image className="w-7 h-7" />,
-                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70&auto=format',
-                    borderColor: '#7C3AED',
-                    gradient: 'linear-gradient(210deg, #7C3AED, #1a1033)',
-                  },
-                  {
-                    title: 'Menus',
-                    icon: <Calendar className="w-7 h-7" />,
-                    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=70&auto=format',
-                    borderColor: '#9333EA',
-                    gradient: 'linear-gradient(225deg, #9333EA, #1a1033)',
-                  },
-                ]}
-              />
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const Printing = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -372,7 +262,6 @@ const Printing = () => {
         <SizeDesignServices />
         <DesignServices />
         <PrintingServices />
-        <PrintingOverview />
       </main>
       <Footer />
     </div>
