@@ -186,7 +186,7 @@ export const LogoLoop = memo(function LogoLoop({
     const content = isNode ? (
       <span className="logoloop__node" aria-hidden={!!item.href}>{item.node}</span>
     ) : (
-      <img src={item.src} alt={item.alt ?? ''} loading="lazy" draggable={false} />
+      <img src={item.src} alt={item.alt ?? ''} loading="eager" decoding="async" draggable={false} />
     );
     const itemAria = isNode ? item.ariaLabel ?? item.title : item.alt ?? item.title;
     const wrapped = item.href ? (

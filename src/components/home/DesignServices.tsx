@@ -5,6 +5,8 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import leafletsImg from '@/assets/print-leaflets.jpg';
+import postersImg from '@/assets/print-posters.jpg';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A3' | 'A2' | 'A1';
@@ -15,15 +17,11 @@ interface SizeTab {
 }
 
 const leafletExamples = (size: string) => [
-  { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=70&auto=format', alt: `${size} leaflet design` },
-  { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=70&auto=format', alt: `${size} promotional leaflet` },
-  { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=600&q=70&auto=format', alt: `${size} folded leaflet` },
+  { src: leafletsImg, alt: `Printed leaflets — ${size} design format` },
 ];
 
 const posterExamples = (size: string) => [
-  { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70&auto=format', alt: `${size} poster design` },
-  { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=600&q=70&auto=format', alt: `${size} event poster` },
-  { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=600&q=70&auto=format', alt: `${size} display poster` },
+  { src: postersImg, alt: `Large-format posters — ${size} design format` },
 ];
 
 const posterDescription = 'Bold, large-format poster designs that command attention — perfect for shop windows, walls, and high-impact advertising campaigns.';
@@ -156,20 +154,17 @@ export function DesignServices() {
               exit={{ opacity: 0, x: 20 }}
               transition={{ duration: 0.3 }}
             >
-              {activeTab.examples.map((ex, i) => (
+              {activeTab.examples.map((ex) => (
                 <motion.div
                   key={ex.src}
-                  className={cn(
-                    'relative overflow-hidden rounded-xl border border-violet-100 shadow-soft bg-white',
-                    i === 0 ? 'aspect-[3/4] col-span-2 row-span-2' : 'aspect-[3/4]'
-                  )}
+                  className="relative aspect-[4/3] col-span-3 overflow-hidden rounded-xl border border-border shadow-soft bg-card"
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 >
                   <img
                     src={ex.src}
                     alt={ex.alt}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-contain"
                     loading="lazy"
                   />
                 </motion.div>

@@ -40,7 +40,7 @@ export function Header() {
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-4">
+          <Link to="/" className="flex shrink-0 items-center gap-4">
             <img
               src={ajLogo}
               alt="A&J Leaflets logo"
@@ -53,13 +53,13 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-9">
+          <div className="hidden xl:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "text-base font-medium transition-colors",
+                  "whitespace-nowrap text-base font-medium transition-colors",
                   location.pathname === link.href
                     ? "text-primary"
                     : "text-foreground/80 hover:text-primary"
@@ -89,8 +89,8 @@ export function Header() {
 
             {/* Mobile Menu */}
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-              <SheetTrigger asChild className="lg:hidden">
-                <Button variant="ghost" size="icon">
+              <SheetTrigger asChild className="xl:hidden">
+                <Button variant="ghost" size="icon" aria-label="Open navigation menu">
                   <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>
