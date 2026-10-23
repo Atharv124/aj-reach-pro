@@ -122,6 +122,13 @@
   }
 }
 
+/* Touch devices cannot reveal images with hover, including larger tablets. */
+@media (hover: none), (pointer: coarse) {
+  img {
+    filter: none !important;
+  }
+}
+
 /* Custom utility classes */
 @layer utilities {
   .text-balance {

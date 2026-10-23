@@ -7,5 +7,7 @@
 - [x] Replace fabricated route maps with supplied photos: first batch of 10 added to Distribution with full-size viewing.
 - [x] Add second batch of 10 route photos (Route 11-20) to the Distribution gallery.
 - [x] Add final 10 route photos (Route 21-30) — all 30 supplied maps now in the Distribution gallery.
-- [x] Verify desktop and mobile flows.- [x] Oct 23 round: bigger header logo, remove free-design badge, move distribution cards/How & Why to Distribution, Trust section to home, merge duplicate printing section, hero line break, scrollable route gallery, speed fixes.
+- [x] Verify desktop and mobile flows.
+- [x] Oct 23 round: bigger header logo, remove free-design badge, move distribution cards/How & Why to Distribution, Trust section to home, merge duplicate printing section, hero line break, scrollable route gallery, speed fixes.
+- [x] Deep verification: tablet header, correct leaflet/poster photos, moving logos, all 30 maps, touch colours, quote submission and page navigation.
 - [ ] Clarify "few maps sent earlier" and "logos sent to add" with client (waiting on user).
