@@ -46,9 +46,9 @@ export function Header() {
               alt="A&J Leaflets logo"
               className="w-16 h-16 sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-xl object-cover shadow-soft"
             />
-            <div className="hidden sm:block leading-tight">
-              <span className="font-bold text-2xl lg:text-3xl text-foreground">A&J Leaflets</span>
-              <span className="block text-sm lg:text-base text-muted-foreground">Design | Print | Distribution</span>
+            <div className="block leading-tight">
+              <span className="font-bold text-xl sm:text-2xl lg:text-3xl text-foreground">A&J Leaflets</span>
+              <span className="block text-xs sm:text-sm lg:text-base text-muted-foreground">Design | Print | Distribution</span>
             </div>
           </Link>
 
