@@ -95,8 +95,9 @@ export function PrintingServices() {
               {products.map((p) => {
                 const isActive = p.id === active;
                 return (
-                  <button
+                  <Button
                     key={p.id}
+                    variant="outline"
                     onClick={() => setActive(p.id)}
                     className={cn(
                       'px-5 py-2 rounded-full text-sm font-medium border transition-all duration-300',
@@ -106,7 +107,7 @@ export function PrintingServices() {
                     )}
                   >
                     {p.label}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -138,17 +139,6 @@ export function PrintingServices() {
               </div>
             </BorderGlow>
 
-            {/* Decorative floating accent */}
-            <motion.div
-              className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl"
-              animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            />
-            <motion.div
-              className="absolute -bottom-4 -left-4 w-32 h-32 bg-purple-300/30 rounded-full blur-2xl"
-              animate={{ scale: [1.2, 1, 1.2], opacity: [0.6, 0.9, 0.6] }}
-              transition={{ duration: 5, repeat: Infinity }}
-            />
           </motion.div>
         </div>
       </div>
