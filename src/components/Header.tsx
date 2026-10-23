@@ -37,18 +37,18 @@ export function Header() {
       )}
     >
       {/* Main navigation */}
-      <nav className="container mx-auto px-4 py-5">
+      <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3.5">
+          <Link to="/" className="flex items-center gap-4">
             <img
               src={ajLogo}
               alt="A&J Leaflets logo"
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shadow-soft"
+              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-xl object-cover shadow-soft"
             />
             <div className="hidden sm:block leading-tight">
-              <span className="font-bold text-xl sm:text-2xl text-foreground">A&J Leaflets</span>
-              <span className="block text-sm text-muted-foreground">Design | Print | Distribution</span>
+              <span className="font-bold text-2xl lg:text-3xl text-foreground">A&J Leaflets</span>
+              <span className="block text-sm lg:text-base text-muted-foreground">Design | Print | Distribution</span>
             </div>
           </Link>
 

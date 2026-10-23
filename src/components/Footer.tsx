@@ -7,7 +7,7 @@ import ajLogo from '@/assets/aj-logo.webp';
 const footerLinks = {
   about: [
     { label: 'Our Story', href: '/#about' },
-    { label: 'How It Works', href: '/#how-it-works' },
+    { label: 'How It Works', href: '/distribution#how-it-works' },
     { label: 'Why Choose Us', href: '/#about' },
     { label: 'Trust & Results', href: '/#about' },
   ],

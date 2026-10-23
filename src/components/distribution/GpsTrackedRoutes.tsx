@@ -21,16 +21,19 @@ export function GpsTrackedRoutes() {
           <h2 id="route-maps-heading" className="text-3xl sm:text-4xl font-bold text-foreground mb-4">GPS-Tracked Distribution Routes</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Real route maps from our leaflet distribution campaigns.</p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+        <div className="max-h-[70vh] overflow-y-auto overscroll-contain rounded-xl border border-border bg-background/60 p-3 sm:p-5 shadow-soft" tabIndex={0} aria-label="Scrollable route map gallery">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
           {routeMaps.map((map, index) => (
             <Button key={map.id} variant="outline" onClick={() => setSelected(index)} aria-label={`View ${map.label} map`} className="group h-auto min-w-0 flex-col items-stretch gap-0 overflow-hidden p-0 rounded-lg bg-card shadow-soft">
-              <img src={map.src} alt={`GPS-tracked leaflet distribution map — ${map.label}`} loading="lazy" className="aspect-[103/160] w-full object-contain" />
+              <img src={map.src} alt={`GPS-tracked leaflet distribution map — ${map.label}`} loading="lazy" decoding="async" className="aspect-[103/160] w-full object-contain" />
               <span className="flex items-center justify-between px-3 py-3 text-card-foreground">
                 {map.label}<Expand className="h-4 w-4 text-primary" />
               </span>
             </Button>
           ))}
+          </div>
         </div>
+        <p className="mt-3 text-center text-sm text-muted-foreground">Scroll inside the box to see all {routeMaps.length} routes.</p>
       </div>
       <Dialog open={current !== undefined} onOpenChange={(open) => { if (!open) setSelected(null); }}>
         <DialogContent className="w-[calc(100%-2rem)] max-w-3xl max-h-[95dvh] p-4 sm:p-5 gap-3 rounded-lg" onKeyDown={(event) => {
