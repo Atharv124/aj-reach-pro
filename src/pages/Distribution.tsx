@@ -83,7 +83,7 @@ function DistributionHero() {
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
               <Button size="lg" variant="outline" className="text-lg px-8 bg-white/70 backdrop-blur-sm hover:bg-white" asChild>
-                <Link to="/pricing">View Pricing</Link>
+                <Link to="/printing#instant-quote">View Pricing</Link>
               </Button>
             </motion.div>
           </div>

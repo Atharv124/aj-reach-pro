@@ -21,7 +21,7 @@ export function GpsTrackedRoutes() {
           <h2 id="route-maps-heading" className="text-3xl sm:text-4xl font-bold text-foreground mb-4">GPS-Tracked Distribution Routes</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Real route maps from our leaflet distribution campaigns.</p>
         </div>
-        <div className="max-h-[70vh] overflow-y-auto overscroll-contain rounded-xl border border-border bg-background/60 p-3 sm:p-5 shadow-soft" tabIndex={0} aria-label="Scrollable route map gallery">
+        <div className="max-h-[min(70vh,680px)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-background/60 p-3 sm:p-5 shadow-soft" tabIndex={0} aria-label="Scrollable route map gallery">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
           {routeMaps.map((map, index) => (
             <Button key={map.id} variant="outline" onClick={() => setSelected(index)} aria-label={`View ${map.label} map`} className="group h-auto min-w-0 flex-col items-stretch gap-0 overflow-hidden p-0 rounded-lg bg-card shadow-soft">
