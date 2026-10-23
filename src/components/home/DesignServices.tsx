@@ -15,15 +15,15 @@ interface SizeTab {
 }
 
 const leafletExamples = (size: string) => [
-  { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80', alt: `${size} leaflet design` },
-  { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80', alt: `${size} promotional leaflet` },
-  { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80', alt: `${size} folded leaflet` },
+  { src: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=70&auto=format', alt: `${size} leaflet design` },
+  { src: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=70&auto=format', alt: `${size} promotional leaflet` },
+  { src: 'https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=600&q=70&auto=format', alt: `${size} folded leaflet` },
 ];
 
 const posterExamples = (size: string) => [
-  { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80', alt: `${size} poster design` },
-  { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=800&q=80', alt: `${size} event poster` },
-  { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=800&q=80', alt: `${size} display poster` },
+  { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70&auto=format', alt: `${size} poster design` },
+  { src: 'https://images.unsplash.com/photo-1531750026848-8ada78f641c2?w=600&q=70&auto=format', alt: `${size} event poster` },
+  { src: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=600&q=70&auto=format', alt: `${size} display poster` },
 ];
 
 const posterDescription = 'Bold, large-format poster designs that command attention — perfect for shop windows, walls, and high-impact advertising campaigns.';

@@ -61,7 +61,7 @@ const contactCards = [
 
 function ContactHero() {
   return (
-    <section className="relative pt-32 pb-24 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
+    <section className="relative pt-36 lg:pt-40 pb-24 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
       <VioletHeroBackground showWaves={false} compact />
 
       {/* Decorative chevrons - left */}

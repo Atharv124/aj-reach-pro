@@ -3,10 +3,9 @@ import { Footer } from '@/components/Footer';
 import { HeroSection } from '@/components/home/HeroSection';
 import { BrandValueStrip } from '@/components/home/BrandValueStrip';
 import { ClientLogos } from '@/components/home/ClientLogos';
-import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { AboutSection } from '@/components/home/AboutSection';
-import { HowItWorks } from '@/components/home/HowItWorks';
+import { TrustMetrics } from '@/components/home/TrustMetrics';
 import { CTASection } from '@/components/home/CTASection';
 
 const Index = () => {
@@ -17,9 +16,8 @@ const Index = () => {
         <HeroSection />
         <BrandValueStrip />
         <AboutSection />
-        <HowItWorks />
+        <TrustMetrics />
         <ClientLogos />
-        <LeafletDistributionSection />
         <AreasWeCover />
         <CTASection />
       </main>

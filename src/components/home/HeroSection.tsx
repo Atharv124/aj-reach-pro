@@ -170,15 +170,6 @@ export function HeroSection() {
       {/* Content */}
       <div className="container mx-auto px-4 pt-32 pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-block px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm text-primary text-sm font-medium mb-6 shadow-soft border border-primary/10">
-              ✨ Free leaflet design on your first order
-            </span>
-          </motion.div>
 
           <motion.h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"

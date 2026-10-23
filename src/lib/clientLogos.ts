@@ -1,13 +1,13 @@
-import grovebite from '@/assets/clients/grovebite.png';
-import fourElephants from '@/assets/clients/four-elephants.png';
-import chesters from '@/assets/clients/chesters.png';
-import daisy from '@/assets/clients/daisy-tandoori.png';
-import gulshan from '@/assets/clients/gulshan.png';
-import kanoha from '@/assets/clients/kanoha.png';
-import krunchys from '@/assets/clients/krunchys.png';
-import naafiah from '@/assets/clients/naafiah.png';
-import smokies from '@/assets/clients/smokies.png';
-import venicePapas from '@/assets/clients/venice-papas.png';
+import grovebite from '@/assets/clients/grovebite.webp';
+import fourElephants from '@/assets/clients/four-elephants.webp';
+import chesters from '@/assets/clients/chesters.webp';
+import daisy from '@/assets/clients/daisy-tandoori.webp';
+import gulshan from '@/assets/clients/gulshan.webp';
+import kanoha from '@/assets/clients/kanoha.webp';
+import krunchys from '@/assets/clients/krunchys.webp';
+import naafiah from '@/assets/clients/naafiah.webp';
+import smokies from '@/assets/clients/smokies.webp';
+import venicePapas from '@/assets/clients/venice-papas.webp';
 
 export const clientLogos = [
   { src: grovebite, name: 'Grovebite' },

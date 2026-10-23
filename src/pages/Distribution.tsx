@@ -6,7 +6,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Target, Users, CheckCircle, Home, TrendingUp, DollarSign, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
-import { TrustMetrics } from '@/components/home/TrustMetrics';
+import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
@@ -54,7 +54,7 @@ const benefits = [
 
 function DistributionHero() {
   return (
-    <section className="relative pt-32 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
+    <section className="relative pt-36 lg:pt-40 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
       <VioletHeroBackground showPins compact />
 
       <div className="container mx-auto px-4 relative z-10">
@@ -83,7 +83,7 @@ function DistributionHero() {
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
               <Button size="lg" variant="outline" className="text-lg px-8 bg-white/70 backdrop-blur-sm hover:bg-white" asChild>
-                <Link to="/pricing">View Pricing</Link>
+                <Link to="/printing#instant-quote">View Pricing</Link>
               </Button>
             </motion.div>
           </div>
@@ -223,12 +223,12 @@ const Distribution = () => {
       <Header />
       <main>
         <DistributionHero />
+        <HowItWorks />
+        <WhyItWorks />
+        <LeafletDistributionSection />
         <FeatureBlocks />
         <AreasWeCover />
         <GpsTrackedRoutes />
-        <TrustMetrics />
-        <HowItWorks />
-        <WhyItWorks />
       </main>
       <Footer />
     </div>
