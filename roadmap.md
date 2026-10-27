@@ -16,3 +16,4 @@
 - [x] Oct 27: Added nine real A3 landscape samples (Grovebite, Eddy's, Cube Desserts Bury, Amigos Chorley, Frankies) to the A3 design tab.
 - [ ] Clarify "few maps sent earlier" and "logos sent to add" with client (waiting on user).
 - Added 9 more A3 examples (Jamie's, Yummy Yummy Italia, Xeenaz, Krunchy's, Chesters) as WebP CDN assets — A3 tab now has 18 samples.
+- [x] Oct 27: Added 7 new client logos (Wok Express, Sheng, Leyland Cross, The Fire and Fork, Devine Desserts, Anarkali, Carlton Cleaners) to the shared logo carousel (home + contact); darkened the near-invisible Leyland Cross watermark so it reads on white cards.

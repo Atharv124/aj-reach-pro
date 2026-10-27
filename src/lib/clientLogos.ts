@@ -8,6 +8,13 @@ import krunchys from '@/assets/clients/krunchys.webp';
 import naafiah from '@/assets/clients/naafiah.webp';
 import smokies from '@/assets/clients/smokies.webp';
 import venicePapas from '@/assets/clients/venice-papas.webp';
+import wokExpress from '@/assets/clients/wok-express.webp';
+import sheng from '@/assets/clients/sheng.webp';
+import leylandCross from '@/assets/clients/leyland-cross.webp';
+import fireAndFork from '@/assets/clients/fire-and-fork.webp';
+import devineDesserts from '@/assets/clients/devine-desserts.webp';
+import anarkali from '@/assets/clients/anarkali.webp';
+import carltonCleaners from '@/assets/clients/carlton-cleaners.webp';
 
 export const clientLogos = [
   { src: grovebite, name: 'Grovebite' },
@@ -20,4 +27,11 @@ export const clientLogos = [
   { src: naafiah, name: 'Naafiah' },
   { src: smokies, name: 'Smokies' },
   { src: venicePapas, name: 'Venice Papas' },
+  { src: wokExpress, name: 'Wok Express' },
+  { src: sheng, name: 'Shēng' },
+  { src: leylandCross, name: 'Leyland Cross' },
+  { src: fireAndFork, name: 'The Fire and Fork' },
+  { src: devineDesserts, name: 'Devine Desserts' },
+  { src: anarkali, name: 'Anarkali' },
+  { src: carltonCleaners, name: 'Carlton Cleaners' },
 ];
