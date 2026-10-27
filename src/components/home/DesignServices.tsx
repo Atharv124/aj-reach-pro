@@ -7,6 +7,10 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import leafletsImg from '@/assets/print-leaflets.jpg';
 import postersImg from '@/assets/print-posters.jpg';
+import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
+import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
+import a5Tyres from '@/assets/a5-sample-tyres.jpg.asset.json';
+import a5CarpetsBack from '@/assets/a5-sample-carpets-back.jpg.asset.json';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A3' | 'A2' | 'A1';
