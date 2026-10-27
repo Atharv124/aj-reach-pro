@@ -7,6 +7,10 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import leafletsImg from '@/assets/print-leaflets.jpg';
 import postersImg from '@/assets/print-posters.jpg';
+import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
+import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
+import a5Tyres from '@/assets/a5-sample-tyres.jpg.asset.json';
+import a5CarpetsBack from '@/assets/a5-sample-carpets-back.jpg.asset.json';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A3' | 'A2' | 'A1';
@@ -32,7 +36,12 @@ const sizeTabs: SizeTab[] = [
     label: 'A5',
     description: 'Compact and cost-effective — the most popular leaflet size for door-to-door distribution and direct mail campaigns.',
     dimensions: '148 × 210 mm',
-    examples: leafletExamples('A5'),
+    examples: [
+      { src: a5CarpetsFront.url, alt: 'A5 leaflet design example — MA Carpets & Flooring front' },
+      { src: a5Tyres.url, alt: 'A5 leaflet design example — BMT Tyres' },
+      { src: a5CarpetsBack.url, alt: 'A5 leaflet design example — MA Carpets & Flooring back' },
+      { src: a5Mosque.url, alt: 'A5 leaflet design example — Clitheroe Mosque Open Day' },
+    ],
   },
   {
     id: 'A4',
@@ -148,7 +157,10 @@ export function DesignServices() {
           <AnimatePresence mode="wait">
             <motion.div
               key={`examples-${active}`}
-              className="lg:col-span-3 grid grid-cols-3 gap-3 sm:gap-4"
+              className={cn(
+                'lg:col-span-3 grid gap-3 sm:gap-4',
+                activeTab.examples.length > 1 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'
+              )}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
@@ -157,14 +169,20 @@ export function DesignServices() {
               {activeTab.examples.map((ex) => (
                 <motion.div
                   key={ex.src}
-                  className="relative aspect-[4/3] col-span-3 overflow-hidden rounded-xl border border-border shadow-soft bg-card"
+                  className={cn(
+                    'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
+                    activeTab.examples.length > 1 ? 'aspect-[148/210] col-span-1' : 'aspect-[4/3] col-span-3'
+                  )}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 >
                   <img
                     src={ex.src}
                     alt={ex.alt}
-                    className="absolute inset-0 w-full h-full object-contain"
+                    className={cn(
+                      'absolute inset-0 w-full h-full',
+                      activeTab.examples.length > 1 ? 'object-cover' : 'object-contain'
+                    )}
                     loading="lazy"
                   />
                 </motion.div>
