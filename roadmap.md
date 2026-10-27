@@ -10,4 +10,5 @@
 - [x] Verify desktop and mobile flows.
 - [x] Oct 23 round: bigger header logo, remove free-design badge, move distribution cards/How & Why to Distribution, Trust section to home, merge duplicate printing section, hero line break, scrollable route gallery, speed fixes.
 - [x] Deep verification: tablet header, correct leaflet/poster photos, moving logos, all 30 maps, touch colours, quote submission and page navigation.
+- [x] Oct 27: Added the client's four real A5 leaflet samples (MA Carpets front/back, BMT Tyres, Clitheroe Mosque) to the A5 design tab.
 - [ ] Clarify "few maps sent earlier" and "logos sent to add" with client (waiting on user).
