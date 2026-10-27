@@ -36,7 +36,12 @@ const sizeTabs: SizeTab[] = [
     label: 'A5',
     description: 'Compact and cost-effective — the most popular leaflet size for door-to-door distribution and direct mail campaigns.',
     dimensions: '148 × 210 mm',
-    examples: leafletExamples('A5'),
+    examples: [
+      { src: a5CarpetsFront.url, alt: 'A5 leaflet design example — MA Carpets & Flooring front' },
+      { src: a5Tyres.url, alt: 'A5 leaflet design example — BMT Tyres' },
+      { src: a5CarpetsBack.url, alt: 'A5 leaflet design example — MA Carpets & Flooring back' },
+      { src: a5Mosque.url, alt: 'A5 leaflet design example — Clitheroe Mosque Open Day' },
+    ],
   },
   {
     id: 'A4',
