@@ -104,6 +104,7 @@ const sizeTabs: SizeTab[] = [
       { src: extendedChesters1.url, alt: 'A4 Extended menu design — Chesters outer panels' },
       { src: extendedChesters2.url, alt: 'A4 Extended menu design — Chesters inner panels' },
     ],
+    exampleLayout: 'wide',
   },
   {
     id: 'A3',
@@ -143,6 +144,8 @@ export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
   const [active, setActive] = useState<SizeTab['id']>('A5');
   const activeTab = sizeTabs.find((t) => t.id === active) ?? sizeTabs[0];
+  const exampleLayout =
+    activeTab.exampleLayout ?? (activeTab.examples.length > 1 ? 'portrait' : 'single');
 
   return (
     <section ref={ref} className="py-20 bg-gradient-to-b from-background to-violet-50/30">
@@ -234,11 +237,13 @@ export function DesignServices() {
                   key={ex.src}
                   className={cn(
                     'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
-                    active === 'A4 Extended'
+                    exampleLayout === 'single'
+                      ? 'aspect-[4/3] w-full'
+                      : exampleLayout === 'wide'
                       ? 'aspect-[25/12] w-full sm:w-[calc(50%-0.5rem)]'
-                      : activeTab.examples.length > 1
-                      ? 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
-                      : 'aspect-[4/3] w-full'
+                      : exampleLayout === 'landscape'
+                      ? 'aspect-[420/297] w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)]'
+                      : 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
                   )}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -248,7 +253,7 @@ export function DesignServices() {
                     alt={ex.alt}
                     className={cn(
                       'absolute inset-0 w-full h-full',
-                      activeTab.examples.length > 1 && active !== 'A4 Extended' ? 'object-cover' : 'object-contain'
+                      exampleLayout === 'single' ? 'object-contain' : 'object-cover'
                     )}
                     loading="lazy"
                   />
