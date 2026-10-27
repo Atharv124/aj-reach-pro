@@ -12,4 +12,5 @@
 - [x] Deep verification: tablet header, correct leaflet/poster photos, moving logos, all 30 maps, touch colours, quote submission and page navigation.
 - [x] Oct 27: Added the client's four real A5 leaflet samples (MA Carpets front/back, BMT Tyres, Clitheroe Mosque) to the A5 design tab.
 - [x] Oct 27: Added the client's ten real A4 leaflet pages (Wigan Road Pharmacy, Furniture Delight, Right Carpets, Lancashire Floors, takeaway offers) to the A4 design tab.
+- [x] Oct 27: Added eight A4 Extended menu samples in a separate tab, preserving the complete landscape designs.
 - [ ] Clarify "few maps sent earlier" and "logos sent to add" with client (waiting on user).

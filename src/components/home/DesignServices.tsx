@@ -21,9 +21,17 @@ import a4LancashireFloors1 from '@/assets/a4-lancashire-floors-1.jpg.asset.json'
 import a4LancashireFloors2 from '@/assets/a4-lancashire-floors-2.jpg.asset.json';
 import a4Takeaway1 from '@/assets/a4-takeaway-1.jpg.asset.json';
 import a4Takeaway2 from '@/assets/a4-takeaway-2.jpg.asset.json';
+import extendedAudley1 from '@/assets/a4-extended-audley_1.webp.asset.json';
+import extendedAudley2 from '@/assets/a4-extended-audley_2.webp.asset.json';
+import extendedFoodies1 from '@/assets/a4-extended-foodies_a4_ex_1.webp.asset.json';
+import extendedFoodies2 from '@/assets/a4-extended-foodies_a4_ex_2.webp.asset.json';
+import extendedDixyland1 from '@/assets/a4-extended-dixyland_a4_ex_1.webp.asset.json';
+import extendedDixyland2 from '@/assets/a4-extended-dixyland_a4_ex_2.webp.asset.json';
+import extendedChesters1 from '@/assets/a4-extended-chesters_a4_ex_1.webp.asset.json';
+import extendedChesters2 from '@/assets/a4-extended-chesters_a4_ex_2.webp.asset.json';
 
 interface SizeTab {
-  id: 'A5' | 'A4' | 'A3' | 'A2' | 'A1';
+  id: 'A5' | 'A4' | 'A4 Extended' | 'A3' | 'A2' | 'A1';
   label: string;
   description: string;
   dimensions: string;
@@ -69,6 +77,22 @@ const sizeTabs: SizeTab[] = [
       { src: a4LancashireFloors2.url, alt: 'A4 leaflet design example — Lancashire Floors back' },
       { src: a4Takeaway1.url, alt: 'A4 leaflet design example — takeaway special offers page 1' },
       { src: a4Takeaway2.url, alt: 'A4 leaflet design example — takeaway special offers page 2' },
+    ],
+  },
+  {
+    id: 'A4 Extended',
+    label: 'A4 Extended',
+    description: 'Extended leaflet designs with room for full menus, special offers and detailed service lists across multiple fold panels.',
+    dimensions: '',
+    examples: [
+      { src: extendedAudley1.url, alt: 'A4 Extended menu design — Naafiah Audley outer panels' },
+      { src: extendedAudley2.url, alt: 'A4 Extended menu design — Naafiah Audley inner panels' },
+      { src: extendedFoodies1.url, alt: 'A4 Extended menu design — Foodie’s Paradise outer panels' },
+      { src: extendedFoodies2.url, alt: 'A4 Extended menu design — Foodie’s Paradise inner panels' },
+      { src: extendedDixyland1.url, alt: 'A4 Extended menu design — Dixyland outer panels' },
+      { src: extendedDixyland2.url, alt: 'A4 Extended menu design — Dixyland inner panels' },
+      { src: extendedChesters1.url, alt: 'A4 Extended menu design — Chesters outer panels' },
+      { src: extendedChesters2.url, alt: 'A4 Extended menu design — Chesters inner panels' },
     ],
   },
   {
@@ -156,7 +180,7 @@ export function DesignServices() {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="text-6xl sm:text-7xl font-black bg-gradient-to-br from-primary to-violet-600 bg-clip-text text-transparent mb-3">
+              <div className={cn('font-black bg-gradient-to-br from-primary to-violet-600 bg-clip-text text-transparent mb-3', active === 'A4 Extended' ? 'text-4xl sm:text-5xl' : 'text-6xl sm:text-7xl')}>
                 {activeTab.label}
               </div>
               <p className="text-sm text-primary font-semibold mb-4 tracking-wide">
@@ -189,7 +213,9 @@ export function DesignServices() {
                   key={ex.src}
                   className={cn(
                     'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
-                    activeTab.examples.length > 1
+                    active === 'A4 Extended'
+                      ? 'aspect-[25/12] w-full sm:w-[calc(50%-0.5rem)]'
+                      : activeTab.examples.length > 1
                       ? 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
                       : 'aspect-[4/3] w-full'
                   )}
@@ -201,7 +227,7 @@ export function DesignServices() {
                     alt={ex.alt}
                     className={cn(
                       'absolute inset-0 w-full h-full',
-                      activeTab.examples.length > 1 ? 'object-cover' : 'object-contain'
+                      activeTab.examples.length > 1 && active !== 'A4 Extended' ? 'object-cover' : 'object-contain'
                     )}
                     loading="lazy"
                   />
