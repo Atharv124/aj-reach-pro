@@ -213,7 +213,9 @@ export function DesignServices() {
                   key={ex.src}
                   className={cn(
                     'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
-                    activeTab.examples.length > 1
+                    active === 'A4 Extended'
+                      ? 'aspect-[25/12] w-full sm:w-[calc(50%-0.5rem)]'
+                      : activeTab.examples.length > 1
                       ? 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
                       : 'aspect-[4/3] w-full'
                   )}
