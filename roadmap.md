@@ -15,3 +15,4 @@
 - [x] Oct 27: Added eight A4 Extended menu samples in a separate tab, preserving the complete landscape designs.
 - [x] Oct 27: Added nine real A3 landscape samples (Grovebite, Eddy's, Cube Desserts Bury, Amigos Chorley, Frankies) to the A3 design tab.
 - [ ] Clarify "few maps sent earlier" and "logos sent to add" with client (waiting on user).
+- Added 9 more A3 examples (Jamie's, Yummy Yummy Italia, Xeenaz, Krunchy's, Chesters) as WebP CDN assets — A3 tab now has 18 samples.
