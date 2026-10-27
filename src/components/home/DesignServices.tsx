@@ -157,7 +157,10 @@ export function DesignServices() {
           <AnimatePresence mode="wait">
             <motion.div
               key={`examples-${active}`}
-              className="lg:col-span-3 grid grid-cols-3 gap-3 sm:gap-4"
+              className={cn(
+                'lg:col-span-3 grid gap-3 sm:gap-4',
+                activeTab.examples.length > 1 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'
+              )}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
@@ -166,14 +169,20 @@ export function DesignServices() {
               {activeTab.examples.map((ex) => (
                 <motion.div
                   key={ex.src}
-                  className="relative aspect-[4/3] col-span-3 overflow-hidden rounded-xl border border-border shadow-soft bg-card"
+                  className={cn(
+                    'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
+                    activeTab.examples.length > 1 ? 'aspect-[148/210] col-span-1' : 'aspect-[4/3] col-span-3'
+                  )}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 >
                   <img
                     src={ex.src}
                     alt={ex.alt}
-                    className="absolute inset-0 w-full h-full object-contain"
+                    className={cn(
+                      'absolute inset-0 w-full h-full',
+                      activeTab.examples.length > 1 ? 'object-cover' : 'object-contain'
+                    )}
                     loading="lazy"
                   />
                 </motion.div>
