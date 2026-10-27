@@ -37,6 +37,15 @@ import a3CubeBury2 from '@/assets/a3-cube-bury-2.webp.asset.json';
 import a3Amigos1 from '@/assets/a3-amigos-1.jpg.asset.json';
 import a3Amigos2 from '@/assets/a3-amigos-2.jpg.asset.json';
 import a3Frankies from '@/assets/a3-frankies-2.jpg.asset.json';
+import a3Jamies1 from '@/assets/a3-jamies-1.webp.asset.json';
+import a3Jamies2 from '@/assets/a3-jamies-2.webp.asset.json';
+import a3Yummy1 from '@/assets/a3-yummy-1.webp.asset.json';
+import a3Yummy2 from '@/assets/a3-yummy-2.webp.asset.json';
+import a3Xeenaz1 from '@/assets/a3-xeenaz-1.webp.asset.json';
+import a3Xeenaz2 from '@/assets/a3-xeenaz-2.webp.asset.json';
+import a3Krunchys1 from '@/assets/a3-krunchys-1.webp.asset.json';
+import a3Krunchys2 from '@/assets/a3-krunchys-2.webp.asset.json';
+import a3Chesters2 from '@/assets/a3-chesters-2.webp.asset.json';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A4 Extended' | 'A3' | 'A2' | 'A1';
@@ -116,6 +125,15 @@ const sizeTabs: SizeTab[] = [
       { src: a3Amigos1.url, alt: 'A3 leaflet design example — Amigos Chorley outer panels' },
       { src: a3Amigos2.url, alt: 'A3 leaflet design example — Amigos Chorley menu panels' },
       { src: a3Frankies.url, alt: 'A3 leaflet design example — Frankies meal deals panels' },
+      { src: a3Jamies1.url, alt: 'A3 leaflet design example — Jamie’s Leigh cover panel' },
+      { src: a3Jamies2.url, alt: 'A3 leaflet design example — Jamie’s Leigh menu panels' },
+      { src: a3Yummy1.url, alt: 'A3 leaflet design example — Yummy Yummy Italia cover panel' },
+      { src: a3Yummy2.url, alt: 'A3 leaflet design example — Yummy Yummy Italia menu panels' },
+      { src: a3Xeenaz1.url, alt: 'A3 leaflet design example — Xeenaz Kebab and Pizza cover panel' },
+      { src: a3Xeenaz2.url, alt: 'A3 leaflet design example — Xeenaz Kebab and Pizza menu panels' },
+      { src: a3Krunchys1.url, alt: 'A3 leaflet design example — Krunchy’s pizza menu panels' },
+      { src: a3Krunchys2.url, alt: 'A3 leaflet design example — Krunchy’s burger and bucket panels' },
+      { src: a3Chesters2.url, alt: 'A3 leaflet design example — Chesters full menu panels' },
     ],
     exampleLayout: 'landscape',
   },
