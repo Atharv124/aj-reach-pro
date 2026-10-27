@@ -48,10 +48,6 @@ interface SizeTab {
   exampleLayout?: 'portrait' | 'wide' | 'landscape' | 'single';
 }
 
-const leafletExamples = (size: string) => [
-  { src: leafletsImg, alt: `Printed leaflets — ${size} design format` },
-];
-
 const posterExamples = (size: string) => [
   { src: postersImg, alt: `Large-format posters — ${size} design format` },
 ];
