@@ -5,7 +5,6 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import leafletsImg from '@/assets/print-leaflets.jpg';
 import postersImg from '@/assets/print-posters.jpg';
 import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
 import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
@@ -29,6 +28,15 @@ import extendedDixyland1 from '@/assets/a4-extended-dixyland_a4_ex_1.webp.asset.
 import extendedDixyland2 from '@/assets/a4-extended-dixyland_a4_ex_2.webp.asset.json';
 import extendedChesters1 from '@/assets/a4-extended-chesters_a4_ex_1.webp.asset.json';
 import extendedChesters2 from '@/assets/a4-extended-chesters_a4_ex_2.webp.asset.json';
+import a3Grovebite1 from '@/assets/a3-grovebite-1.jpg.asset.json';
+import a3Grovebite2 from '@/assets/a3-grovebite-2.jpg.asset.json';
+import a3Eddys1 from '@/assets/a3-eddys-1.webp.asset.json';
+import a3Eddys2 from '@/assets/a3-eddys-2.jpg.asset.json';
+import a3CubeBury1 from '@/assets/a3-cube-bury-1.webp.asset.json';
+import a3CubeBury2 from '@/assets/a3-cube-bury-2.webp.asset.json';
+import a3Amigos1 from '@/assets/a3-amigos-1.jpg.asset.json';
+import a3Amigos2 from '@/assets/a3-amigos-2.jpg.asset.json';
+import a3Frankies from '@/assets/a3-frankies-2.jpg.asset.json';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A4 Extended' | 'A3' | 'A2' | 'A1';
@@ -36,11 +44,8 @@ interface SizeTab {
   description: string;
   dimensions: string;
   examples: { src: string; alt: string }[];
+  exampleLayout?: 'portrait' | 'wide' | 'landscape' | 'single';
 }
-
-const leafletExamples = (size: string) => [
-  { src: leafletsImg, alt: `Printed leaflets — ${size} design format` },
-];
 
 const posterExamples = (size: string) => [
   { src: postersImg, alt: `Large-format posters — ${size} design format` },
@@ -94,13 +99,25 @@ const sizeTabs: SizeTab[] = [
       { src: extendedChesters1.url, alt: 'A4 Extended menu design — Chesters outer panels' },
       { src: extendedChesters2.url, alt: 'A4 Extended menu design — Chesters inner panels' },
     ],
+    exampleLayout: 'wide',
   },
   {
     id: 'A3',
     label: 'A3',
     description: 'Our largest leaflet format — maximum space for menus, multi-offer layouts and folded campaigns that really stand out on the doormat.',
     dimensions: '297 × 420 mm',
-    examples: leafletExamples('A3'),
+    examples: [
+      { src: a3Grovebite1.url, alt: 'A3 leaflet design example — Grovebite Chicken Pizza Kebabs outer panels' },
+      { src: a3Grovebite2.url, alt: 'A3 leaflet design example — Grovebite Chicken Pizza Kebabs inner panels' },
+      { src: a3Eddys1.url, alt: 'A3 leaflet design example — Eddy’s Chicken & Pizza outer panels' },
+      { src: a3Eddys2.url, alt: 'A3 leaflet design example — Eddy’s Chicken & Pizza kebab menu panels' },
+      { src: a3CubeBury1.url, alt: 'A3 leaflet design example — Cube Desserts Bury outer panels' },
+      { src: a3CubeBury2.url, alt: 'A3 leaflet design example — Cube Desserts Bury inner panels' },
+      { src: a3Amigos1.url, alt: 'A3 leaflet design example — Amigos Chorley outer panels' },
+      { src: a3Amigos2.url, alt: 'A3 leaflet design example — Amigos Chorley menu panels' },
+      { src: a3Frankies.url, alt: 'A3 leaflet design example — Frankies meal deals panels' },
+    ],
+    exampleLayout: 'landscape',
   },
   {
     id: 'A2',
@@ -122,6 +139,8 @@ export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
   const [active, setActive] = useState<SizeTab['id']>('A5');
   const activeTab = sizeTabs.find((t) => t.id === active) ?? sizeTabs[0];
+  const exampleLayout =
+    activeTab.exampleLayout ?? (activeTab.examples.length > 1 ? 'portrait' : 'single');
 
   return (
     <section ref={ref} className="py-20 bg-gradient-to-b from-background to-violet-50/30">
@@ -213,11 +232,13 @@ export function DesignServices() {
                   key={ex.src}
                   className={cn(
                     'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
-                    active === 'A4 Extended'
+                    exampleLayout === 'single'
+                      ? 'aspect-[4/3] w-full'
+                      : exampleLayout === 'wide'
                       ? 'aspect-[25/12] w-full sm:w-[calc(50%-0.5rem)]'
-                      : activeTab.examples.length > 1
-                      ? 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
-                      : 'aspect-[4/3] w-full'
+                      : exampleLayout === 'landscape'
+                      ? 'aspect-[420/297] w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)]'
+                      : 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
                   )}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -227,7 +248,7 @@ export function DesignServices() {
                     alt={ex.alt}
                     className={cn(
                       'absolute inset-0 w-full h-full',
-                      activeTab.examples.length > 1 && active !== 'A4 Extended' ? 'object-cover' : 'object-contain'
+                      exampleLayout === 'single' ? 'object-contain' : 'object-cover'
                     )}
                     loading="lazy"
                   />
