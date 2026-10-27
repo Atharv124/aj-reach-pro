@@ -5,7 +5,6 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import leafletsImg from '@/assets/print-leaflets.jpg';
 import postersImg from '@/assets/print-posters.jpg';
 import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
 import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
