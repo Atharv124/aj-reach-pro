@@ -29,6 +29,15 @@ import extendedDixyland1 from '@/assets/a4-extended-dixyland_a4_ex_1.webp.asset.
 import extendedDixyland2 from '@/assets/a4-extended-dixyland_a4_ex_2.webp.asset.json';
 import extendedChesters1 from '@/assets/a4-extended-chesters_a4_ex_1.webp.asset.json';
 import extendedChesters2 from '@/assets/a4-extended-chesters_a4_ex_2.webp.asset.json';
+import a3Grovebite1 from '@/assets/a3-grovebite-1.jpg.asset.json';
+import a3Grovebite2 from '@/assets/a3-grovebite-2.jpg.asset.json';
+import a3Eddys1 from '@/assets/a3-eddys-1.webp.asset.json';
+import a3Eddys2 from '@/assets/a3-eddys-2.jpg.asset.json';
+import a3CubeBury1 from '@/assets/a3-cube-bury-1.webp.asset.json';
+import a3CubeBury2 from '@/assets/a3-cube-bury-2.webp.asset.json';
+import a3Amigos1 from '@/assets/a3-amigos-1.jpg.asset.json';
+import a3Amigos2 from '@/assets/a3-amigos-2.jpg.asset.json';
+import a3Frankies from '@/assets/a3-frankies-2.jpg.asset.json';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A4 Extended' | 'A3' | 'A2' | 'A1';
@@ -36,6 +45,7 @@ interface SizeTab {
   description: string;
   dimensions: string;
   examples: { src: string; alt: string }[];
+  exampleLayout?: 'portrait' | 'wide' | 'landscape' | 'single';
 }
 
 const leafletExamples = (size: string) => [
@@ -100,7 +110,18 @@ const sizeTabs: SizeTab[] = [
     label: 'A3',
     description: 'Our largest leaflet format — maximum space for menus, multi-offer layouts and folded campaigns that really stand out on the doormat.',
     dimensions: '297 × 420 mm',
-    examples: leafletExamples('A3'),
+    examples: [
+      { src: a3Grovebite1.url, alt: 'A3 leaflet design example — Grovebite Chicken Pizza Kebabs outer panels' },
+      { src: a3Grovebite2.url, alt: 'A3 leaflet design example — Grovebite Chicken Pizza Kebabs inner panels' },
+      { src: a3Eddys1.url, alt: 'A3 leaflet design example — Eddy’s Chicken & Pizza outer panels' },
+      { src: a3Eddys2.url, alt: 'A3 leaflet design example — Eddy’s Chicken & Pizza kebab menu panels' },
+      { src: a3CubeBury1.url, alt: 'A3 leaflet design example — Cube Desserts Bury outer panels' },
+      { src: a3CubeBury2.url, alt: 'A3 leaflet design example — Cube Desserts Bury inner panels' },
+      { src: a3Amigos1.url, alt: 'A3 leaflet design example — Amigos Chorley outer panels' },
+      { src: a3Amigos2.url, alt: 'A3 leaflet design example — Amigos Chorley menu panels' },
+      { src: a3Frankies.url, alt: 'A3 leaflet design example — Frankies meal deals panels' },
+    ],
+    exampleLayout: 'landscape',
   },
   {
     id: 'A2',
