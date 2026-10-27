@@ -17,3 +17,4 @@
 - [ ] Clarify "few maps sent earlier" and "logos sent to add" with client (waiting on user).
 - Added 9 more A3 examples (Jamie's, Yummy Yummy Italia, Xeenaz, Krunchy's, Chesters) as WebP CDN assets — A3 tab now has 18 samples.
 - [x] Oct 27: Added 7 new client logos (Wok Express, Sheng, Leyland Cross, The Fire and Fork, Devine Desserts, Anarkali, Carlton Cleaners) to the shared logo carousel (home + contact); darkened the near-invisible Leyland Cross watermark so it reads on white cards.
+- [x] Oct 27: Added the client's 10 delivery-in-action photos to the Distribution proof-of-delivery section as an 'Out on Deliveries' tab beside the Route Maps gallery (same lightbox viewer); resolves the pending 'maps sent earlier' item.
