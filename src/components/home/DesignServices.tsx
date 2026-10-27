@@ -11,6 +11,16 @@ import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
 import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
 import a5Tyres from '@/assets/a5-sample-tyres.jpg.asset.json';
 import a5CarpetsBack from '@/assets/a5-sample-carpets-back.jpg.asset.json';
+import a4PharmacyFront from '@/assets/a4-pharmacy-front.webp.asset.json';
+import a4PharmacyBack from '@/assets/a4-pharmacy-back.png.asset.json';
+import a4FurnitureFront from '@/assets/a4-furniture-front.webp.asset.json';
+import a4FurnitureBack from '@/assets/a4-furniture-back.webp.asset.json';
+import a4RightCarpets1 from '@/assets/a4-right-carpets-1.jpg.asset.json';
+import a4RightCarpets2 from '@/assets/a4-right-carpets-2.jpg.asset.json';
+import a4LancashireFloors1 from '@/assets/a4-lancashire-floors-1.jpg.asset.json';
+import a4LancashireFloors2 from '@/assets/a4-lancashire-floors-2.jpg.asset.json';
+import a4Takeaway1 from '@/assets/a4-takeaway-1.jpg.asset.json';
+import a4Takeaway2 from '@/assets/a4-takeaway-2.jpg.asset.json';
 
 interface SizeTab {
   id: 'A5' | 'A4' | 'A3' | 'A2' | 'A1';
@@ -48,7 +58,18 @@ const sizeTabs: SizeTab[] = [
     label: 'A4',
     description: 'Versatile and professional leaflets — ideal for menus, service lists, offers and detailed promotions, flat or folded.',
     dimensions: '210 × 297 mm',
-    examples: leafletExamples('A4'),
+    examples: [
+      { src: a4PharmacyFront.url, alt: 'A4 leaflet design example — Wigan Road Pharmacy front' },
+      { src: a4PharmacyBack.url, alt: 'A4 leaflet design example — Wigan Road Pharmacy back' },
+      { src: a4FurnitureFront.url, alt: 'A4 leaflet design example — Furniture Delight Ltd front' },
+      { src: a4FurnitureBack.url, alt: 'A4 leaflet design example — Furniture Delight Ltd back' },
+      { src: a4RightCarpets1.url, alt: 'A4 leaflet design example — Right Carpets & Wood Floors page 1' },
+      { src: a4RightCarpets2.url, alt: 'A4 leaflet design example — Right Carpets & Wood Floors page 2' },
+      { src: a4LancashireFloors1.url, alt: 'A4 leaflet design example — Lancashire Floors front' },
+      { src: a4LancashireFloors2.url, alt: 'A4 leaflet design example — Lancashire Floors back' },
+      { src: a4Takeaway1.url, alt: 'A4 leaflet design example — takeaway special offers page 1' },
+      { src: a4Takeaway2.url, alt: 'A4 leaflet design example — takeaway special offers page 2' },
+    ],
   },
   {
     id: 'A3',
@@ -157,10 +178,7 @@ export function DesignServices() {
           <AnimatePresence mode="wait">
             <motion.div
               key={`examples-${active}`}
-              className={cn(
-                'lg:col-span-3 grid gap-3 sm:gap-4',
-                activeTab.examples.length > 1 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'
-              )}
+              className="lg:col-span-3 flex flex-wrap justify-center gap-3 sm:gap-4"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
@@ -171,7 +189,9 @@ export function DesignServices() {
                   key={ex.src}
                   className={cn(
                     'relative overflow-hidden rounded-xl border border-border shadow-soft bg-card',
-                    activeTab.examples.length > 1 ? 'aspect-[148/210] col-span-1' : 'aspect-[4/3] col-span-3'
+                    activeTab.examples.length > 1
+                      ? 'aspect-[148/210] w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.75rem)]'
+                      : 'aspect-[4/3] w-full'
                   )}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
