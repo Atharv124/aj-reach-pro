@@ -100,7 +100,7 @@ export function SampleSlideshow({
       </div>
 
       {count > 1 && (
-        <div ref={stripRef} className="mt-3 flex gap-2 overflow-x-auto pb-1 scroll-smooth">
+        <div ref={stripRef} className="relative mt-3 flex gap-2 overflow-x-auto pb-1 scroll-smooth">
           {images.map((img, i) => (
             <button
               key={img.src}
