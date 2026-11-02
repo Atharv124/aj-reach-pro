@@ -42,9 +42,9 @@ const WHATSAPP_NUMBER = '447429477541';
 const contactCards = [
   {
     icon: Phone,
-    title: '(+44) 7429 477541',
-    description: 'Call us anytime for a quick chat about your leaflet campaign or to get a fast quote.',
-    action: 'tel:07429477541',
+    title: '07473 444003',
+    description: 'Call us on 07473 444003, or WhatsApp 07429 477541, for a quick chat about your leaflet campaign or to get a fast quote.',
+    action: 'tel:07473444003',
   },
   {
     icon: Mail,

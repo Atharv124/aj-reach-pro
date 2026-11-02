@@ -170,9 +170,9 @@ export function CTASection() {
                 className="text-lg px-8 py-6 bg-white/70 backdrop-blur-sm hover:bg-white"
                 asChild
               >
-                <a href="tel:07429477541">
+                <a href="tel:07473444003">
                   <Phone className="w-5 h-5 mr-2" />
-                  07429 477541
+                  07473 444003
                 </a>
               </Button>
             </motion.div>
