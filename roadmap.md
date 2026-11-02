@@ -18,3 +18,6 @@
 - Added 9 more A3 examples (Jamie's, Yummy Yummy Italia, Xeenaz, Krunchy's, Chesters) as WebP CDN assets — A3 tab now has 18 samples.
 - [x] Oct 27: Added 7 new client logos (Wok Express, Sheng, Leyland Cross, The Fire and Fork, Devine Desserts, Anarkali, Carlton Cleaners) to the shared logo carousel (home + contact); darkened the near-invisible Leyland Cross watermark so it reads on white cards.
 - [x] Oct 27: Added the client's 10 delivery-in-action photos to the Distribution proof-of-delivery section as an 'Out on Deliveries' tab beside the Route Maps gallery (same lightbox viewer); resolves the pending 'maps sent earlier' item.
+- [x] Nov 2 meeting: logo mark only in header; About photo mix; 50,000+/day & 500M+ copy; route photos under Areas We Cover; slimmer footer; quote section without prices (size/qty from 5k/fold/area, sample slideshow); design samples as slideshow, A2/A1 removed, A5/A4 regrouped; Graphic Design section removed; printing slideshow; Distribution copy, How We Distribute, merged scrolling gallery; Contact form above logos.
+- [ ] Separate call number (waiting on client — not in notes).
+- [ ] Missing client logos & original logo file (waiting on client).

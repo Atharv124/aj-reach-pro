@@ -22,8 +22,8 @@ const benefits = [
   },
   {
     icon: ClipboardCheck,
-    title: 'Full Reporting',
-    description: 'Detailed distribution reports so you know exactly where your leaflets went.',
+    title: 'Proof of Delivery',
+    description: 'Distribution routes and photos are shared with you after each campaign.',
   },
 ];
 

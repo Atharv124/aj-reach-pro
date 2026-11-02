@@ -1,16 +1,10 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, Facebook, Twitter, Linkedin, MessageCircle } from 'lucide-react';
+import { Phone, Mail, Facebook, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ajLogo from '@/assets/aj-logo.webp';
 
 const footerLinks = {
-  about: [
-    { label: 'Our Story', href: '/#about' },
-    { label: 'How It Works', href: '/distribution#how-it-works' },
-    { label: 'Why Choose Us', href: '/#about' },
-    { label: 'Trust & Results', href: '/#about' },
-  ],
   menu: [
     { label: 'Home', href: '/' },
     { label: 'Distribution', href: '/distribution' },
@@ -33,7 +27,7 @@ export function Footer() {
     <footer ref={ref} className="relative bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50">
       {/* Main columns */}
       <div className="container mx-auto px-4 py-14 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-3">
@@ -69,36 +63,7 @@ export function Footer() {
               >
                 <Facebook className="w-4 h-4" />
               </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-border text-muted-foreground flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-border text-muted-foreground flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
             </div>
-          </div>
-
-          {/* About */}
-          <div>
-            <h4 className="font-bold text-foreground mb-5">About</h4>
-            <ul className="space-y-3">
-              {footerLinks.about.map((link) => (
-                <li key={link.label} className="flex items-center gap-2 text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
-                  <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Menu */}
@@ -161,8 +126,6 @@ export function Footer() {
         <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-background/70">
             <a href="#" className="hover:text-background transition-colors">Privacy Policy</a>
-            <span className="text-background/30">|</span>
-            <a href="/#about" className="hover:text-background transition-colors">Our Story</a>
             <span className="text-background/30">|</span>
             <a href="/distribution" className="hover:text-background transition-colors">What We Do</a>
           </div>

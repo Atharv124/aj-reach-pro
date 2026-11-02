@@ -14,18 +14,24 @@ import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
 const features = [
   {
     icon: Home,
+    step: '01',
     title: 'Door-to-Door Delivery',
-    description: 'Every leaflet is hand-delivered directly through letterboxes - no random placement, no missed households.',
+    description: 'Every leaflet is posted by hand through a letterbox — never left in bundles, on doorsteps or in communal areas.',
+    points: ['Hand-delivered to each household', 'Respects "No Junk Mail" signs', 'Solus or shared delivery options'],
   },
   {
     icon: Target,
+    step: '02',
     title: 'Area & Postcode Targeting',
-    description: 'Choose exactly where your leaflets go. Target specific postcodes, streets, or entire areas with precision.',
+    description: 'We plan your rounds around the streets that matter to you, so your budget reaches the right customers.',
+    points: ['Choose towns, postcodes or streets', 'Focus around your shop or delivery radius', 'Avoid areas you already cover'],
   },
   {
     icon: Users,
+    step: '03',
     title: 'Managed Campaigns',
-    description: 'From planning to execution, we handle every aspect of your distribution campaign with expert oversight.',
+    description: 'One team looks after your campaign from planning to the final letterbox, and keeps you updated throughout.',
+    points: ['Dedicated, experienced distributors', 'GPS-tracked on every round', 'Route maps and photos shared after delivery'],
   },
 ];
 
@@ -66,24 +72,19 @@ function DistributionHero() {
         >
           <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
             <MapPin className="w-4 h-4" />
-            100,000+ Leaflets Delivered Every Day
+            50,000+ Leaflets Distributed Every Day
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
             GPS-Tracked Leaflet Distribution That{' '}
             <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Delivers</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Over 100,000 leaflets distributed every day, GPS-tracked throughout — with route maps shared with you daily for full transparency.
+            Over 50,000 leaflets distributed every day, with GPS-tracked distribution and route maps shared with you for full transparency.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
               <Button size="lg" className="text-lg px-8 shadow-elevated" asChild>
                 <Link to="/contact">Request a Quote</Link>
-              </Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" variant="outline" className="text-lg px-8 bg-white/70 backdrop-blur-sm hover:bg-white" asChild>
-                <Link to="/printing#instant-quote">View Pricing</Link>
               </Button>
             </motion.div>
           </div>
@@ -120,24 +121,29 @@ function FeatureBlocks() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
-              className="bg-card rounded-2xl p-8 border border-border hover:border-violet-300/50 hover:shadow-elevated transition-all duration-300"
+              className="group relative overflow-hidden rounded-3xl border border-violet-100 bg-gradient-to-b from-card to-violet-50/60 p-8 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/10 to-violet-100 flex items-center justify-center mb-6">
-                <feature.icon className="w-7 h-7 text-primary" />
+              <span className="absolute -top-4 right-4 text-8xl font-black text-primary/10 select-none">{feature.step}</span>
+              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-violet-600 flex items-center justify-center mb-6 shadow-lg shadow-primary/25">
+                <feature.icon className="w-7 h-7 text-primary-foreground" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {feature.description}
-              </p>
+              <h3 className="relative text-xl font-bold text-foreground mb-3">{feature.title}</h3>
+              <p className="relative text-muted-foreground leading-relaxed mb-5">{feature.description}</p>
+              <ul className="relative space-y-2.5 border-t border-violet-100 pt-5">
+                {feature.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5 text-sm text-foreground">
+                    <CheckCircle className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>

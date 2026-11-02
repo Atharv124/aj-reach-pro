@@ -242,8 +242,8 @@ const Contact = () => {
       <Header />
       <main>
         <ContactHero />
-        <ContactClientLogos />
         <ContactFormSection />
+        <ContactClientLogos />
         <ContactInfoCards />
       </main>
       <Footer />
