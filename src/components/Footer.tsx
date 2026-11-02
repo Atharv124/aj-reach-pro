@@ -89,8 +89,8 @@ export function Footer() {
                 <p className="font-semibold text-foreground flex items-center gap-2">
                   <Phone className="w-4 h-4 text-primary" /> Call:
                 </p>
-                <a href="tel:07429477541" className="text-muted-foreground hover:text-primary transition-colors">
-                  07429 477541
+                <a href="tel:07473444003" className="text-muted-foreground hover:text-primary transition-colors">
+                  07473 444003
                 </a>
               </div>
               <div>
