@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
-import ajLogo from '@/assets/aj-logo.webp';
+import ajLogo from '@/assets/aj-logo-mark.webp';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -44,7 +44,7 @@ export function Header() {
             <img
               src={ajLogo}
               alt="A&J Leaflets logo"
-              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-xl object-cover shadow-soft"
+              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-xl object-contain bg-card p-1 shadow-soft"
             />
             <div className="block leading-tight">
               <span className="font-bold text-xl sm:text-2xl lg:text-3xl text-foreground">A&J Leaflets</span>

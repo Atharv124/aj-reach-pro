@@ -1,6 +1,17 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { CheckCircle } from 'lucide-react';
+import { routeMaps } from '@/lib/routeMaps';
+import { deliveryPhotos } from '@/lib/deliveryPhotos';
+import { getSamples } from '@/lib/designSamples';
+
+const a5 = getSamples('A5').examples;
+// Mixed row by row: route map, delivery photo, design sample.
+const aboutPhotos = [0, 1, 2].flatMap((i) => [
+  { src: routeMaps[i * 4].src, alt: 'GPS-tracked distribution route map' },
+  { src: deliveryPhotos[i * 3].src, alt: 'Leaflets out on delivery' },
+  a5[[0, 1, 3][i]],
+]);
 
 const highlights = [
   'Over 20 years of leaflet marketing experience across Lancashire',
@@ -62,43 +73,18 @@ export function AboutSection() {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="relative aspect-square max-w-md mx-auto">
-              {/* Decorative background circles */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/5 to-primary/20" />
-              <div className="absolute top-8 left-8 right-8 bottom-8 rounded-2xl bg-gradient-to-br from-primary/10 to-accent border border-primary/10" />
-              
-              {/* Content cards */}
-              <motion.div
-                className="absolute top-12 left-4 right-4 p-6 rounded-xl bg-card shadow-elevated border border-border"
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-2xl">📬</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">100M+ Delivered</p>
-                    <p className="text-sm text-muted-foreground">Leaflets distributed</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="absolute bottom-12 left-4 right-4 p-6 rounded-xl bg-card shadow-elevated border border-border"
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-2xl">⭐</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">Trusted Partner</p>
-                    <p className="text-sm text-muted-foreground">250+ satisfied clients</p>
-                  </div>
-                </div>
-              </motion.div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto">
+              {aboutPhotos.map((p, i) => (
+                <motion.div
+                  key={p.src}
+                  className="relative aspect-[3/4] overflow-hidden rounded-xl border border-border bg-card shadow-soft"
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.4, delay: 0.2 + i * 0.05 }}
+                >
+                  <img src={p.src} alt={p.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
