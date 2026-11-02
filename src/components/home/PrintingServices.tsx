@@ -102,7 +102,7 @@ export function PrintingServices() {
               className="w-full"
             >
               <div className="p-3 bg-card rounded-2xl">
-                <SampleSlideshow images={slides} previewAspect="aspect-[4/3]" fit="cover" interval={3500} />
+                <SampleSlideshow images={slides} previewAspect="aspect-[4/3]" fit="contain" interval={3500} />
               </div>
             </BorderGlow>
           </motion.div>

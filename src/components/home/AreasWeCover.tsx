@@ -1,21 +1,9 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin } from 'lucide-react';
+import { coverageAreas as areas } from '@/lib/coverageAreas';
+import { routeMaps } from '@/lib/routeMaps';
 
-const areas = [
-  'Manchester',
-  'Preston',
-  'Blackpool',
-  'Salford',
-  'Burnley',
-  'Warrington',
-  'Wigan',
-  'Bolton',
-  'Stockport',
-  'Bury',
-  'Oldham',
-  'Lancaster',
-];
 
 export function AreasWeCover() {
   const { ref, isInView } = useScrollAnimation();
@@ -64,6 +52,12 @@ export function AreasWeCover() {
             </motion.div>
           ))}
         </motion.div>
+
+        <div className="mt-10 flex gap-3 justify-start sm:justify-center overflow-x-auto pb-2 max-w-5xl mx-auto">
+          {routeMaps.slice(0, 7).map((m) => (
+            <img key={m.id} src={m.src} alt={`Leaflet distribution route map — ${m.label}`} loading="lazy" className="h-32 sm:h-40 aspect-[103/160] shrink-0 rounded-lg border border-border object-cover shadow-soft bg-card" />
+          ))}
+        </div>
 
         <motion.p
           className="text-center text-sm text-muted-foreground mt-10"

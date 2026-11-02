@@ -4,10 +4,10 @@ import { CheckCircle } from 'lucide-react';
 
 const highlights = [
   'Over 20 years of leaflet marketing experience across Lancashire',
-  '100,000+ leaflets designed, printed and delivered every single day',
+  '50,000+ leaflets distributed every day',
   'Every round GPS-tracked — you see exactly where your leaflets went',
   'One team for design, print and distribution — no middlemen, no delays',
-  'Trusted by 250+ local businesses, from takeaways to national brands',
+  'Trusted By 250+ Local Businesses, From Takeaways To National Brands',
 ];
 
 export function AboutSection() {

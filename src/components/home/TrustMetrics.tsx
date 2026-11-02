@@ -13,7 +13,7 @@ const metrics = [
   },
   {
     icon: Layers,
-    value: 100,
+    value: 500,
     suffix: 'M+',
     label: 'Leaflets Distributed',
   },
