@@ -11,7 +11,7 @@ describe('company examples across quote and design size galleries', () => {
     expect(getUniqueCompanySamples('A4').examples).toHaveLength(9);
     expect(getUniqueCompanySamples('A4 Extended').examples).toHaveLength(4);
     expect(getUniqueCompanySamples('A3').examples).toHaveLength(10);
-    expect(getSamples('A5').examples).toHaveLength(4);
+    expect(getSamples('A5').examples).toHaveLength(3);
     expect(getSamples('A4').examples).toHaveLength(9);
     expect(getSamples('A4 Extended').examples).toHaveLength(8);
     expect(getSamples('A3').examples).toHaveLength(18);

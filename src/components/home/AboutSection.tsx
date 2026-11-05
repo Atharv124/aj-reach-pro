@@ -10,7 +10,7 @@ const a5 = getSamples('A5').examples;
 const aboutPhotos = [0, 1, 2].flatMap((i) => [
   { src: routeMaps[i * 4].src, alt: 'GPS-tracked distribution route map' },
   { src: deliveryPhotos[i * 3].src, alt: 'Leaflets out on delivery' },
-  a5[[0, 1, 3][i]],
+  a5[[0, 1, 2][i]],
 ]);
 
 const highlights = [
