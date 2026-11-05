@@ -127,8 +127,8 @@ export const designSamples: SampleGroup[] = [
 
 export const getSamples = (id: SampleSize) => designSamples.find((g) => g.id === id) ?? designSamples[0];
 
-// Keep full paired samples in the design showcase, but only one per business in the quote preview.
-export function getQuoteSamples(id: SampleSize): SampleGroup {
+// Retain supplied source samples while showing only one per business in size galleries.
+export function getUniqueCompanySamples(id: SampleSize): SampleGroup {
   const group = getSamples(id);
   const seen = new Set<string>();
   return {
