@@ -1,15 +1,16 @@
+import a4LittleIndia from '@/assets/a4-little-india.webp.asset.json';
+import a4Mimi from '@/assets/a4-mimi.webp.asset.json';
+import a4SimpleStar from '@/assets/a4-simple-star.webp.asset.json';
+import a4KoolKids from '@/assets/a4-kool-kids.webp.asset.json';
+import a4Graberz from '@/assets/a4-graberz.webp.asset.json';
+import a4PharmacyNew from '@/assets/a4-pharmacy-new.webp.asset.json';
+import a4FurnitureNew from '@/assets/a4-furniture-new.webp.asset.json';
+import a4RightCarpetsNew from '@/assets/a4-right-carpets-new.webp.asset.json';
+import a4LancashireNew from '@/assets/a4-lancashire-floors-new.webp.asset.json';
 import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
 import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
 import a5Tyres from '@/assets/a5-sample-tyres.jpg.asset.json';
 import a5CarpetsBack from '@/assets/a5-sample-carpets-back.jpg.asset.json';
-import a4PharmacyFront from '@/assets/a4-pharmacy-front.webp.asset.json';
-import a4PharmacyBack from '@/assets/a4-pharmacy-back.png.asset.json';
-import a4FurnitureFront from '@/assets/a4-furniture-front.webp.asset.json';
-import a4FurnitureBack from '@/assets/a4-furniture-back.webp.asset.json';
-import a4RightCarpets1 from '@/assets/a4-right-carpets-1.jpg.asset.json';
-import a4RightCarpets2 from '@/assets/a4-right-carpets-2.jpg.asset.json';
-import a4LancashireFloors1 from '@/assets/a4-lancashire-floors-1.jpg.asset.json';
-import a4LancashireFloors2 from '@/assets/a4-lancashire-floors-2.jpg.asset.json';
 import a4Takeaway1 from '@/assets/a4-takeaway-1.jpg.asset.json';
 import a4Takeaway2 from '@/assets/a4-takeaway-2.jpg.asset.json';
 import extendedAudley1 from '@/assets/a4-extended-audley_1.webp.asset.json';
@@ -49,7 +50,7 @@ export interface SampleGroup {
   examples: { src: string; alt: string }[];
 }
 
-// Client confirmed the Furniture Delight, Right Carpets, Lancashire Floors and takeaway pages are A5; Wigan Road is the A4 example.
+// A5 holds only client-confirmed A5 leaflets; A4 holds only the A4 set the client supplied. Takeaway offer pages are posters.
 export const designSamples: SampleGroup[] = [
   {
     id: 'A5',
@@ -61,14 +62,6 @@ export const designSamples: SampleGroup[] = [
       { src: a5Tyres.url, alt: 'A5 leaflet — BMT Tyres' },
       { src: a5CarpetsBack.url, alt: 'A5 leaflet — MA Carpets & Flooring back' },
       { src: a5Mosque.url, alt: 'A5 leaflet — Clitheroe Mosque Open Day' },
-      { src: a4FurnitureFront.url, alt: 'A5 leaflet — Furniture Delight front' },
-      { src: a4FurnitureBack.url, alt: 'A5 leaflet — Furniture Delight back' },
-      { src: a4RightCarpets1.url, alt: 'A5 leaflet — Right Carpets & Wood Floors page 1' },
-      { src: a4RightCarpets2.url, alt: 'A5 leaflet — Right Carpets & Wood Floors page 2' },
-      { src: a4LancashireFloors1.url, alt: 'A5 leaflet — Lancashire Floors front' },
-      { src: a4LancashireFloors2.url, alt: 'A5 leaflet — Lancashire Floors back' },
-      { src: a4Takeaway1.url, alt: 'A5 leaflet — takeaway special offers page 1' },
-      { src: a4Takeaway2.url, alt: 'A5 leaflet — takeaway special offers page 2' },
     ],
   },
   {
@@ -77,8 +70,15 @@ export const designSamples: SampleGroup[] = [
     description: 'Versatile and professional leaflets — ideal for menus, service lists, offers and detailed promotions, flat or folded.',
     layout: 'portrait',
     examples: [
-      { src: a4PharmacyFront.url, alt: 'A4 leaflet — Wigan Road Pharmacy front' },
-      { src: a4PharmacyBack.url, alt: 'A4 leaflet — Wigan Road Pharmacy back' },
+      { src: a4PharmacyNew.url, alt: 'A4 leaflet — Wigan Road Pharmacy' },
+      { src: a4FurnitureNew.url, alt: 'A4 leaflet — Furniture Delight' },
+      { src: a4RightCarpetsNew.url, alt: 'A4 leaflet — Right Carpets & Wood Floors' },
+      { src: a4LancashireNew.url, alt: 'A4 leaflet — Lancashire Floors' },
+      { src: a4Graberz.url, alt: 'A4 leaflet — Graberz' },
+      { src: a4LittleIndia.url, alt: 'A4 leaflet — Little India' },
+      { src: a4Mimi.url, alt: 'A4 leaflet — Mimi' },
+      { src: a4SimpleStar.url, alt: 'A4 leaflet — Simple Star' },
+      { src: a4KoolKids.url, alt: 'A4 leaflet — Kool Kids' },
     ],
   },
   {
@@ -123,6 +123,12 @@ export const designSamples: SampleGroup[] = [
       { src: a3Chesters2.url, alt: 'A3 leaflet — Chesters full menu' },
     ],
   },
+];
+
+// Takeaway special-offer pages are posters, shown only in the printing showcase.
+export const posterSamples = [
+  { src: a4Takeaway1.url, alt: 'Poster — takeaway special offers' },
+  { src: a4Takeaway2.url, alt: 'Poster — takeaway meal deals' },
 ];
 
 export const getSamples = (id: SampleSize) => designSamples.find((g) => g.id === id) ?? designSamples[0];
