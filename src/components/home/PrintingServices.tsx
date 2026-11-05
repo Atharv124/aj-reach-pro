@@ -17,7 +17,7 @@ const features = [
 const a5 = getSamples('A5').examples;
 const a4 = getSamples('A4').examples;
 const a3 = getSamples('A3').examples;
-const slides = [a5[0], a4[0], posterSamples[0], a3[0], a5[1], a4[3], posterSamples[1], a3[4], a4[1]];
+const slides = [a5[0], a4[0], posterSamples[0], a3[0], a5[2], a4[3], posterSamples[1], a3[4], a4[1]];
 
 export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();

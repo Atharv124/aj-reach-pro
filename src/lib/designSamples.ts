@@ -10,7 +10,6 @@ import a4LancashireNew from '@/assets/a4-lancashire-floors-new.webp.asset.json';
 import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
 import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
 import a5Tyres from '@/assets/a5-sample-tyres.jpg.asset.json';
-import a5CarpetsBack from '@/assets/a5-sample-carpets-back.jpg.asset.json';
 import a4Takeaway1 from '@/assets/a4-takeaway-1.jpg.asset.json';
 import a4Takeaway2 from '@/assets/a4-takeaway-2.jpg.asset.json';
 import extendedAudley1 from '@/assets/a4-extended-audley_1.webp.asset.json';
@@ -50,7 +49,7 @@ export interface SampleGroup {
   examples: { src: string; alt: string }[];
 }
 
-// A5 holds only client-confirmed A5 leaflets; A4 holds only the A4 set the client supplied. Takeaway offer pages are posters.
+// A5 holds only the three client-confirmed A5 leaflets (MA Carpets, BMT Tyres, Clitheroe Mosque); A4 holds only the A4 set the client supplied. Takeaway offer pages are posters.
 export const designSamples: SampleGroup[] = [
   {
     id: 'A5',
@@ -60,7 +59,6 @@ export const designSamples: SampleGroup[] = [
     examples: [
       { src: a5CarpetsFront.url, alt: 'A5 leaflet — MA Carpets & Flooring front' },
       { src: a5Tyres.url, alt: 'A5 leaflet — BMT Tyres' },
-      { src: a5CarpetsBack.url, alt: 'A5 leaflet — MA Carpets & Flooring back' },
       { src: a5Mosque.url, alt: 'A5 leaflet — Clitheroe Mosque Open Day' },
     ],
   },
