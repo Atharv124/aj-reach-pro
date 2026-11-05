@@ -5,14 +5,14 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { designSamples, type SampleSize } from '@/lib/designSamples';
+import { designSamples, getUniqueCompanySamples, type SampleSize } from '@/lib/designSamples';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
 import { sampleAspect } from '@/lib/sampleAspect';
 
 export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
   const [active, setActive] = useState<SampleSize>('A5');
-  const activeTab = designSamples.find((t) => t.id === active) ?? designSamples[0];
+  const activeTab = getUniqueCompanySamples(active);
   const aspect = sampleAspect[activeTab.layout];
 
   return (
