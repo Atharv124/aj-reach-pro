@@ -5,3 +5,4 @@
 - Client-supplied route photo data lives in one appendable module displayed by the Distribution photo gallery; neutral route numbers avoid inventing locations or delivery statistics.
 - Non-home pages are lazy-loaded and bundled images are kept as small WebP/JPEG files, because the client flagged slow loading; route scroll handling waits for hash targets on lazily loaded pages.
 - Moving logo loops load their small images eagerly so intrinsic widths are stable before the loop is measured; route maps remain lazy inside their own scroll container.
+- Quote previews derive one example per business from shared design samples, leaving complete paired images available in the design showcase.

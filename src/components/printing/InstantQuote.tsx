@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Send, Ruler, Layers, FoldVertical, MapPin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { designSamples, getSamples, type SampleSize } from '@/lib/designSamples';
+import { designSamples, getQuoteSamples, type SampleSize } from '@/lib/designSamples';
 import { sampleAspect } from '@/lib/sampleAspect';
 import { coverageAreas } from '@/lib/coverageAreas';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
@@ -29,7 +29,7 @@ export function InstantQuote() {
   const [qty, setQty] = useState(5000);
   const [fold, setFold] = useState('No Fold');
   const [area, setArea] = useState(PRINT_ONLY);
-  const samples = getSamples(size);
+  const samples = getQuoteSamples(size);
   const aspect = sampleAspect[samples.layout];
 
   const waMessage = encodeURIComponent(
