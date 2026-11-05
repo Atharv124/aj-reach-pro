@@ -79,7 +79,7 @@ export function DesignServices() {
             </motion.div>
           </AnimatePresence>
 
-          <div className={cn('mx-auto w-full min-w-0', activeTab.layout === 'portrait' ? 'max-w-sm' : 'max-w-xl')}>
+          <div className={cn('mx-auto w-full min-w-0', activeTab.layout === 'portrait' ? 'max-w-[min(22rem,40vh)]' : 'max-w-xl')}>
             <SampleSlideshow images={activeTab.examples} previewAspect={aspect.preview} thumbAspect={aspect.thumb} />
           </div>
         </div>
