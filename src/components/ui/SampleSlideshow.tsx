@@ -61,7 +61,7 @@ export function SampleSlideshow({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className={cn('relative w-full overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-soft', previewAspect)}>
+      <div className={cn('relative w-full max-h-[60vh] overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-soft', previewAspect)}>
         <AnimatePresence mode="wait">
           <motion.img
             key={current.src}

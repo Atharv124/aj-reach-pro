@@ -130,7 +130,7 @@ export function InstantQuote() {
             <div className="bg-blue-50/40 border-t lg:border-t-0 lg:border-l border-blue-100 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
               <p className="text-sm font-semibold text-primary mb-1">{size} examples</p>
               <p className="text-xs text-muted-foreground mb-4">{samples.dimensions}</p>
-              <div className={cn('mx-auto w-full', samples.layout === 'portrait' ? 'max-w-xs' : 'max-w-lg')}>
+              <div className={cn('mx-auto w-full', samples.layout === 'portrait' ? 'max-w-[min(20rem,40vh)]' : 'max-w-lg')}>
                 <SampleSlideshow images={samples.examples} previewAspect={aspect.preview} thumbAspect={aspect.thumb} />
               </div>
             </div>

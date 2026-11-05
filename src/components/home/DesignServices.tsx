@@ -55,7 +55,7 @@ export function DesignServices() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto items-start">
           <AnimatePresence mode="wait">
             <motion.div
               key={`info-${active}`}
@@ -63,6 +63,7 @@ export function DesignServices() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
+              className="min-w-0 lg:sticky lg:top-28 lg:pt-2"
             >
               <div className={cn('font-black bg-gradient-to-br from-primary to-violet-600 bg-clip-text text-transparent mb-3', active === 'A4 Extended' ? 'text-5xl sm:text-6xl' : 'text-6xl sm:text-7xl')}>
                 {activeTab.id}
@@ -78,7 +79,7 @@ export function DesignServices() {
             </motion.div>
           </AnimatePresence>
 
-          <div className={cn('mx-auto w-full', activeTab.layout === 'portrait' ? 'max-w-sm' : 'max-w-xl')}>
+          <div className={cn('mx-auto w-full min-w-0', activeTab.layout === 'portrait' ? 'max-w-[min(22rem,40vh)]' : 'max-w-xl')}>
             <SampleSlideshow images={activeTab.examples} previewAspect={aspect.preview} thumbAspect={aspect.thumb} />
           </div>
         </div>
