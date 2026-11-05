@@ -126,3 +126,20 @@ export const designSamples: SampleGroup[] = [
 ];
 
 export const getSamples = (id: SampleSize) => designSamples.find((g) => g.id === id) ?? designSamples[0];
+
+// Keep full paired samples in the design showcase, but only one per business in the quote preview.
+export function getQuoteSamples(id: SampleSize): SampleGroup {
+  const group = getSamples(id);
+  const seen = new Set<string>();
+  return {
+    ...group,
+    examples: group.examples.filter(({ alt }) => {
+      const company = alt.split(' — ')[1]
+        .replace(/ (front|back|page \d+|outer panels|inner panels|menu panels|cover|full menu|meal deals|pizza menu|burgers and buckets|menu)$/, '')
+        .trim().toLowerCase();
+      if (seen.has(company)) return false;
+      seen.add(company);
+      return true;
+    }),
+  };
+}
