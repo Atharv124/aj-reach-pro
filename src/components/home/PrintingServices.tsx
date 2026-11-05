@@ -37,7 +37,7 @@ export function PrintingServices() {
   return (
     <section ref={ref} className="py-20 bg-gradient-to-br from-violet-50/40 to-purple-50/20">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center [&>*]:min-w-0">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -87,10 +87,10 @@ export function PrintingServices() {
 
           {/* Image with product tabs */}
           <motion.div
-            initial={{ opacity: 0, x: 30, scale: 0.95 }}
-            animate={isInView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            className="relative mx-auto w-full max-w-xl p-2"
           >
             <BorderGlow
               borderRadius={16}
