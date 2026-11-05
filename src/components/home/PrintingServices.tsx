@@ -35,9 +35,9 @@ export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-violet-50/40 to-purple-50/20">
+    <section ref={ref} className="py-14 sm:py-20 overflow-x-clip bg-gradient-to-br from-violet-50/40 to-purple-50/20">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start [&>*]:min-w-0">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -87,22 +87,28 @@ export function PrintingServices() {
 
           {/* Image with product tabs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-xl p-2"
+            className="relative mx-auto w-full max-w-[min(36rem,60vh)] p-3 sm:p-4"
           >
             <BorderGlow
               borderRadius={16}
-              glowRadius={28}
-              glowIntensity={1}
+              glowRadius={12}
+              glowIntensity={0.6}
               rotationDuration={6}
               edgeProximity={100}
               colors={['#a855f7', '#c084fc', '#7c3aed']}
-              className="w-full"
+              className="w-full min-w-0"
             >
-              <div className="p-3 bg-card rounded-2xl">
-                <SampleSlideshow images={slides} previewAspect="aspect-[4/3]" fit="contain" interval={3500} />
+              <div className="p-2 sm:p-3 min-w-0 overflow-hidden bg-card rounded-2xl">
+                <SampleSlideshow
+                  images={slides}
+                  previewAspect="aspect-[4/3]"
+                  fit="contain"
+                  interval={3500}
+                  className="[&>div:nth-child(2)>button]:w-14 sm:[&>div:nth-child(2)>button]:w-16"
+                />
               </div>
             </BorderGlow>
           </motion.div>
