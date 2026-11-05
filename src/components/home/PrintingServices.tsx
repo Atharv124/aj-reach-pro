@@ -3,13 +3,8 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import leafletsImg from '@/assets/print-leaflets.jpg';
-import cardsImg from '@/assets/print-cards.jpg';
-import postersImg from '@/assets/print-posters.jpg';
-import menusImg from '@/assets/print-menus.jpg';
-import BorderGlow from '@/components/ui/BorderGlow';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
-import { getSamples } from '@/lib/designSamples';
+import { getSamples, posterSamples } from '@/lib/designSamples';
 
 const features = [
   'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
@@ -20,16 +15,9 @@ const features = [
 ];
 
 const a5 = getSamples('A5').examples;
+const a4 = getSamples('A4').examples;
 const a3 = getSamples('A3').examples;
-const slides = [
-  { src: leafletsImg, alt: 'Printed leaflets' },
-  a5[0], a5[1],
-  { src: menusImg, alt: 'Printed menus' },
-  a3[0], a5[3],
-  { src: postersImg, alt: 'Printed posters' },
-  a3[4],
-  { src: cardsImg, alt: 'Printed business cards' },
-];
+const slides = [a5[0], a4[0], posterSamples[0], a3[0], a5[1], a4[3], posterSamples[1], a3[4], a4[1]];
 
 export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
@@ -90,27 +78,19 @@ export function PrintingServices() {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-[min(36rem,60vh)] p-3 sm:p-4"
+            className="relative mx-auto w-full max-w-[min(32rem,55vh)]"
           >
-            <BorderGlow
-              borderRadius={16}
-              glowRadius={12}
-              glowIntensity={0.6}
-              rotationDuration={6}
-              edgeProximity={100}
-              colors={['#a855f7', '#c084fc', '#7c3aed']}
-              className="w-full min-w-0"
-            >
+            <div className="w-full min-w-0 rounded-2xl border border-border shadow-soft">
               <div className="p-2 sm:p-3 min-w-0 overflow-hidden bg-card rounded-2xl">
                 <SampleSlideshow
                   images={slides}
-                  previewAspect="aspect-[4/3]"
+                  previewAspect="aspect-[4/5]"
                   fit="contain"
                   interval={3500}
                   className="[&>div:nth-child(2)>button]:w-14 sm:[&>div:nth-child(2)>button]:w-16"
                 />
               </div>
-            </BorderGlow>
+            </div>
           </motion.div>
         </div>
       </div>
