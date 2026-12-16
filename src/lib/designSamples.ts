@@ -1,55 +1,25 @@
-import a4LittleIndia from '@/assets/a4-little-india.webp.asset.json';
-import a4Mimi from '@/assets/a4-mimi.webp.asset.json';
-import a4SimpleStar from '@/assets/a4-simple-star.webp.asset.json';
-import a4KoolKids from '@/assets/a4-kool-kids.webp.asset.json';
-import a4Graberz from '@/assets/a4-graberz.webp.asset.json';
-import a4PharmacyNew from '@/assets/a4-pharmacy-new.webp.asset.json';
-import a4FurnitureNew from '@/assets/a4-furniture-new.webp.asset.json';
-import a4RightCarpetsNew from '@/assets/a4-right-carpets-new.webp.asset.json';
-import a4LancashireNew from '@/assets/a4-lancashire-floors-new.webp.asset.json';
-import a5Mosque from '@/assets/a5-sample-mosque.jpg.asset.json';
-import a5CarpetsFront from '@/assets/a5-sample-carpets-front.jpg.asset.json';
-import a5Tyres from '@/assets/a5-sample-tyres.jpg.asset.json';
 import a4Takeaway1 from '@/assets/a4-takeaway-1.jpg.asset.json';
 import a4Takeaway2 from '@/assets/a4-takeaway-2.jpg.asset.json';
-import extendedAudley1 from '@/assets/a4-extended-audley_1.webp.asset.json';
-import extendedAudley2 from '@/assets/a4-extended-audley_2.webp.asset.json';
-import extendedFoodies1 from '@/assets/a4-extended-foodies_a4_ex_1.webp.asset.json';
-import extendedFoodies2 from '@/assets/a4-extended-foodies_a4_ex_2.webp.asset.json';
-import extendedDixyland1 from '@/assets/a4-extended-dixyland_a4_ex_1.webp.asset.json';
-import extendedDixyland2 from '@/assets/a4-extended-dixyland_a4_ex_2.webp.asset.json';
-import extendedChesters1 from '@/assets/a4-extended-chesters_a4_ex_1.webp.asset.json';
-import extendedChesters2 from '@/assets/a4-extended-chesters_a4_ex_2.webp.asset.json';
-import a3Grovebite1 from '@/assets/a3-grovebite-1.jpg.asset.json';
-import a3Grovebite2 from '@/assets/a3-grovebite-2.jpg.asset.json';
-import a3Eddys1 from '@/assets/a3-eddys-1.webp.asset.json';
-import a3Eddys2 from '@/assets/a3-eddys-2.jpg.asset.json';
-import a3CubeBury1 from '@/assets/a3-cube-bury-1.webp.asset.json';
-import a3CubeBury2 from '@/assets/a3-cube-bury-2.webp.asset.json';
-import a3Amigos1 from '@/assets/a3-amigos-1.jpg.asset.json';
-import a3Amigos2 from '@/assets/a3-amigos-2.jpg.asset.json';
-import a3Frankies from '@/assets/a3-frankies-2.jpg.asset.json';
-import a3Jamies1 from '@/assets/a3-jamies-1.webp.asset.json';
-import a3Jamies2 from '@/assets/a3-jamies-2.webp.asset.json';
-import a3Yummy1 from '@/assets/a3-yummy-1.webp.asset.json';
-import a3Yummy2 from '@/assets/a3-yummy-2.webp.asset.json';
-import a3Xeenaz1 from '@/assets/a3-xeenaz-1.webp.asset.json';
-import a3Xeenaz2 from '@/assets/a3-xeenaz-2.webp.asset.json';
-import a3Krunchys1 from '@/assets/a3-krunchys-1.webp.asset.json';
-import a3Krunchys2 from '@/assets/a3-krunchys-2.webp.asset.json';
-import a3Chesters2 from '@/assets/a3-chesters-2.webp.asset.json';
 
 export type SampleSize = 'A5' | 'A4' | 'A4 Extended' | 'A3';
 export type SampleLayout = 'portrait' | 'wide' | 'landscape';
+export interface SampleImage { src: string; alt: string; company: string }
 export interface SampleGroup {
   id: SampleSize;
   dimensions: string;
   description: string;
   layout: SampleLayout;
-  examples: { src: string; alt: string }[];
+  examples: SampleImage[];
 }
 
-// A5 holds only the three client-confirmed A5 leaflets (MA Carpets, BMT Tyres, Clitheroe Mosque); A4 holds only the A4 set the client supplied. Takeaway offer pages are posters.
+// Each size holds exactly the files the client supplied in that size's folder (public/samples/<size>/).
+// Every business's sides are kept, but galleries show one image per business (see getUniqueCompanySamples).
+const s = (folder: string, file: string, company: string, part?: string): SampleImage => ({
+  src: `/samples/${folder}/${file}.webp`,
+  alt: `${company}${part ? ` (${part})` : ''}`,
+  company,
+});
+
 export const designSamples: SampleGroup[] = [
   {
     id: 'A5',
@@ -57,9 +27,9 @@ export const designSamples: SampleGroup[] = [
     description: 'Compact and cost-effective — the most popular leaflet size for door-to-door distribution and direct mail campaigns.',
     layout: 'portrait',
     examples: [
-      { src: a5CarpetsFront.url, alt: 'A5 leaflet — MA Carpets & Flooring front' },
-      { src: a5Tyres.url, alt: 'A5 leaflet — BMT Tyres' },
-      { src: a5Mosque.url, alt: 'A5 leaflet — Clitheroe Mosque Open Day' },
+      s('a5', 'ma-carpets-front', 'MA Carpets & Flooring', 'front'),
+      s('a5', 'ma-carpets-back', 'MA Carpets & Flooring', 'back'),
+      s('a5', 'clitheroe-mosque', 'Clitheroe Mosque Open Day'),
     ],
   },
   {
@@ -68,31 +38,28 @@ export const designSamples: SampleGroup[] = [
     description: 'Versatile and professional leaflets — ideal for menus, service lists, offers and detailed promotions, flat or folded.',
     layout: 'portrait',
     examples: [
-      { src: a4PharmacyNew.url, alt: 'A4 leaflet — Wigan Road Pharmacy' },
-      { src: a4FurnitureNew.url, alt: 'A4 leaflet — Furniture Delight' },
-      { src: a4RightCarpetsNew.url, alt: 'A4 leaflet — Right Carpets & Wood Floors' },
-      { src: a4LancashireNew.url, alt: 'A4 leaflet — Lancashire Floors' },
-      { src: a4Graberz.url, alt: 'A4 leaflet — Graberz' },
-      { src: a4LittleIndia.url, alt: 'A4 leaflet — Little India' },
-      { src: a4Mimi.url, alt: 'A4 leaflet — Mimi' },
-      { src: a4SimpleStar.url, alt: 'A4 leaflet — Simple Star' },
-      { src: a4KoolKids.url, alt: 'A4 leaflet — Kool Kids' },
+      s('a4', 'wigan-road-pharmacy-1', 'Wigan Road Pharmacy', 'front'),
+      s('a4', 'wigan-road-pharmacy-2', 'Wigan Road Pharmacy', 'back'),
+      s('a4', 'furniture-delight-front', 'Furniture Delight', 'front'),
+      s('a4', 'furniture-delight-back', 'Furniture Delight', 'back'),
+      s('a4', 'right-carpets-1', 'Right Carpets & Wood Floors', 'front'),
+      s('a4', 'right-carpets-2', 'Right Carpets & Wood Floors', 'back'),
+      s('a4', 'lancashire-floors-1', 'Lancashire Floors', 'front'),
+      s('a4', 'lancashire-floors-2', 'Lancashire Floors', 'back'),
+      s('a4', 'bmt-tyres', 'BMT Tyres'),
+      s('a4', 'graberz', 'Graberz'),
     ],
   },
   {
     id: 'A4 Extended',
     dimensions: 'Extended A4, multi-panel',
     description: 'Extended leaflet designs with room for full menus, special offers and detailed service lists across multiple fold panels.',
-    layout: 'wide',
+    layout: 'landscape',
     examples: [
-      { src: extendedAudley1.url, alt: 'A4 Extended menu — Naafiah Audley outer panels' },
-      { src: extendedAudley2.url, alt: 'A4 Extended menu — Naafiah Audley inner panels' },
-      { src: extendedFoodies1.url, alt: 'A4 Extended menu — Foodie’s Paradise outer panels' },
-      { src: extendedFoodies2.url, alt: 'A4 Extended menu — Foodie’s Paradise inner panels' },
-      { src: extendedDixyland1.url, alt: 'A4 Extended menu — Dixyland outer panels' },
-      { src: extendedDixyland2.url, alt: 'A4 Extended menu — Dixyland inner panels' },
-      { src: extendedChesters1.url, alt: 'A4 Extended menu — Chesters outer panels' },
-      { src: extendedChesters2.url, alt: 'A4 Extended menu — Chesters inner panels' },
+      s('a4-extended', 'kool-kids-1', 'Kool Kids Out of School', 'outside'),
+      s('a4-extended', 'kool-kids-2', 'Kool Kids Out of School', 'inside'),
+      s('a4-extended', 'little-india-1', 'Little India', 'outside'),
+      s('a4-extended', 'little-india-2', 'Little India', 'inside'),
     ],
   },
   {
@@ -101,24 +68,34 @@ export const designSamples: SampleGroup[] = [
     description: 'Our largest leaflet format — maximum space for menus, multi-offer layouts and folded campaigns that really stand out on the doormat.',
     layout: 'landscape',
     examples: [
-      { src: a3Grovebite1.url, alt: 'A3 leaflet — Grovebite outer panels' },
-      { src: a3Grovebite2.url, alt: 'A3 leaflet — Grovebite inner panels' },
-      { src: a3Eddys1.url, alt: 'A3 leaflet — Eddy’s Chicken & Pizza outer panels' },
-      { src: a3Eddys2.url, alt: 'A3 leaflet — Eddy’s Chicken & Pizza inner panels' },
-      { src: a3CubeBury1.url, alt: 'A3 leaflet — Cube Desserts Bury outer panels' },
-      { src: a3CubeBury2.url, alt: 'A3 leaflet — Cube Desserts Bury inner panels' },
-      { src: a3Amigos1.url, alt: 'A3 leaflet — Amigos Chorley outer panels' },
-      { src: a3Amigos2.url, alt: 'A3 leaflet — Amigos Chorley menu panels' },
-      { src: a3Frankies.url, alt: 'A3 leaflet — Frankies meal deals' },
-      { src: a3Jamies1.url, alt: 'A3 leaflet — Jamie’s Leigh cover' },
-      { src: a3Jamies2.url, alt: 'A3 leaflet — Jamie’s Leigh menu' },
-      { src: a3Yummy1.url, alt: 'A3 leaflet — Yummy Yummy Italia cover' },
-      { src: a3Yummy2.url, alt: 'A3 leaflet — Yummy Yummy Italia menu' },
-      { src: a3Xeenaz1.url, alt: 'A3 leaflet — Xeenaz Kebab and Pizza cover' },
-      { src: a3Xeenaz2.url, alt: 'A3 leaflet — Xeenaz Kebab and Pizza menu' },
-      { src: a3Krunchys1.url, alt: 'A3 leaflet — Krunchy’s pizza menu' },
-      { src: a3Krunchys2.url, alt: 'A3 leaflet — Krunchy’s burgers and buckets' },
-      { src: a3Chesters2.url, alt: 'A3 leaflet — Chesters full menu' },
+      s('a3', 'grovebite-1', 'Grovebite', 'outside'),
+      s('a3', 'grovebite-2', 'Grovebite', 'inside'),
+      s('a3', 'eddys-1', 'Eddy’s Chicken & Pizza', 'outside'),
+      s('a3', 'eddys-2', 'Eddy’s Chicken & Pizza', 'inside'),
+      s('a3', 'cube-bury-1', 'Cube Desserts Bury', 'outside'),
+      s('a3', 'cube-bury-2', 'Cube Desserts Bury', 'inside'),
+      s('a3', 'frankies-1', 'Frankies', 'outside'),
+      s('a3', 'frankies-2', 'Frankies', 'inside'),
+      s('a3', 'jamies-1', 'Jamie’s Leigh', 'outside'),
+      s('a3', 'jamies-2', 'Jamie’s Leigh', 'inside'),
+      s('a3', 'xeenaz-1', 'Xeenaz Kebab and Pizza', 'outside'),
+      s('a3', 'xeenaz-2', 'Xeenaz Kebab and Pizza', 'inside'),
+      s('a3', 'chesters-a3-1', 'Chesters', 'outside'),
+      s('a3', 'chesters-a3-2', 'Chesters', 'inside'),
+      s('a3', 'chesters-super-offer-1', 'Chesters', 'Super Offer outside'),
+      s('a3', 'chesters-super-offer-2', 'Chesters', 'Super Offer inside'),
+      s('a3', 'yummy-yummy-italia', 'Yummy Yummy Italia'),
+      s('a3', 'krunchys', 'Krunchy’s'),
+      s('a3', 'mimi-1', 'Mi-Mi’s', 'outside'),
+      s('a3', 'mimi-2', 'Mi-Mi’s', 'inside'),
+      s('a3', 'simple-star-1', 'Simple Star', 'outside'),
+      s('a3', 'simple-star-2', 'Simple Star', 'inside'),
+      s('a3', 'naafiah-audley-1', 'Naafiah Audley', 'outside'),
+      s('a3', 'naafiah-audley-2', 'Naafiah Audley', 'inside'),
+      s('a3', 'foodies-paradise-1', 'Foodie’s Paradise', 'outside'),
+      s('a3', 'foodies-paradise-2', 'Foodie’s Paradise', 'inside'),
+      s('a3', 'dixyland-1', 'Dixyland Chicken and Ribs', 'outside'),
+      s('a3', 'dixyland-2', 'Dixyland Chicken and Ribs', 'inside'),
     ],
   },
 ];
@@ -131,19 +108,12 @@ export const posterSamples = [
 
 export const getSamples = (id: SampleSize) => designSamples.find((g) => g.id === id) ?? designSamples[0];
 
-// Retain supplied source samples while showing only one per business in size galleries.
+// The client wants no duplicates: each gallery shows one image (the first listed) per business.
 export function getUniqueCompanySamples(id: SampleSize): SampleGroup {
   const group = getSamples(id);
   const seen = new Set<string>();
   return {
     ...group,
-    examples: group.examples.filter(({ alt }) => {
-      const company = alt.split(' — ')[1]
-        .replace(/ (front|back|page \d+|outer panels|inner panels|menu panels|cover|full menu|meal deals|pizza menu|burgers and buckets|menu)$/, '')
-        .trim().toLowerCase();
-      if (seen.has(company)) return false;
-      seen.add(company);
-      return true;
-    }),
+    examples: group.examples.filter(({ company }) => !seen.has(company) && !!seen.add(company)),
   };
 }

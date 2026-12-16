@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
-import { getSamples, posterSamples } from '@/lib/designSamples';
+import { getUniqueCompanySamples, posterSamples } from '@/lib/designSamples';
 
 const features = [
   'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
@@ -14,10 +14,11 @@ const features = [
   'Half, tri, Z, roll & W folding options',
 ];
 
-const a5 = getSamples('A5').examples;
-const a4 = getSamples('A4').examples;
-const a3 = getSamples('A3').examples;
-const slides = [a5[0], a4[0], posterSamples[0], a3[0], a5[2], a4[3], posterSamples[1], a3[4], a4[1]];
+// One design per business across all sizes, so no leaflet appears twice in the slideshow.
+const a5 = getUniqueCompanySamples('A5').examples;
+const a4 = getUniqueCompanySamples('A4').examples;
+const a3 = getUniqueCompanySamples('A3').examples;
+const slides = [a5[0], a4[0], posterSamples[0], a3[0], a5[1], a4[3], posterSamples[1], a3[4], a4[2]];
 
 export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();

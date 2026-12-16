@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { designSamples, getUniqueCompanySamples, type SampleSize } from '@/lib/designSamples';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
-import { sampleAspect } from '@/lib/sampleAspect';
+import { sampleAspect, samplePreviewWidth, sampleThumbWidth } from '@/lib/sampleAspect';
 
 export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
@@ -80,12 +80,12 @@ export function DesignServices() {
             </motion.div>
           </AnimatePresence>
 
-          <div className={cn('mx-auto w-full min-w-0', activeTab.layout === 'portrait' ? 'max-w-[min(22rem,24vh)]' : 'max-w-xl')}>
+          <div className={cn('mx-auto w-full min-w-0 transition-[max-width] duration-300', samplePreviewWidth.design[active])}>
             <SampleSlideshow
               images={activeTab.examples}
               previewAspect={aspect.preview}
               thumbAspect={aspect.thumb}
-              className={activeTab.layout === 'portrait' ? '[&>div:nth-child(2)>button]:w-10 sm:[&>div:nth-child(2)>button]:w-12' : undefined}
+              thumbClassName={sampleThumbWidth[activeTab.layout]}
             />
           </div>
         </div>

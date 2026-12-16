@@ -5,7 +5,7 @@ import { Send, Ruler, Layers, FoldVertical, MapPin, ArrowRight } from 'lucide-re
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { designSamples, getUniqueCompanySamples, type SampleSize } from '@/lib/designSamples';
-import { sampleAspect } from '@/lib/sampleAspect';
+import { sampleAspect, samplePreviewWidth, sampleThumbWidth } from '@/lib/sampleAspect';
 import { coverageAreas } from '@/lib/coverageAreas';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -130,8 +130,8 @@ export function InstantQuote() {
             <div className="bg-blue-50/40 border-t lg:border-t-0 lg:border-l border-blue-100 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
               <p className="text-sm font-semibold text-primary mb-1">{size} examples</p>
               <p className="text-xs text-muted-foreground mb-4">{samples.dimensions}</p>
-              <div className={cn('mx-auto w-full', samples.layout === 'portrait' ? 'max-w-[min(20rem,40vh)]' : 'max-w-lg')}>
-                <SampleSlideshow images={samples.examples} previewAspect={aspect.preview} thumbAspect={aspect.thumb} />
+              <div className={cn('mx-auto w-full transition-[max-width] duration-300', samplePreviewWidth.quote[size])}>
+                <SampleSlideshow images={samples.examples} previewAspect={aspect.preview} thumbAspect={aspect.thumb} thumbClassName={sampleThumbWidth[samples.layout]} />
               </div>
             </div>
           </div>

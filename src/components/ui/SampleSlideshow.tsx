@@ -18,6 +18,8 @@ interface SampleSlideshowProps {
   fit?: 'contain' | 'cover';
   interval?: number;
   className?: string;
+  /** Width classes for the thumbnail buttons under the preview */
+  thumbClassName?: string;
 }
 
 /** One large preview with a scrollable thumbnail strip below; auto-advances and pauses on hover. */
@@ -28,6 +30,7 @@ export function SampleSlideshow({
   fit = 'contain',
   interval = 4000,
   className,
+  thumbClassName = 'w-20 sm:w-24',
 }: SampleSlideshowProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -108,8 +111,9 @@ export function SampleSlideshow({
               aria-label={`Show ${img.alt}`}
               onClick={() => setIndex(i)}
               className={cn(
-                'relative w-20 sm:w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-muted/40 transition-all',
+                'relative shrink-0 overflow-hidden rounded-lg border-2 bg-muted/40 transition-all',
                 thumbAspect,
+                thumbClassName,
                 i === index ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'
               )}
             >

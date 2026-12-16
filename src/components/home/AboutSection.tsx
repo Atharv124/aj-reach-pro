@@ -3,14 +3,15 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { CheckCircle } from 'lucide-react';
 import { routeMaps } from '@/lib/routeMaps';
 import { deliveryPhotos } from '@/lib/deliveryPhotos';
-import { getSamples } from '@/lib/designSamples';
+import { getUniqueCompanySamples } from '@/lib/designSamples';
 
-const a5 = getSamples('A5').examples;
+// One design per business, so no leaflet repeats in the grid.
+const designs = [...getUniqueCompanySamples('A5').examples, getUniqueCompanySamples('A4').examples[0]];
 // Mixed row by row: route map, delivery photo, design sample.
 const aboutPhotos = [0, 1, 2].flatMap((i) => [
   { src: routeMaps[i * 4].src, alt: 'GPS-tracked distribution route map' },
   { src: deliveryPhotos[i * 3].src, alt: 'Leaflets out on delivery' },
-  a5[[0, 1, 2][i]],
+  designs[i],
 ]);
 
 const highlights = [
