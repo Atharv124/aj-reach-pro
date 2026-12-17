@@ -60,7 +60,7 @@ export function InstantQuote() {
           className="max-w-6xl mx-auto rounded-3xl bg-card border border-blue-100 shadow-xl shadow-blue-900/5 overflow-hidden"
         >
           <div className="grid lg:grid-cols-2">
-            <div className="p-6 sm:p-8 lg:p-10 space-y-7">
+            <div className="min-w-0 p-6 sm:p-8 lg:p-10 space-y-7">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <Ruler className="w-4 h-4 text-primary" />
@@ -127,10 +127,10 @@ export function InstantQuote() {
               <p className="text-xs text-muted-foreground">Your choices are added to the WhatsApp message for you — just press send.</p>
             </div>
 
-            <div className="bg-blue-50/40 border-t lg:border-t-0 lg:border-l border-blue-100 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+            <div className="min-w-0 bg-blue-50/40 border-t lg:border-t-0 lg:border-l border-blue-100 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
               <p className="text-sm font-semibold text-primary mb-1">{size} examples</p>
               <p className="text-xs text-muted-foreground mb-4">{samples.dimensions}</p>
-              <div className={cn('mx-auto w-full transition-[max-width] duration-300', samplePreviewWidth.quote[size])}>
+              <div className={cn('mx-auto w-full min-w-0 transition-[max-width] duration-300', samplePreviewWidth.quote[size])}>
                 <SampleSlideshow images={samples.examples} previewAspect={aspect.preview} thumbAspect={aspect.thumb} thumbClassName={sampleThumbWidth[samples.layout]} />
               </div>
             </div>

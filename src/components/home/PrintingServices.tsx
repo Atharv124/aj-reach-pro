@@ -83,7 +83,7 @@ export function PrintingServices() {
               <div className="p-2 sm:p-3 min-w-0 overflow-hidden bg-card rounded-2xl">
                 <SampleSlideshow
                   images={slides}
-                  previewAspect="aspect-[4/5]"
+                  previewAspect="aspect-square"
                   fit="contain"
                   interval={3500}
                   className="[&>div:nth-child(2)>button]:w-14 sm:[&>div:nth-child(2)>button]:w-16"

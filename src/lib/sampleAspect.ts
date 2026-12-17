@@ -15,6 +15,6 @@ export const sampleThumbWidth: Record<SampleLayout, string> = {
 
 // Each size is shown at the shape of the client's files: A5 portrait, A4 and A3 landscape, A4 Extended extra-wide.
 export const samplePreviewWidth: Record<'design' | 'quote', Record<SampleSize, string>> = {
-  design: { A5: 'max-w-[min(24rem,62vh)]', A4: 'max-w-xl', 'A4 Extended': 'max-w-xl', A3: 'max-w-xl' },
-  quote: { A5: 'max-w-[min(21rem,55vh)]', A4: 'max-w-lg', 'A4 Extended': 'max-w-lg', A3: 'max-w-lg' },
+  design: { A5: 'max-w-[min(24rem,42vh)]', A4: 'max-w-xl', 'A4 Extended': 'max-w-xl', A3: 'max-w-xl' },
+  quote: { A5: 'max-w-[min(21rem,42vh)]', A4: 'max-w-lg', 'A4 Extended': 'max-w-lg', A3: 'max-w-lg' },
 };
