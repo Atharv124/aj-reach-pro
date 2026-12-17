@@ -5,7 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import { sendQuoteRequest, QUOTE_EMAIL } from '@/lib/quoteEmail';
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import LogoLoop from '@/components/ui/LogoLoop';
@@ -36,8 +37,6 @@ function ContactClientLogos() {
     </section>
   );
 }
-
-const WHATSAPP_NUMBER = '447429477541';
 
 const contactCards = [
   {
@@ -122,38 +121,45 @@ function ContactHero() {
   );
 }
 
+const SERVICES = [
+  { value: 'Design', hint: 'Leaflet & menu design' },
+  { value: 'Printing', hint: 'High-quality print runs' },
+  { value: 'Distribution', hint: 'GPS-tracked delivery' },
+];
+
+const fieldLabel = 'space-y-2 block text-sm font-medium text-foreground';
+
 function ContactFormSection() {
   const { ref, isInView } = useScrollAnimation();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [services, setServices] = useState<string[]>([]);
+
+  const toggleService = (s: string) =>
+    setServices((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get('name') as string;
-    const phone = formData.get('phone') as string;
-    const email = formData.get('email') as string;
-    const message = formData.get('message') as string;
-
-    const whatsappMessage = `
-*New Enquiry from Website*
-
-*Name:* ${name}
-*Phone:* ${phone || 'Not provided'}
-*Email:* ${email}
-*Business:* ${formData.get('business') || 'Not provided'}
-*Services:* ${formData.getAll('services').join(', ') || 'Not specified'}
-*Quantity:* ${formData.get('quantity') || 'Not specified'}
-*Area:* ${formData.get('area') || 'Not specified'}
-
-*Message:*
-${message}
-    `.trim();
-
-    const encodedMessage = encodeURIComponent(whatsappMessage);
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
-    setIsSubmitting(false);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    if (fd.get('_honey')) return; // spam bot filled the hidden field
+    setStatus('sending');
+    try {
+      await sendQuoteRequest({
+        name: String(fd.get('name') ?? ''),
+        business: String(fd.get('business') ?? ''),
+        email: String(fd.get('email') ?? ''),
+        phone: String(fd.get('phone') ?? ''),
+        services,
+        quantity: String(fd.get('quantity') ?? ''),
+        area: String(fd.get('area') ?? ''),
+        message: String(fd.get('message') ?? ''),
+      });
+      form.reset();
+      setServices([]);
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -162,28 +168,54 @@ ${message}
         <motion.div className="max-w-4xl mx-auto" initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }} transition={{ duration: 0.6 }}>
           <div className="mb-10">
             <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-3"><Sparkles className="w-4 h-4" /> Quick Quote</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">Get a Fast Quote</h2>
-            <p className="text-muted-foreground text-lg">Tell us what you need for your design, printing or distribution campaign.</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Get a Fast Quote</h2>
           </div>
           <form onSubmit={handleSubmit} className="space-y-6">
+            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="grid sm:grid-cols-2 gap-6">
-              <label className="space-y-2 block text-sm font-medium text-foreground">Name<Input name="name" autoComplete="name" required className="h-12 bg-card" /></label>
-              <label className="space-y-2 block text-sm font-medium text-foreground">Business name<Input name="business" autoComplete="organization" className="h-12 bg-card" /></label>
-              <label className="space-y-2 block text-sm font-medium text-foreground">Email<Input name="email" type="email" autoComplete="email" required className="h-12 bg-card" /></label>
-              <label className="space-y-2 block text-sm font-medium text-foreground">Phone<Input name="phone" type="tel" autoComplete="tel" className="h-12 bg-card" /></label>
+              <label className={fieldLabel}>Name<Input name="name" autoComplete="name" required className="h-12 bg-card" /></label>
+              <label className={fieldLabel}>Business Name<Input name="business" autoComplete="organization" className="h-12 bg-card" /></label>
+              <label className={fieldLabel}>Email<Input name="email" type="email" autoComplete="email" required className="h-12 bg-card" /></label>
+              <label className={fieldLabel}>Contact Number<Input name="phone" type="tel" autoComplete="tel" required className="h-12 bg-card" /></label>
             </div>
             <fieldset>
-              <legend className="text-sm font-medium text-foreground mb-3">Services required</legend>
-              <div className="flex flex-wrap gap-6">
-                {['Design', 'Printing', 'Distribution'].map(service => <label key={service} className="flex items-center gap-2 text-sm text-foreground"><input type="checkbox" name="services" value={service} className="h-4 w-4 accent-primary" />{service}</label>)}
+              <legend className="text-lg sm:text-xl font-semibold text-foreground mb-3">Services Required</legend>
+              <div className="grid sm:grid-cols-3 gap-3">
+                {SERVICES.map(({ value, hint }) => {
+                  const on = services.includes(value);
+                  return (
+                    <label
+                      key={value}
+                      className={`flex items-center gap-3 rounded-xl border-2 px-4 py-4 cursor-pointer transition-all ${on ? 'border-primary bg-primary/10' : 'border-border bg-card hover:border-primary/40'}`}
+                    >
+                      <input type="checkbox" name="services" value={value} checked={on} onChange={() => toggleService(value)} className="h-5 w-5 accent-primary shrink-0" />
+                      <span>
+                        <span className="block text-base font-semibold text-foreground">{value}</span>
+                        <span className="block text-xs text-muted-foreground">{hint}</span>
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </fieldset>
             <div className="grid sm:grid-cols-2 gap-6">
-              <label className="space-y-2 block text-sm font-medium text-foreground">Quantity<Input name="quantity" type="number" min="1" className="h-12 bg-card" /></label>
-              <label className="space-y-2 block text-sm font-medium text-foreground">Delivery area / postcode<Input name="area" className="h-12 bg-card" /></label>
+              <label className={fieldLabel}>
+                Quantities
+                <Input name="quantity" type="number" min={5000} step={5000} inputMode="numeric" placeholder="e.g. 10000" className="h-12 bg-card" />
+                <span className="block text-xs font-normal text-muted-foreground">In multiples of 5,000 — use the arrows to go up or down.</span>
+              </label>
+              <label className={fieldLabel}>Delivery Areas / Postcodes<Input name="area" placeholder="e.g. Blackburn BB1, BB2" className="h-12 bg-card" /></label>
             </div>
-            <label className="space-y-2 block text-sm font-medium text-foreground">Campaign details<Textarea name="message" rows={5} required className="bg-card resize-none" /></label>
-            <Button type="submit" disabled={isSubmitting} size="lg" className="gap-2"><Send className="w-4 h-4" />{isSubmitting ? 'Opening WhatsApp...' : 'Request Quote on WhatsApp'}</Button>
+            <label className={fieldLabel}>Campaign Details<Textarea name="message" rows={5} required className="bg-card resize-none" /></label>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <Button type="submit" disabled={status === 'sending'} size="lg" className="gap-2"><Send className="w-4 h-4" />{status === 'sending' ? 'Sending...' : 'Request a Quote'}</Button>
+              {status === 'sent' && (
+                <p role="status" className="flex items-center gap-2 text-sm font-medium text-green-700"><CheckCircle2 className="w-5 h-5" />Thanks! Your quote request has been sent — we'll be in touch shortly.</p>
+              )}
+              {status === 'error' && (
+                <p role="alert" className="text-sm font-medium text-destructive">Sorry, that didn't send. Please try again, or email us at <a className="underline" href={`mailto:${QUOTE_EMAIL}`}>{QUOTE_EMAIL}</a>.</p>
+              )}
+            </div>
           </form>
         </motion.div>
       </div>

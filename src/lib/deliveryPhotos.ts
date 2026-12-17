@@ -7,9 +7,9 @@ import d06 from '@/assets/deliveries/delivery-6.webp.asset.json';
 import d07 from '@/assets/deliveries/delivery-7.webp.asset.json';
 import d08 from '@/assets/deliveries/delivery-8.webp.asset.json';
 import d09 from '@/assets/deliveries/delivery-9.webp.asset.json';
-import d10 from '@/assets/deliveries/delivery-10.webp.asset.json';
 
-export const deliveryPhotos = [d01, d02, d03, d04, d05, d06, d07, d08, d09, d10].map((asset, index) => ({
+// delivery-10 was an exact copy of delivery-5, so it is left out.
+export const deliveryPhotos = [d01, d02, d03, d04, d05, d06, d07, d08, d09].map((asset, index) => ({
   id: `delivery-${index + 1}`,
   label: `Delivery ${String(index + 1).padStart(2, '0')}`,
   src: asset.url,

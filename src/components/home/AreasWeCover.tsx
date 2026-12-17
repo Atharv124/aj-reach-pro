@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { MapPin } from 'lucide-react';
+import { MapPin, Navigation } from 'lucide-react';
 import { coverageAreas as areas } from '@/lib/coverageAreas';
 import { routeMaps } from '@/lib/routeMaps';
 
@@ -53,9 +53,15 @@ export function AreasWeCover() {
           ))}
         </motion.div>
 
-        <div className="mt-10 flex gap-3 justify-start sm:justify-center overflow-x-auto pb-2 max-w-5xl mx-auto">
-          {routeMaps.slice(0, 7).map((m) => (
-            <img key={m.id} src={m.src} alt={`Leaflet distribution route map — ${m.label}`} loading="lazy" className="h-32 sm:h-40 aspect-[103/160] shrink-0 rounded-lg border border-border object-cover shadow-soft bg-card" />
+        <div className="mt-10 flex gap-4 justify-start lg:justify-center overflow-x-auto pb-2 max-w-6xl mx-auto">
+          {routeMaps.slice(0, 6).map((m) => (
+            <figure key={m.id} className="shrink-0 flex flex-col items-center gap-2">
+              <img src={m.src} alt={`Leaflet distribution route map — ${m.label}`} loading="lazy" className="h-56 sm:h-72 aspect-[103/160] rounded-xl border border-border object-cover shadow-soft bg-card" />
+              <figcaption className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                <Navigation className="w-3.5 h-3.5" />
+                GPS Tracking
+              </figcaption>
+            </figure>
           ))}
         </div>
 

@@ -10,7 +10,8 @@ const designs = [...getUniqueCompanySamples('A5').examples, getUniqueCompanySamp
 // Mixed row by row: route map, delivery photo, design sample.
 const aboutPhotos = [0, 1, 2].flatMap((i) => [
   { src: routeMaps[i * 4].src, alt: 'GPS-tracked distribution route map' },
-  { src: deliveryPhotos[i * 3].src, alt: 'Leaflets out on delivery' },
+  // Row 2 uses delivery photo 8 (client asked for the previous row-2 photo to be changed).
+  { src: deliveryPhotos[[0, 7, 6][i]].src, alt: 'Leaflets out on delivery' },
   designs[i],
 ]);
 

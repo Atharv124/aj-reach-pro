@@ -79,7 +79,7 @@ export function PrintingServices() {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-[min(32rem,55vh)]"
+            className="relative mx-auto w-full max-w-[min(38rem,68vh)]"
           >
             <div className="w-full min-w-0 rounded-2xl border border-border shadow-soft">
               <div className="p-2 sm:p-3 min-w-0 overflow-hidden bg-card rounded-2xl">
