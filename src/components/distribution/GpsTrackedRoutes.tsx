@@ -82,7 +82,7 @@ export function GpsTrackedRoutes() {
           if (event.key === 'ArrowLeft') move(-1);
           if (event.key === 'ArrowRight') move(1);
         }}>
-          <DialogTitle className="pr-8">{current?.kind === 'map' ? 'GPS Route Map' : 'Out on Delivery'}</DialogTitle>
+          <DialogTitle className="pr-8">{current?.kind === 'map' ? 'GPS Route Map' : `Out on Delivery${current?.label ? ` — ${current.label}` : ''}`}</DialogTitle>
           <DialogDescription className="sr-only">Client-supplied distribution photo.</DialogDescription>
           {current && <img src={current.src} alt={altFor(current)} className="h-[min(70dvh,900px)] w-full object-contain" />}
           <div className="flex items-center justify-between">
