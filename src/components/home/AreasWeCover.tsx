@@ -53,16 +53,19 @@ export function AreasWeCover() {
           ))}
         </motion.div>
 
-        <div className="mt-10 flex gap-4 justify-start lg:justify-center overflow-x-auto pb-2 max-w-6xl mx-auto">
+        {/* Centred when it fits; scrolls from the first map (never clipped) when it does not. */}
+        <div className="mt-10 overflow-x-auto pb-2 max-w-6xl mx-auto">
+          <div className="flex gap-4 w-max mx-auto">
           {routeMaps.slice(0, 6).map((m) => (
             <figure key={m.id} className="shrink-0 flex flex-col items-center gap-2">
-              <img src={m.src} alt={`Leaflet distribution route map — ${m.label}`} loading="lazy" className="h-56 sm:h-72 aspect-[103/160] rounded-xl border border-border object-cover shadow-soft bg-card" />
+              <img src={m.src} alt={`Leaflet distribution route map — ${m.label}`} loading="lazy" className="h-56 sm:h-72 lg:h-[17rem] aspect-[103/160] rounded-xl border border-border object-cover shadow-soft bg-card" />
               <figcaption className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                 <Navigation className="w-3.5 h-3.5" />
                 GPS Tracking
               </figcaption>
             </figure>
           ))}
+          </div>
         </div>
 
         <motion.p
