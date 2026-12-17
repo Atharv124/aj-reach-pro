@@ -229,12 +229,13 @@ const Distribution = () => {
       <Header />
       <main>
         <DistributionHero />
+        {/* Order requested by the client: photos right after the hero's Request a Quote button. */}
+        <GpsTrackedRoutes />
         <HowItWorks />
         <WhyItWorks />
+        <AreasWeCover />
         <LeafletDistributionSection />
         <FeatureBlocks />
-        <AreasWeCover />
-        <GpsTrackedRoutes />
       </main>
       <Footer />
     </div>

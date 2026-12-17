@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { routeMaps } from '@/lib/routeMaps';
 import { deliveryPhotos } from '@/lib/deliveryPhotos';
 
-type Item = { id: string; src: string; kind: 'map' | 'photo' };
+type Item = { id: string; src: string; kind: 'map' | 'photo'; label?: string };
 
 // Alternate route maps and delivery photos, then append the remaining maps.
 const items: Item[] = (() => {
@@ -14,13 +14,13 @@ const items: Item[] = (() => {
   const max = Math.max(routeMaps.length, deliveryPhotos.length);
   for (let i = 0; i < max; i++) {
     if (routeMaps[i]) out.push({ id: routeMaps[i].id, src: routeMaps[i].src, kind: 'map' });
-    if (deliveryPhotos[i]) out.push({ id: deliveryPhotos[i].id, src: deliveryPhotos[i].src, kind: 'photo' });
+    if (deliveryPhotos[i]) out.push({ id: deliveryPhotos[i].id, src: deliveryPhotos[i].src, kind: 'photo', label: deliveryPhotos[i].id.startsWith('street-') ? deliveryPhotos[i].label : undefined });
   }
   return out;
 })();
 
 const altFor = (item: Item) =>
-  item.kind === 'map' ? 'GPS-tracked leaflet distribution route map' : 'Leaflets out on delivery';
+  item.kind === 'map' ? 'GPS-tracked leaflet distribution route map' : `Leaflets out on delivery${item.label ? ` — ${item.label}` : ''}`;
 
 export function GpsTrackedRoutes() {
   const [selected, setSelected] = useState<number | null>(null);

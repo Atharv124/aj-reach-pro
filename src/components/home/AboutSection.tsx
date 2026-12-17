@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { CheckCircle } from 'lucide-react';
 import { routeMaps } from '@/lib/routeMaps';
-import { deliveryPhotos } from '@/lib/deliveryPhotos';
+import { deliveryPhoto } from '@/lib/deliveryPhotos';
 import { getUniqueCompanySamples } from '@/lib/designSamples';
 
 // One design per business, so no leaflet repeats in the grid.
@@ -11,7 +11,7 @@ const designs = getUniqueCompanySamples('A5').examples.slice(0, 3);
 const aboutPhotos = [0, 1, 2].flatMap((i) => [
   { src: routeMaps[i * 4].src, alt: 'GPS-tracked distribution route map' },
   // Row 2 uses delivery photo 8 (client asked for the previous row-2 photo to be changed).
-  { src: deliveryPhotos[[0, 7, 6][i]].src, alt: 'Leaflets out on delivery' },
+  { src: deliveryPhoto(['delivery-1', 'delivery-8', 'delivery-7'][i]).src, alt: 'Leaflets out on delivery' },
   designs[i],
 ]);
 
