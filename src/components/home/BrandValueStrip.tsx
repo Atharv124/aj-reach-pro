@@ -15,7 +15,7 @@ interface ServiceButton {
 const SERVICES: ServiceButton[] = [
   { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', href: '/printing' },
   { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', href: '/printing' },
-  { icon: Truck, label: 'Deliver', description: 'GPS-tracked door-to-door distribution', href: '/distribution' },
+  { icon: Truck, label: 'Deliver', description: 'GPS-Tracked Door-to-Door Distribution', href: '/distribution' },
 ];
 
 export function BrandValueStrip() {

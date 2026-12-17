@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Route, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -23,6 +23,7 @@ const altFor = (item: Item) =>
   item.kind === 'map' ? 'GPS-tracked leaflet distribution route map' : `Leaflets out on delivery${item.label ? ` — ${item.label}` : ''}`;
 
 export function GpsTrackedRoutes() {
+  const headingId = useId();
   const [selected, setSelected] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const current = selected === null ? undefined : items[selected];
@@ -33,13 +34,13 @@ export function GpsTrackedRoutes() {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-secondary/50" aria-labelledby="route-maps-heading">
+    <section className="py-16 sm:py-20 bg-secondary/50" aria-labelledby={headingId}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">
             <Route className="h-4 w-4" /> Proof of Delivery
           </span>
-          <h2 id="route-maps-heading" className="text-3xl sm:text-4xl font-bold text-foreground mb-4">GPS-Tracked Distribution Routes</h2>
+          <h2 id={headingId} className="text-3xl sm:text-4xl font-bold text-foreground mb-4">GPS-Tracked Distribution Routes</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Real route maps and delivery photos from our leaflet distribution campaigns.</p>
         </div>
 

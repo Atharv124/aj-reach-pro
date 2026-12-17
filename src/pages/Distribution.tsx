@@ -236,6 +236,7 @@ const Distribution = () => {
         <AreasWeCover />
         <LeafletDistributionSection />
         <FeatureBlocks />
+        <GpsTrackedRoutes />
       </main>
       <Footer />
     </div>

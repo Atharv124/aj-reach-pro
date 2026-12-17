@@ -187,8 +187,8 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Design your leaflets, get them printed, and let us deliver them — fully GPS-tracked
-            door-to-door distribution across Lancashire.
+            Design your Leaflets, get them Printed, and let us Deliver them — fully GPS-Tracked
+            Door-to-Door Distribution across Lancashire.
           </motion.p>
 
           <motion.div

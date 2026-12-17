@@ -29,7 +29,7 @@ export function AreasWeCover() {
             Areas We Cover
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Professional leaflet distribution across Lancashire.
+            Professional Leaflet Distribution across Lancashire.
           </p>
         </motion.div>
 

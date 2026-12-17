@@ -16,7 +16,7 @@ const aboutPhotos = [0, 1, 2].flatMap((i) => [
 ]);
 
 const highlights = [
-  'Over 20 years of leaflet marketing experience across Lancashire',
+  'Over 20 Years of Leaflet Marketing Experience across Lancashire',
   '50,000+ leaflets distributed every day',
   'Every round GPS-tracked — you see exactly where your leaflets went',
   'One team for design, print and distribution — no middlemen, no delays',
