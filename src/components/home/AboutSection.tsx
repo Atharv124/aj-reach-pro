@@ -6,7 +6,7 @@ import { deliveryPhotos } from '@/lib/deliveryPhotos';
 import { getUniqueCompanySamples } from '@/lib/designSamples';
 
 // One design per business, so no leaflet repeats in the grid.
-const designs = [...getUniqueCompanySamples('A5').examples, getUniqueCompanySamples('A4').examples[0]];
+const designs = getUniqueCompanySamples('A5').examples.slice(0, 3);
 // Mixed row by row: route map, delivery photo, design sample.
 const aboutPhotos = [0, 1, 2].flatMap((i) => [
   { src: routeMaps[i * 4].src, alt: 'GPS-tracked distribution route map' },

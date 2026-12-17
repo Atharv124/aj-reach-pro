@@ -2,7 +2,7 @@ import type { SampleLayout, SampleSize } from './designSamples';
 
 export const sampleAspect: Record<SampleLayout, { preview: string; thumb: string }> = {
   portrait: { preview: 'aspect-[148/210]', thumb: 'aspect-[148/210]' },
-  wide: { preview: 'aspect-[25/12]', thumb: 'aspect-[25/12]' },
+  wide: { preview: 'aspect-[21/10]', thumb: 'aspect-[21/10]' },
   landscape: { preview: 'aspect-[420/297]', thumb: 'aspect-[420/297]' },
 };
 
@@ -13,8 +13,8 @@ export const sampleThumbWidth: Record<SampleLayout, string> = {
   landscape: 'w-32 sm:w-40',
 };
 
-// A5 and A4 previews are as large as the landscape A3 / A4 Extended previews (the client found them too small).
+// Each size is shown at the shape of the client's files: A5 portrait, A4 and A3 landscape, A4 Extended extra-wide.
 export const samplePreviewWidth: Record<'design' | 'quote', Record<SampleSize, string>> = {
-  design: { A5: 'max-w-[min(24rem,62vh)]', A4: 'max-w-[min(24rem,62vh)]', 'A4 Extended': 'max-w-xl', A3: 'max-w-xl' },
-  quote: { A5: 'max-w-[min(21rem,55vh)]', A4: 'max-w-[min(21rem,55vh)]', 'A4 Extended': 'max-w-lg', A3: 'max-w-lg' },
+  design: { A5: 'max-w-[min(24rem,62vh)]', A4: 'max-w-xl', 'A4 Extended': 'max-w-xl', A3: 'max-w-xl' },
+  quote: { A5: 'max-w-[min(21rem,55vh)]', A4: 'max-w-lg', 'A4 Extended': 'max-w-lg', A3: 'max-w-lg' },
 };

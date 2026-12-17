@@ -4,21 +4,19 @@ import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
-import { getUniqueCompanySamples, posterSamples } from '@/lib/designSamples';
+import { posterSamples } from '@/lib/designSamples';
 
 const features = [
   'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
   'Sizes from A6 up to A3, plus A2 & A1 posters',
+  'Light box posters & TV screens',
   'Quantities from 5,000 to 100,000+',
   'Matte or gloss finishes',
   'Half, tri, Z, roll & W folding options',
 ];
 
-// One design per business across all sizes, so no leaflet appears twice in the slideshow.
-const a5 = getUniqueCompanySamples('A5').examples;
-const a4 = getUniqueCompanySamples('A4').examples;
-const a3 = getUniqueCompanySamples('A3').examples;
-const slides = [a5[0], a4[0], posterSamples[0], a3[0], a5[1], a4[3], posterSamples[1], a3[4], a4[2]];
+// The client's posters, light box posters and TV menu screens.
+const slides = posterSamples;
 
 export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();

@@ -1,6 +1,3 @@
-import a4Takeaway1 from '@/assets/a4-takeaway-1.jpg.asset.json';
-import a4Takeaway2 from '@/assets/a4-takeaway-2.jpg.asset.json';
-
 export type SampleSize = 'A5' | 'A4' | 'A4 Extended' | 'A3';
 export type SampleLayout = 'portrait' | 'wide' | 'landscape';
 export interface SampleImage { src: string; alt: string; company: string }
@@ -30,23 +27,31 @@ export const designSamples: SampleGroup[] = [
       s('a5', 'ma-carpets-front', 'MA Carpets & Flooring', 'front'),
       s('a5', 'ma-carpets-back', 'MA Carpets & Flooring', 'back'),
       s('a5', 'clitheroe-mosque', 'Clitheroe Mosque Open Day'),
+      s('a5', 'wigan-road-pharmacy-1', 'Wigan Road Pharmacy', 'front'),
+      s('a5', 'wigan-road-pharmacy-2', 'Wigan Road Pharmacy', 'back'),
+      s('a5', 'furniture-delight-front', 'Furniture Delight', 'front'),
+      s('a5', 'furniture-delight-back', 'Furniture Delight', 'back'),
+      s('a5', 'right-carpets-1', 'Right Carpets & Wood Floors', 'front'),
+      s('a5', 'right-carpets-2', 'Right Carpets & Wood Floors', 'back'),
+      s('a5', 'lancashire-floors-1', 'Lancashire Floors', 'front'),
+      s('a5', 'lancashire-floors-2', 'Lancashire Floors', 'back'),
+      s('a5', 'bmt-tyres', 'BMT Tyres'),
     ],
   },
   {
     id: 'A4',
     dimensions: '210 × 297 mm',
     description: 'Versatile and professional leaflets — ideal for menus, service lists, offers and detailed promotions, flat or folded.',
-    layout: 'portrait',
+    layout: 'landscape',
     examples: [
-      s('a4', 'wigan-road-pharmacy-1', 'Wigan Road Pharmacy', 'front'),
-      s('a4', 'wigan-road-pharmacy-2', 'Wigan Road Pharmacy', 'back'),
-      s('a4', 'furniture-delight-front', 'Furniture Delight', 'front'),
-      s('a4', 'furniture-delight-back', 'Furniture Delight', 'back'),
-      s('a4', 'right-carpets-1', 'Right Carpets & Wood Floors', 'front'),
-      s('a4', 'right-carpets-2', 'Right Carpets & Wood Floors', 'back'),
-      s('a4', 'lancashire-floors-1', 'Lancashire Floors', 'front'),
-      s('a4', 'lancashire-floors-2', 'Lancashire Floors', 'back'),
-      s('a4', 'bmt-tyres', 'BMT Tyres'),
+      s('a4', 'kool-kids-1', 'Kool Kids Out of School', 'outside'),
+      s('a4', 'kool-kids-2', 'Kool Kids Out of School', 'inside'),
+      s('a4', 'little-india-1', 'Little India', 'outside'),
+      s('a4', 'little-india-2', 'Little India', 'inside'),
+      s('a4', 'mimi-1', 'Mi-Mi’s', 'outside'),
+      s('a4', 'mimi-2', 'Mi-Mi’s', 'inside'),
+      s('a4', 'simple-star-1', 'Simple Star', 'outside'),
+      s('a4', 'simple-star-2', 'Simple Star', 'inside'),
       s('a4', 'graberz', 'Graberz'),
     ],
   },
@@ -54,12 +59,16 @@ export const designSamples: SampleGroup[] = [
     id: 'A4 Extended',
     dimensions: 'Extended A4, multi-panel',
     description: 'Extended leaflet designs with room for full menus, special offers and detailed service lists across multiple fold panels.',
-    layout: 'landscape',
+    layout: 'wide',
     examples: [
-      s('a4-extended', 'kool-kids-1', 'Kool Kids Out of School', 'outside'),
-      s('a4-extended', 'kool-kids-2', 'Kool Kids Out of School', 'inside'),
-      s('a4-extended', 'little-india-1', 'Little India', 'outside'),
-      s('a4-extended', 'little-india-2', 'Little India', 'inside'),
+      s('a4-extended', 'chesters-1', 'Chesters Super Offer', 'outside'),
+      s('a4-extended', 'chesters-2', 'Chesters Super Offer', 'inside'),
+      s('a4-extended', 'naafiah-audley-1', 'Naafiah Audley', 'outside'),
+      s('a4-extended', 'naafiah-audley-2', 'Naafiah Audley', 'inside'),
+      s('a4-extended', 'foodies-paradise-1', 'Foodie’s Paradise', 'outside'),
+      s('a4-extended', 'foodies-paradise-2', 'Foodie’s Paradise', 'inside'),
+      s('a4-extended', 'dixyland-1', 'Dixyland Chicken and Ribs', 'outside'),
+      s('a4-extended', 'dixyland-2', 'Dixyland Chicken and Ribs', 'inside'),
     ],
   },
   {
@@ -80,30 +89,23 @@ export const designSamples: SampleGroup[] = [
       s('a3', 'jamies-2', 'Jamie’s Leigh', 'inside'),
       s('a3', 'xeenaz-1', 'Xeenaz Kebab and Pizza', 'outside'),
       s('a3', 'xeenaz-2', 'Xeenaz Kebab and Pizza', 'inside'),
-      s('a3', 'chesters-a3-1', 'Chesters', 'outside'),
-      s('a3', 'chesters-a3-2', 'Chesters', 'inside'),
-      s('a3', 'chesters-super-offer-1', 'Chesters', 'Super Offer outside'),
-      s('a3', 'chesters-super-offer-2', 'Chesters', 'Super Offer inside'),
+      s('a3', 'chesters-1', 'Chesters', 'outside'),
+      s('a3', 'chesters-2', 'Chesters', 'inside'),
       s('a3', 'yummy-yummy-italia', 'Yummy Yummy Italia'),
       s('a3', 'krunchys', 'Krunchy’s'),
-      s('a3', 'mimi-1', 'Mi-Mi’s', 'outside'),
-      s('a3', 'mimi-2', 'Mi-Mi’s', 'inside'),
-      s('a3', 'simple-star-1', 'Simple Star', 'outside'),
-      s('a3', 'simple-star-2', 'Simple Star', 'inside'),
-      s('a3', 'naafiah-audley-1', 'Naafiah Audley', 'outside'),
-      s('a3', 'naafiah-audley-2', 'Naafiah Audley', 'inside'),
-      s('a3', 'foodies-paradise-1', 'Foodie’s Paradise', 'outside'),
-      s('a3', 'foodies-paradise-2', 'Foodie’s Paradise', 'inside'),
-      s('a3', 'dixyland-1', 'Dixyland Chicken and Ribs', 'outside'),
-      s('a3', 'dixyland-2', 'Dixyland Chicken and Ribs', 'inside'),
     ],
   },
 ];
 
-// Takeaway special-offer pages are posters, shown only in the printing showcase.
+// Client-supplied posters, light box posters and TV menu screens for the High-Quality Printing showcase.
 export const posterSamples = [
-  { src: a4Takeaway1.url, alt: 'Poster — takeaway special offers' },
-  { src: a4Takeaway2.url, alt: 'Poster — takeaway meal deals' },
+  { src: '/samples/posters/grovebite-burgers-poster.webp', alt: 'Light box poster — Grovebite burgers' },
+  { src: '/samples/posters/tv-screen-desserts.webp', alt: 'TV menu screen — desserts' },
+  { src: '/samples/posters/dixi-poster.webp', alt: 'Poster — Dixi Chicken, Pizza & Dessert' },
+  { src: '/samples/posters/grovebite-menu-poster-1.webp', alt: 'Poster — Grovebite menu' },
+  { src: '/samples/posters/grovebite-pizzas-poster.webp', alt: 'Light box poster — Grovebite pizzas' },
+  { src: '/samples/posters/tv-screen-drinks.webp', alt: 'TV menu screen — drinks' },
+  { src: '/samples/posters/grovebite-menu-poster-2.webp', alt: 'Poster — Grovebite meal deals' },
 ];
 
 export const getSamples = (id: SampleSize) => designSamples.find((g) => g.id === id) ?? designSamples[0];
