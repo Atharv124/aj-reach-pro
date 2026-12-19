@@ -96,7 +96,7 @@ function ContactHero() {
         >
           <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-primary px-4 py-2 rounded-full text-sm font-medium mb-6 shadow-soft border border-primary/10">
             <Send className="w-4 h-4" />
-            Get In Touch
+            Get in Touch
           </div>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-4">
             Contact{' '}

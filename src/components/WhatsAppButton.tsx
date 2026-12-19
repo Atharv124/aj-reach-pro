@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 const WHATSAPP_NUMBER = '447429477541'; // UK format without + sign
 
-function WhatsAppIcon({ className }: { className?: string }) {
+export function WhatsAppIcon({ className }: { className?: string }) {
   return (
     <svg 
       viewBox="0 0 24 24" 

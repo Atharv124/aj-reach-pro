@@ -15,7 +15,7 @@ interface ServiceButton {
 const SERVICES: ServiceButton[] = [
   { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', href: '/printing' },
   { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', href: '/printing' },
-  { icon: Truck, label: 'Deliver', description: 'GPS-Tracked Door-to-Door Distribution', href: '/distribution' },
+  { icon: Truck, label: 'Deliver', description: 'GPS-Tracked Leaflet Distribution', href: '/distribution' },
 ];
 
 export function BrandValueStrip() {
@@ -40,7 +40,7 @@ export function BrandValueStrip() {
             <div className="space-y-6 text-center">
               <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-xl sm:text-2xl text-foreground font-medium">
                 <span>Everything You Need</span>
-                <span className="text-muted-foreground">for door-to-door growth</span>
+                <span className="text-muted-foreground">for Door-to-Door Leaflet Marketing</span>
               </div>
 
               {/* Glowing service buttons */}

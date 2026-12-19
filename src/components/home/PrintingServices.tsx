@@ -9,10 +9,10 @@ import { posterSamples } from '@/lib/designSamples';
 const features = [
   'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
   'Sizes from A6 up to A3, plus A2 & A1 posters',
-  'Light box posters & TV screens',
+  'Light Box Display Posters & TV Screens',
   'Quantities from 5,000 to 100,000+',
-  'Matte or gloss finishes',
-  'Half, tri, Z, roll & W folding options',
+  'Matte or Gloss finishes',
+  'Multiple Folding Options',
 ];
 
 // The client's posters, light box posters and TV menu screens.

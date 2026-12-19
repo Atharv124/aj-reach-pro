@@ -91,7 +91,7 @@ export function TrustMetrics() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Why Businesses Trust A&J Distribution
+            Why Businesses Trust A&J Leaflet Distribution
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Decades of reliable service, millions of successful deliveries, and hundreds of satisfied clients.

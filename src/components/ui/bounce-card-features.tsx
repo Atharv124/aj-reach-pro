@@ -38,7 +38,7 @@ export const BouncyCardsFeatures = () => {
           </div>
         </BounceCard>
         <BounceCard className="col-span-12 md:col-span-8">
-          <CardTitle>GPS Tracked Distribution</CardTitle>
+          <CardTitle>GPS-Tracked Distribution</CardTitle>
           <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg]">
             <MapPin className="h-16 w-16 text-white/90" strokeWidth={1.5} />
             <p className="mt-3 text-sm font-medium leading-relaxed text-white/90">

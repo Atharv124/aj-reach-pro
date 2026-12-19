@@ -12,7 +12,7 @@ const benefits = [
   },
   {
     icon: MapPin,
-    title: 'GPS Tracked',
+    title: 'GPS-Tracked',
     description: 'Real-time tracking ensures every leaflet reaches its intended destination.',
   },
   {

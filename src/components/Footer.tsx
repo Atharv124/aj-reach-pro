@@ -116,7 +116,7 @@ export function Footer() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <p className="text-foreground font-medium">
-            Thank you for choosing A&amp;J Distribution — your local leaflet marketing partner.
+            Thank you for choosing A&amp;J Leaflet Distribution — your local leaflet marketing partner.
           </p>
         </motion.div>
       </div>
@@ -130,7 +130,7 @@ export function Footer() {
             <a href="/distribution" className="hover:text-background transition-colors">What We Do</a>
           </div>
           <p className="text-background/60 text-xs sm:text-sm">
-            © {currentYear} A&amp;J Distribution. All rights reserved.
+            © {currentYear} A&amp;J Leaflet Distribution. All rights reserved.
           </p>
         </div>
       </div>

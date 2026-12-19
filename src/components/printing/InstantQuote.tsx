@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Send, Ruler, Layers, FoldVertical, MapPin, ArrowRight } from 'lucide-react';
+import { Mail, Ruler, Layers, FoldVertical, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { designSamples, getUniqueCompanySamples, type SampleSize } from '@/lib/designSamples';
@@ -12,8 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const sizes: SampleSize[] = designSamples.map((s) => s.id);
 const quantities = [5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000, 100000];
-const folds = ['No Fold', 'Half Fold', 'Tri-fold', 'Z Fold', 'Roll Fold', 'W Fold'];
-const PRINT_ONLY = 'Only printing required — no distribution';
+const folds = ['No Fold', 'Half Fold', 'Tri-Fold', 'Z-Fold', 'Roll Fold', 'W-Fold'];
+const PRINT_ONLY = 'Only Printing Required';
+const AREA_PROMPT = 'Select Areas for Leaflet Distribution';
 const areaOptions = [PRINT_ONLY, ...coverageAreas, 'Other area (I will specify)'];
 
 const formatQty = (n: number) => `${n / 1000}k`;
@@ -28,12 +30,12 @@ export function InstantQuote() {
   const [size, setSize] = useState<SampleSize>('A5');
   const [qty, setQty] = useState(5000);
   const [fold, setFold] = useState('No Fold');
-  const [area, setArea] = useState(PRINT_ONLY);
+  const [area, setArea] = useState('');
   const samples = getUniqueCompanySamples(size);
   const aspect = sampleAspect[samples.layout];
 
   const waMessage = encodeURIComponent(
-    `Hi A&J, I'd like a quote for:\n• Size: ${size}\n• Quantity: ${qty.toLocaleString('en-GB')} leaflets\n• Fold: ${fold}\n• Distribution: ${area}`
+    `Hi A&J, I'd like a quote for:\n• Size: ${size}\n• Quantity: ${qty.toLocaleString('en-GB')} leaflets\n• Fold: ${fold}\n• Distribution: ${area || 'Not chosen yet'}`
   );
 
   return (
@@ -48,7 +50,7 @@ export function InstantQuote() {
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">Request Your Quote</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Choose your size, quantity, fold and distribution area — we'll send your quote straight back.
+            Choose your Size, Quantity, Fold and Distribution Areas — we will send you a Quote right away.
           </p>
         </motion.div>
 
@@ -100,11 +102,11 @@ export function InstantQuote() {
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <MapPin className="w-4 h-4 text-primary" />
-                  <h3 className="font-semibold text-foreground">Distribution area</h3>
+                  <h3 className="font-semibold text-foreground">Distribution Area</h3>
                 </div>
                 <Select value={area} onValueChange={setArea}>
-                  <SelectTrigger className="h-12 rounded-xl" aria-label="Distribution area">
-                    <SelectValue />
+                  <SelectTrigger className="h-12 rounded-xl" aria-label="Distribution Area">
+                    <SelectValue placeholder={AREA_PROMPT} />
                   </SelectTrigger>
                   <SelectContent>
                     {areaOptions.map((a) => (
@@ -117,11 +119,11 @@ export function InstantQuote() {
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <Button asChild size="lg" className="flex-1 rounded-xl font-bold">
                   <a href={`https://wa.me/447429477541?text=${waMessage}`} target="_blank" rel="noopener noreferrer">
-                    <Send className="w-4 h-4 mr-1" /> Request a Quote
+                    <WhatsAppIcon className="w-5 h-5 mr-1" /> Request a Quote
                   </a>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="flex-1 rounded-xl font-bold border-2 border-primary text-primary">
-                  <Link to="/contact#quote-request">More details <ArrowRight className="w-4 h-4 ml-1" /></Link>
+                  <Link to="/contact#quote-request"><Mail className="w-5 h-5 mr-1" /> Request a Quote</Link>
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">Your choices are added to the WhatsApp message for you — just press send.</p>

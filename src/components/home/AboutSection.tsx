@@ -17,10 +17,10 @@ const aboutPhotos = [0, 1, 2].flatMap((i) => [
 
 const highlights = [
   'Over 20 Years of Leaflet Marketing Experience across Lancashire',
-  '50,000+ leaflets distributed every day',
+  '50,000+ Leaflets Distributed Every Day',
   'Every round GPS-tracked — you see exactly where your leaflets went',
-  'One team for design, print and distribution — no middlemen, no delays',
-  'Trusted By 250+ Local Businesses, From Takeaways To National Brands',
+  'One team for Design, Print and Distribution — no middlemen, no delays',
+  'Trusted by 250+ Local Businesses, from Takeaways to National Brands',
 ];
 
 export function AboutSection() {
@@ -42,13 +42,13 @@ export function AboutSection() {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-              About A&J Distribution
+              About A&J Leaflet Distribution
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
               Delivering Results for Over Two Decades
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              A&J Distribution provides a complete leaflet marketing solution for businesses 
+              A&J Leaflet Distribution provides a complete leaflet marketing solution for businesses 
               that want control, consistency, and real local reach. Unlike basic leaflet drops, 
               our campaigns are planned, managed, and executed with precision.
             </p>

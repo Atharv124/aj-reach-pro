@@ -31,9 +31,9 @@ function PrintingHero() {
             <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">Design & Printing</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
-            Print runs from 5,000 to 100,000+
-            <span className="block">Available in A6, A5, A4, A4 Extended and A3.</span>
-            <span className="block">High-quality finishes with fast turnaround.</span>
+            Print runs up to 100,000+ quantities.
+            <span className="block">Available in A6, A5, A4, A4 Extended and A3 sizes.</span>
+            <span className="block">High-quality finish with fast turnaround.</span>
           </p>
 
           {/* Sizes pill strip */}

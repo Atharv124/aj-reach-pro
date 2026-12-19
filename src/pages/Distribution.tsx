@@ -3,7 +3,7 @@ import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { MapPin, Target, Users, CheckCircle, Home, TrendingUp, DollarSign, Eye } from 'lucide-react';
+import { MapPin, Target, Users, CheckCircle, Home, TrendingUp, PoundSterling, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import { LeafletDistributionSection } from '@/components/home/LeafletDistributionSection';
@@ -39,10 +39,10 @@ const benefits = [
   {
     icon: Eye,
     title: 'High Visibility',
-    description: 'Leaflets get noticed in the home - they sit on tables, get pinned to fridges, and stay visible.',
+    description: 'Leaflets get noticed in the home — they sit on tables, get pinned to fridges, and stay visible.',
   },
   {
-    icon: DollarSign,
+    icon: PoundSterling,
     title: 'Cost-Effective',
     description: 'One of the most affordable ways to reach thousands of local households with your message.',
   },
