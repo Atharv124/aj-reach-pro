@@ -3,6 +3,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useCountUp } from '@/hooks/useCountUp';
 import { Calendar, Layers, Users } from 'lucide-react';
 import BorderGlow from '@/components/ui/BorderGlow';
+import { visual } from '@/components/Visuals';
 
 const metrics = [
   {
@@ -44,8 +45,8 @@ function MetricCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+      initial={{ opacity: 1, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 30 }}
       transition={{ duration: 0.6, delay }}
     >
       <BorderGlow
@@ -77,7 +78,8 @@ export function TrustMetrics() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-b from-violet-50/40 to-purple-50/20 relative overflow-hidden">
+    <section ref={ref} className="py-20 bg-gradient-to-br from-primary via-violet-700 to-violet-900 relative overflow-hidden">
+      <img src={visual('map-29')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-luminosity" />
       <motion.div
         className="absolute top-10 left-[10%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-200/15 to-violet-300/10 blur-3xl"
         animate={{ y: [0, -10, 0], scale: [1, 1.08, 1] }}
@@ -86,14 +88,14 @@ export function TrustMetrics() {
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Why Businesses Trust A&J Leaflet Distribution
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-violet-100 text-lg max-w-2xl mx-auto">
             Decades of reliable service, millions of successful deliveries, and hundreds of satisfied clients.
           </p>
         </motion.div>

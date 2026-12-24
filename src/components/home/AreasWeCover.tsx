@@ -1,3 +1,4 @@
+import { SectionScene } from '@/components/Visuals';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Navigation } from 'lucide-react';
@@ -9,7 +10,8 @@ export function AreasWeCover() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 relative overflow-hidden bg-gradient-to-b from-background to-violet-50/20">
+    <section ref={ref} className="isolate py-20 relative overflow-hidden bg-gradient-to-b from-background to-violet-50/20">
+      <SectionScene name="street-map" />
       <motion.div
         className="absolute top-20 right-[12%] w-36 h-36 rounded-full bg-gradient-to-br from-purple-200/15 to-violet-300/10 blur-3xl"
         animate={{ y: [0, -10, 0] }}
@@ -18,8 +20,8 @@ export function AreasWeCover() {
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6 }}
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
@@ -35,16 +37,16 @@ export function AreasWeCover() {
 
         <motion.div
           className="flex flex-wrap justify-center gap-3 sm:gap-4 max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           {areas.map((area, i) => (
             <motion.div
               key={area}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-violet-100 shadow-soft hover:border-primary/40 hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 0.9 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 0.9 }}
               transition={{ duration: 0.35, delay: 0.25 + i * 0.05 }}
             >
               <MapPin className="w-4 h-4 text-primary" />
@@ -70,8 +72,8 @@ export function AreasWeCover() {
 
         <motion.p
           className="text-center text-sm text-muted-foreground mt-10"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+          initial={{ opacity: 1 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
           Need coverage outside these areas?{' '}

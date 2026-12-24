@@ -1,15 +1,16 @@
 import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+import { HeroScene } from '@/components/Visuals';
 
 interface VioletHeroBackgroundProps {
   showWaves?: boolean;
-  showPins?: boolean;
   compact?: boolean;
+  scene?: 'street-map' | 'leaflet-sheets';
 }
 
-export function VioletHeroBackground({ showWaves = true, showPins = false, compact = false }: VioletHeroBackgroundProps) {
+export function VioletHeroBackground({ showWaves = true, compact = false, scene }: VioletHeroBackgroundProps) {
   return (
     <div className="absolute inset-0 overflow-hidden">
+      <HeroScene name={scene} />
       {/* Base gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/30 to-white/60" />
 
@@ -39,25 +40,6 @@ export function VioletHeroBackground({ showWaves = true, showPins = false, compa
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
         />
       )}
-
-      {/* Floating location pins */}
-      {showPins && [
-        { top: '30%', left: '8%', delay: 0 },
-        { top: '50%', right: '10%', delay: 1 },
-      ].map((pin, i) => (
-        <motion.div
-          key={i}
-          className="absolute text-primary/20"
-          style={{ top: pin.top, left: (pin as any).left, right: (pin as any).right }}
-          animate={{ y: [0, -12, 0], opacity: [0.15, 0.35, 0.15] }}
-          transition={{ duration: 4, delay: pin.delay, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <MapPin className="w-8 h-8" />
-        </motion.div>
-      ))}
-
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
       {/* Wave at bottom */}
       {showWaves && (

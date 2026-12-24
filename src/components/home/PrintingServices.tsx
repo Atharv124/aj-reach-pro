@@ -1,3 +1,4 @@
+import { SectionScene } from '@/components/Visuals';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
@@ -22,13 +23,14 @@ export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-14 sm:py-20 overflow-x-clip bg-gradient-to-br from-violet-50/40 to-purple-50/20">
+    <section ref={ref} className="relative isolate py-14 sm:py-20 overflow-x-clip bg-gradient-to-br from-violet-50/40 to-purple-50/20">
+      <SectionScene name="delivery-route" />
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start max-w-6xl mx-auto [&>*]:min-w-0">
           {/* Content */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            initial={{ opacity: 1, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 1, x: -30 }}
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
@@ -46,8 +48,8 @@ export function PrintingServices() {
                 <motion.li
                   key={feature}
                   className="flex items-center gap-3"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                  initial={{ opacity: 1, x: -20 }}
+                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 1, x: -20 }}
                   transition={{ duration: 0.4, delay: 0.2 + index * 0.05 }}
                 >
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
@@ -74,8 +76,8 @@ export function PrintingServices() {
 
           {/* Image with product tabs */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            initial={{ opacity: 1 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative mx-auto w-full max-w-[min(38rem,68vh)]"
           >

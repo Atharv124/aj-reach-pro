@@ -1,3 +1,4 @@
+import { SectionScene } from '@/components/Visuals';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
@@ -9,6 +10,28 @@ import { designSamples, getUniqueCompanySamples, type SampleSize } from '@/lib/d
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
 import { sampleAspect, samplePreviewWidth, sampleThumbWidth } from '@/lib/sampleAspect';
 
+/** Every size drawn to the same scale, so customers can see how they compare. */
+function SizeGuide({ active, onSelect }: { active: SampleSize; onSelect: (size: SampleSize) => void }) {
+  return (
+    <div className="mt-12 hidden items-end gap-5 lg:flex">
+      {designSamples.map(({ id, dimensions }) => {
+        // A4 Extended has no fixed measurements, so it takes the proportions of the client's own samples.
+        const [width, height] = id === 'A4 Extended' ? [443, 210] : dimensions.match(/\d+/g)!.map(Number);
+        const on = id === active;
+        return (
+          <button key={id} type="button" onClick={() => onSelect(id)} aria-pressed={on} aria-label={`Show ${id} designs`} className="group flex flex-col items-center gap-2">
+            <span
+              style={{ width: width * 0.36, height: height * 0.36 }}
+              className={cn('block rounded-md border-2 transition-colors', on ? 'border-transparent bg-gradient-to-br from-primary to-violet-600 shadow-lg shadow-primary/25' : 'border-violet-200 bg-white group-hover:border-primary/50')}
+            />
+            <span className={cn('whitespace-nowrap text-xs font-semibold', on ? 'text-primary' : 'text-muted-foreground')}>{id}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function DesignServices() {
   const { ref, isInView } = useScrollAnimation();
   const [active, setActive] = useState<SampleSize>('A5');
@@ -16,12 +39,13 @@ export function DesignServices() {
   const aspect = sampleAspect[activeTab.layout];
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-b from-background to-violet-50/30">
+    <section ref={ref} className="relative isolate py-20 bg-gradient-to-b from-background to-violet-50/30">
+      <SectionScene name="leaflet-sheets" />
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6 }}
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
@@ -36,7 +60,7 @@ export function DesignServices() {
           </p>
         </motion.div>
 
-        <div className="sticky top-24 sm:top-28 lg:top-[120px] z-30 flex justify-center bg-background/95 py-2 mb-5">
+        <div className="sticky top-24 sm:top-28 lg:top-[120px] z-30 mx-auto flex w-fit justify-center py-2 mb-5">
           <div className="inline-flex flex-wrap justify-center bg-violet-50 border border-violet-100 rounded-full p-1.5">
             {designSamples.map((tab) => (
               <Button
@@ -60,7 +84,7 @@ export function DesignServices() {
           <AnimatePresence mode="wait">
             <motion.div
               key={`info-${active}`}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
@@ -77,6 +101,7 @@ export function DesignServices() {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
+              <SizeGuide active={active} onSelect={setActive} />
             </motion.div>
           </AnimatePresence>
 

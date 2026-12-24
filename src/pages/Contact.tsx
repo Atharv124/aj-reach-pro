@@ -5,12 +5,14 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, Sparkles, CheckCircle2 } from 'lucide-react';
 import { sendQuoteRequest, QUOTE_EMAIL } from '@/lib/quoteEmail';
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import LogoLoop from '@/components/ui/LogoLoop';
 import { clientLogos as clients } from '@/lib/clientLogos';
+import { SectionScene, visual } from '@/components/Visuals';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 
 const clientLogos = clients.map(({ src, name }) => ({ src, alt: name }));
 
@@ -63,34 +65,10 @@ function ContactHero() {
     <section className="relative pt-36 lg:pt-40 pb-24 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
       <VioletHeroBackground showWaves={false} compact />
 
-      {/* Decorative chevrons - left */}
-      <motion.div
-        className="hidden md:flex absolute top-1/2 left-[8%] -translate-y-1/2 text-primary/30"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-      >
-        <ChevronsRight className="w-12 h-12" />
-        <ChevronsRight className="w-12 h-12 -ml-6" />
-        <ChevronsRight className="w-12 h-12 -ml-6" />
-      </motion.div>
-
-      {/* Decorative chevrons - right */}
-      <motion.div
-        className="hidden md:flex absolute top-1/2 right-[8%] -translate-y-1/2 text-primary/30"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-      >
-        <ChevronsRight className="w-12 h-12" />
-        <ChevronsRight className="w-12 h-12 -ml-6" />
-        <ChevronsRight className="w-12 h-12 -ml-6" />
-      </motion.div>
-
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -163,9 +141,11 @@ function ContactFormSection() {
   };
 
   return (
-    <section ref={ref} id="quote-request" className="py-20 bg-background">
+    <section ref={ref} id="quote-request" className="relative isolate py-20 bg-background">
+      <SectionScene name="delivery-route" />
       <div className="container mx-auto px-4">
-        <motion.div className="max-w-4xl mx-auto" initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }} transition={{ duration: 0.6 }}>
+        <motion.div className="grid gap-10 lg:grid-cols-[1fr_21rem] max-w-6xl mx-auto" initial={{ opacity: 1, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 30 }} transition={{ duration: 0.6 }}>
+          <div>
           <div className="mb-10">
             <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-3"><Sparkles className="w-4 h-4" /> Quick Quote</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Get a Fast Quote</h2>
@@ -217,6 +197,14 @@ function ContactFormSection() {
               )}
             </div>
           </form>
+          </div>
+          <aside className="relative min-h-[28rem] overflow-hidden rounded-3xl shadow-elevated">
+            <img src={visual('crowther-street')} alt="Leaflets out for delivery on Crowther Street" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-x-0 bottom-0 space-y-3 bg-gradient-to-t from-violet-950/90 via-violet-950/60 to-transparent p-6 pt-24">
+              <a href="tel:07473444003" className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-primary transition-colors hover:bg-violet-50"><Phone className="h-5 w-5" />07473 444003</a>
+              <a href="https://wa.me/447429477541" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#1fb855]"><WhatsAppIcon className="h-5 w-5" />WhatsApp Us</a>
+            </div>
+          </aside>
         </motion.div>
       </div>
     </section>
@@ -236,8 +224,8 @@ function ContactInfoCards() {
             return (
               <motion.div
                 key={card.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                initial={{ opacity: 1, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 30 }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
                 <Wrapper

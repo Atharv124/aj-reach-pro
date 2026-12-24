@@ -13,12 +13,12 @@ const printSizes = ['A6', 'A5', 'A4', 'A4 Extended', 'A3'];
 function PrintingHero() {
   return (
     <section className="relative pt-36 lg:pt-40 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
-      <VioletHeroBackground compact />
+      <VioletHeroBackground compact scene="leaflet-sheets" />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >

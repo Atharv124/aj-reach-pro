@@ -10,11 +10,14 @@ import { LeafletDistributionSection } from '@/components/home/LeafletDistributio
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
+import { SectionScene, visual } from '@/components/Visuals';
 
 const features = [
   {
     icon: Home,
     step: '01',
+    image: 'delivery-8',
+    imageAlt: 'Leaflets held up at a front door letterbox',
     title: 'Door-to-Door Delivery',
     description: 'Every leaflet is posted by hand through a letterbox — never left in bundles, on doorsteps or in communal areas.',
     points: ['Hand-delivered to each household', 'Respects "No Junk Mail" signs', 'Solus or shared delivery options'],
@@ -22,6 +25,8 @@ const features = [
   {
     icon: Target,
     step: '02',
+    image: 'map-27',
+    imageAlt: 'Route map showing the streets covered in one round',
     title: 'Area & Postcode Targeting',
     description: 'We plan your rounds around the streets that matter to you, so your budget reaches the right customers.',
     points: ['Choose towns, postcodes or streets', 'Focus around your shop or delivery radius', 'Avoid areas you already cover'],
@@ -29,6 +34,8 @@ const features = [
   {
     icon: Users,
     step: '03',
+    image: 'delivery-9',
+    imageAlt: 'A distributor holding a set of leaflets on a round',
     title: 'Managed Campaigns',
     description: 'One team looks after your campaign from planning to the final letterbox, and keeps you updated throughout.',
     points: ['Dedicated, experienced distributors', 'GPS-tracked on every round', 'Route maps and photos shared after delivery'],
@@ -61,12 +68,12 @@ const benefits = [
 function DistributionHero() {
   return (
     <section className="relative pt-36 lg:pt-40 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
-      <VioletHeroBackground showPins compact />
+      <VioletHeroBackground compact />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -105,12 +112,13 @@ function FeatureBlocks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-background">
+    <section ref={ref} className="relative isolate py-20 bg-background">
+      <SectionScene name="leaflet-sheets" />
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -125,13 +133,17 @@ function FeatureBlocks() {
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
-              className="group relative overflow-hidden rounded-3xl border border-violet-100 bg-gradient-to-b from-card to-violet-50/60 p-8 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              className="group relative overflow-hidden rounded-3xl border border-violet-100 bg-gradient-to-b from-card to-violet-50/60 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
+              initial={{ opacity: 1, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <span className="absolute -top-4 right-4 text-8xl font-black text-primary/10 select-none">{feature.step}</span>
-              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-violet-600 flex items-center justify-center mb-6 shadow-lg shadow-primary/25">
+              <div className="h-60 overflow-hidden">
+                <img src={visual(feature.image)} alt={feature.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div className="relative px-8 pb-8">
+              <span className="absolute right-6 top-4 text-5xl leading-none font-black text-primary/10 select-none">{feature.step}</span>
+              <div className="relative -mt-7 w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-violet-600 flex items-center justify-center mb-5 shadow-lg shadow-primary/25 ring-4 ring-white">
                 <feature.icon className="w-7 h-7 text-primary-foreground" />
               </div>
               <h3 className="relative text-xl font-bold text-foreground mb-3">{feature.title}</h3>
@@ -144,6 +156,7 @@ function FeatureBlocks() {
                   </li>
                 ))}
               </ul>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -156,7 +169,8 @@ function WhyItWorks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-b from-violet-50/50 to-purple-50/30 relative overflow-hidden">
+    <section ref={ref} className="isolate py-20 bg-gradient-to-b from-violet-50/50 to-purple-50/30 relative overflow-hidden">
+      <SectionScene name="leaflet-sheets" />
       {/* Subtle orb */}
       <motion.div
         className="absolute top-10 right-[5%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-200/20 to-violet-300/10 blur-3xl"
@@ -167,8 +181,8 @@ function WhyItWorks() {
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -179,13 +193,17 @@ function WhyItWorks() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid gap-8 lg:grid-cols-[5fr_7fr] max-w-6xl mx-auto">
+        <div className="relative min-h-[22rem] overflow-hidden rounded-3xl shadow-elevated">
+          <img src={visual('delivery-2')} alt="A handful of local business leaflets ready to be posted" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+        <div className="grid sm:grid-cols-2 gap-6">
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.title}
               className="group relative overflow-hidden bg-white rounded-2xl p-7 border border-violet-100 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-primary/40 transition-all duration-300"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
               {/* Gradient accent bar */}
@@ -207,11 +225,12 @@ function WhyItWorks() {
             </motion.div>
           ))}
         </div>
+        </div>
 
         <motion.div
           className="text-center mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <Button size="lg" className="text-lg px-8" asChild>

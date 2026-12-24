@@ -32,8 +32,8 @@ export function CoreServices() {
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -48,8 +48,8 @@ export function CoreServices() {
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 30 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Card className="group h-full border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-300 cursor-pointer overflow-hidden">
