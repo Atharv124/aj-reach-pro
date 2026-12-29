@@ -3,7 +3,6 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useCountUp } from '@/hooks/useCountUp';
 import { Calendar, Layers, Users } from 'lucide-react';
 import BorderGlow from '@/components/ui/BorderGlow';
-import { visual } from '@/components/Visuals';
 
 const metrics = [
   {
@@ -79,7 +78,6 @@ export function TrustMetrics() {
 
   return (
     <section ref={ref} className="py-20 bg-gradient-to-br from-primary via-violet-700 to-violet-900 relative overflow-hidden">
-      <img src={visual('map-29')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-luminosity" />
       <motion.div
         className="absolute top-10 left-[10%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-200/15 to-violet-300/10 blur-3xl"
         animate={{ y: [0, -10, 0], scale: [1, 1.08, 1] }}

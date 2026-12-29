@@ -1,4 +1,3 @@
-import { SectionScene } from '@/components/Visuals';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
@@ -23,8 +22,7 @@ export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="relative isolate py-14 sm:py-20 overflow-x-clip bg-gradient-to-br from-violet-50/40 to-purple-50/20">
-      <SectionScene name="delivery-route" />
+    <section ref={ref} className="py-14 sm:py-20 overflow-x-clip bg-gradient-to-br from-violet-50/40 to-purple-50/20">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start max-w-6xl mx-auto [&>*]:min-w-0">
           {/* Content */}

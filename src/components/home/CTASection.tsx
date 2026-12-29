@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
+import { ArrowRight, Phone, MapPin, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { HeroScene } from '@/components/Visuals';
 
 export function CTASection() {
   const { ref, isInView } = useScrollAnimation();
@@ -15,7 +14,6 @@ export function CTASection() {
     >
       {/* Animated Wave Background — same as Hero */}
       <div className="absolute inset-0 overflow-hidden">
-        <HeroScene />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/30 to-white/60" />
 
         {/* Primary flowing wave */}
@@ -97,6 +95,27 @@ export function CTASection() {
           animate={{ y: [0, -20, 0], scale: [1, 1.2, 1] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
         />
+
+        {/* Floating location pins */}
+        {[
+          { top: '25%', left: '12%', delay: 0 },
+          { top: '55%', left: '6%', delay: 0.5 },
+          { top: '30%', right: '18%', delay: 1 },
+          { top: '60%', right: '12%', delay: 1.5 },
+        ].map((pin, i) => (
+          <motion.div
+            key={i}
+            className="absolute text-primary/25"
+            style={{ top: pin.top, left: (pin as any).left, right: (pin as any).right }}
+            animate={{ y: [0, -15, 0], opacity: [0.2, 0.4, 0.2] }}
+            transition={{ duration: 4, delay: pin.delay, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <MapPin className="w-10 h-10" />
+          </motion.div>
+        ))}
+
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       </div>
 
       {/* Content */}

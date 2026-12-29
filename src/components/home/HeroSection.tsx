@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { HeroScene } from '@/components/Visuals';
 
 export function HeroSection() {
   return (
@@ -10,13 +9,12 @@ export function HeroSection() {
       {/* Animated Wave Background */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Base gradient overlay */}
-        <HeroScene />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/30 to-white/60" />
         
         {/* Primary flowing wave */}
         <motion.div
           className="absolute -bottom-20 left-0 right-0 h-[60%]"
-          initial={{ y: 100, opacity: 1 }}
+          initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
@@ -138,6 +136,35 @@ export function HeroSection() {
             delay: 2,
           }}
         />
+
+        {/* Floating location pins */}
+        {[
+          { top: '25%', left: '12%', delay: 0 },
+          { top: '55%', left: '6%', delay: 0.5 },
+          { top: '30%', right: '18%', delay: 1 },
+          { top: '60%', right: '12%', delay: 1.5 },
+        ].map((pin, i) => (
+          <motion.div
+            key={i}
+            className="absolute text-primary/25"
+            style={{ top: pin.top, left: pin.left, right: pin.right }}
+            animate={{
+              y: [0, -15, 0],
+              opacity: [0.2, 0.4, 0.2],
+            }}
+            transition={{
+              duration: 4,
+              delay: pin.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <MapPin className="w-10 h-10" />
+          </motion.div>
+        ))}
+
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       </div>
 
       {/* Content */}
@@ -146,7 +173,7 @@ export function HeroSection() {
 
           <motion.h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"
-            initial={{ opacity: 1, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
@@ -156,7 +183,7 @@ export function HeroSection() {
 
           <motion.p
             className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
-            initial={{ opacity: 1, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
@@ -166,7 +193,7 @@ export function HeroSection() {
 
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center"
-            initial={{ opacity: 1, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >

@@ -1,4 +1,3 @@
-import { SectionScene } from '@/components/Visuals';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Navigation } from 'lucide-react';
@@ -10,8 +9,7 @@ export function AreasWeCover() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="isolate py-20 relative overflow-hidden bg-gradient-to-b from-background to-violet-50/20">
-      <SectionScene name="street-map" />
+    <section ref={ref} className="py-20 relative overflow-hidden bg-gradient-to-b from-background to-violet-50/20">
       <motion.div
         className="absolute top-20 right-[12%] w-36 h-36 rounded-full bg-gradient-to-br from-purple-200/15 to-violet-300/10 blur-3xl"
         animate={{ y: [0, -10, 0] }}

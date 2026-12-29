@@ -1,4 +1,3 @@
-import { SectionScene } from '@/components/Visuals';
 import { useId, useRef, useState } from 'react';
 import { Route, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -35,8 +34,7 @@ export function GpsTrackedRoutes() {
   };
 
   return (
-    <section className="relative isolate py-16 sm:py-20 bg-secondary/50" aria-labelledby={headingId}>
-      <SectionScene name="street-map" />
+    <section className="py-16 sm:py-20 bg-secondary/50" aria-labelledby={headingId}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">

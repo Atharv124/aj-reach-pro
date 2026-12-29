@@ -19,7 +19,7 @@ export function ClientLogos() {
   );
 
   return (
-    <section ref={ref} className="pt-8 pb-16 bg-background">
+    <section ref={ref} className="py-16 bg-white">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-3"

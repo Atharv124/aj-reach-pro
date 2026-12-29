@@ -1,4 +1,3 @@
-import { SectionScene } from '@/components/Visuals';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -40,8 +39,7 @@ export function InstantQuote() {
   );
 
   return (
-    <section id="instant-quote" className="isolate py-16 sm:py-20 bg-background relative overflow-hidden scroll-mt-24">
-      <SectionScene name="street-map" />
+    <section id="instant-quote" className="py-16 sm:py-20 bg-background relative overflow-hidden scroll-mt-24">
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 1, y: 20 }}

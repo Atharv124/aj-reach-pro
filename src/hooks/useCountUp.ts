@@ -13,11 +13,11 @@ export function useCountUp({
   start = 0,
   enabled = true,
 }: UseCountUpOptions) {
-  const [count, setCount] = useState(start);
+  const [count, setCount] = useState(end); // real number until the count-up starts
 
   useEffect(() => {
     if (!enabled) {
-      setCount(start);
+      setCount(end);
       return;
     }
 
@@ -41,7 +41,16 @@ export function useCountUp({
 
     animationFrame = requestAnimationFrame(animate);
 
-    return () => cancelAnimationFrame(animationFrame);
+    // Browsers pause animation frames in background tabs; always land on the real number.
+    const fallback = window.setTimeout(() => {
+      cancelAnimationFrame(animationFrame);
+      setCount(end);
+    }, duration + 200);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      window.clearTimeout(fallback);
+    };
   }, [end, duration, start, enabled]);
 
   return count;

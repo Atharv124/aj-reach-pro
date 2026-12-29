@@ -4,7 +4,7 @@ import { Paintbrush, Printer, Truck, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import BorderGlow from '@/components/ui/BorderGlow';
-import { SectionScene, visual } from '@/components/Visuals';
+import { visual } from '@/components/Visuals';
 
 interface ServiceButton {
   icon: LucideIcon;
@@ -26,8 +26,7 @@ export function BrandValueStrip() {
 
 
   return (
-    <section ref={ref} className="relative isolate py-16 bg-background">
-      <SectionScene name="delivery-route" />
+    <section ref={ref} className="py-16 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center"

@@ -1,16 +1,15 @@
 import { motion } from 'framer-motion';
-import { HeroScene } from '@/components/Visuals';
+import { MapPin } from 'lucide-react';
 
 interface VioletHeroBackgroundProps {
   showWaves?: boolean;
+  showPins?: boolean;
   compact?: boolean;
-  scene?: 'street-map' | 'leaflet-sheets';
 }
 
-export function VioletHeroBackground({ showWaves = true, compact = false, scene }: VioletHeroBackgroundProps) {
+export function VioletHeroBackground({ showWaves = true, showPins = false, compact = false }: VioletHeroBackgroundProps) {
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <HeroScene name={scene} />
       {/* Base gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/30 to-white/60" />
 
@@ -41,6 +40,25 @@ export function VioletHeroBackground({ showWaves = true, compact = false, scene 
         />
       )}
 
+      {/* Floating location pins */}
+      {showPins && [
+        { top: '30%', left: '8%', delay: 0 },
+        { top: '50%', right: '10%', delay: 1 },
+      ].map((pin, i) => (
+        <motion.div
+          key={i}
+          className="absolute text-primary/20"
+          style={{ top: pin.top, left: (pin as any).left, right: (pin as any).right }}
+          animate={{ y: [0, -12, 0], opacity: [0.15, 0.35, 0.15] }}
+          transition={{ duration: 4, delay: pin.delay, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <MapPin className="w-8 h-8" />
+        </motion.div>
+      ))}
+
+      {/* Subtle grid pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+
       {/* Wave at bottom */}
       {showWaves && (
         <motion.div
@@ -52,8 +70,8 @@ export function VioletHeroBackground({ showWaves = true, compact = false, scene 
           <svg viewBox="0 0 1440 400" className="w-full h-full" preserveAspectRatio="none">
             <defs>
               <linearGradient id="subWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(270, 80%, 75%)" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="hsl(230, 80%, 60%)" stopOpacity="0.3" />
+                <stop offset="0%" stopColor="hsl(270, 80%, 75%)" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="hsl(230, 80%, 60%)" stopOpacity="0.6" />
               </linearGradient>
             </defs>
             <motion.path

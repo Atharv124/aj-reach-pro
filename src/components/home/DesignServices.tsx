@@ -1,4 +1,3 @@
-import { SectionScene } from '@/components/Visuals';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
@@ -39,8 +38,7 @@ export function DesignServices() {
   const aspect = sampleAspect[activeTab.layout];
 
   return (
-    <section ref={ref} className="relative isolate py-20 bg-gradient-to-b from-background to-violet-50/30">
-      <SectionScene name="leaflet-sheets" />
+    <section ref={ref} className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-10"

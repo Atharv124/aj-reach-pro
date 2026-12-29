@@ -5,20 +5,20 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, MapPin, Send, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles, CheckCircle2 } from 'lucide-react';
 import { sendQuoteRequest, QUOTE_EMAIL } from '@/lib/quoteEmail';
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import LogoLoop from '@/components/ui/LogoLoop';
 import { clientLogos as clients } from '@/lib/clientLogos';
-import { SectionScene, visual } from '@/components/Visuals';
+import { visual } from '@/components/Visuals';
 import { WhatsAppIcon } from '@/components/WhatsAppButton';
 
 const clientLogos = clients.map(({ src, name }) => ({ src, alt: name }));
 
 function ContactClientLogos() {
   return (
-    <section className="py-14 bg-background border-b border-violet-100/60 overflow-hidden">
+    <section className="py-14 bg-white border-b border-violet-100/60 overflow-hidden">
       <div className="container mx-auto px-4">
         <h2 className="text-center text-2xl sm:text-3xl font-bold text-foreground mb-8">
           Trusted by Local Businesses
@@ -31,7 +31,7 @@ function ContactClientLogos() {
         logoHeight={96}
         gap={96}
         fadeOut
-        fadeOutColor="hsl(var(--background))"
+        fadeOutColor="#ffffff"
         scaleOnHover
         pauseOnHover
         ariaLabel="Clients we've worked with"
@@ -63,12 +63,36 @@ const contactCards = [
 function ContactHero() {
   return (
     <section className="relative pt-36 lg:pt-40 pb-24 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
-      <VioletHeroBackground showWaves={false} compact />
+      <VioletHeroBackground compact />
+
+      {/* Decorative chevrons - left */}
+      <motion.div
+        className="hidden md:flex absolute top-1/2 left-[8%] -translate-y-1/2 text-primary/30"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+        <ChevronsRight className="w-12 h-12" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+      </motion.div>
+
+      {/* Decorative chevrons - right */}
+      <motion.div
+        className="hidden md:flex absolute top-1/2 right-[8%] -translate-y-1/2 text-primary/30"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+        <ChevronsRight className="w-12 h-12" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+        <ChevronsRight className="w-12 h-12 -ml-6" />
+      </motion.div>
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
-          initial={{ opacity: 1, y: 30 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -141,8 +165,7 @@ function ContactFormSection() {
   };
 
   return (
-    <section ref={ref} id="quote-request" className="relative isolate py-20 bg-background">
-      <SectionScene name="delivery-route" />
+    <section ref={ref} id="quote-request" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <motion.div className="grid gap-10 lg:grid-cols-[1fr_21rem] max-w-6xl mx-auto" initial={{ opacity: 1, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 30 }} transition={{ duration: 0.6 }}>
           <div>
