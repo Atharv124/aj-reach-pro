@@ -2,14 +2,14 @@ import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MessageSquare, ClipboardList, Palette, Truck, ArrowRight } from 'lucide-react';
 import BorderGlow from '@/components/ui/BorderGlow';
-import { visual } from '@/components/Visuals';
+import { SectionScene, visual } from '@/components/Visuals';
 
 const steps = [
   {
     icon: MessageSquare,
     number: '01',
-    image: '/deliveries/new-tong-field.webp',
-    imageAlt: 'Client leaflets ready to go out on New Tong Field',
+    image: undefined,
+    imageAlt: '',
     title: 'Tell Us Your Goal',
     description: 'Share your objectives and target audience with our team.',
     gradient: 'from-violet-500 to-purple-600',
@@ -18,7 +18,7 @@ const steps = [
   {
     icon: ClipboardList,
     number: '02',
-    image: visual('map-11'),
+    image: 'map-11',
     imageAlt: 'Planned leaflet delivery route on a map',
     title: 'Plan Your Campaign',
     description: 'We design a tailored distribution strategy for your needs.',
@@ -28,7 +28,7 @@ const steps = [
   {
     icon: Palette,
     number: '03',
-    image: visual('cube'),
+    image: 'cube',
     imageAlt: 'A3 folded menu designed and printed for Cube Desserts',
     title: 'Design & Print',
     description: 'Professional design and high-quality printing handled for you.',
@@ -38,7 +38,7 @@ const steps = [
   {
     icon: Truck,
     number: '04',
-    image: visual('delivery-5'),
+    image: 'delivery-5',
     imageAlt: 'Leaflets being delivered on a residential street',
     title: 'Door-to-Door Distribution',
     description: 'Your leaflets delivered to the right doors at the right time.',
@@ -47,11 +47,26 @@ const steps = [
   },
 ];
 
+/** Step 1 has no photo of its own, so it shows the choices a customer sends us. */
+function BriefPreview() {
+  return (
+    <div aria-hidden="true" className="flex h-full flex-col justify-start gap-1.5 bg-gradient-to-br from-violet-500 to-primary px-6 pt-4">
+      {[['Size', 'A5'], ['Quantity', '10,000'], ['Area', 'Preston']].map(([k, v]) => (
+        <div key={k} className="flex items-center justify-between rounded-lg bg-white/95 px-3 py-2 text-xs shadow">
+          <span className="text-muted-foreground">{k}</span>
+          <span className="font-bold text-foreground">{v}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function HowItWorks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section id="how-it-works" ref={ref} className="py-24 relative overflow-hidden">
+    <section id="how-it-works" ref={ref} className="isolate py-24 relative overflow-hidden">
+      <SectionScene name="delivery-route" />
       {/* Ambient background orbs */}
       <motion.div
         className="absolute top-10 left-[5%] w-72 h-72 rounded-full bg-gradient-to-br from-violet-300/20 to-purple-300/10 blur-3xl"
@@ -119,7 +134,11 @@ export function HowItWorks() {
                       <div className={`absolute -top-12 -right-12 w-40 h-40 rounded-full ${step.glow} blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
 
                       <div className="h-44 overflow-hidden">
-                        <img src={step.image} alt={step.imageAlt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${step.number === '01' ? 'object-[center_75%]' : step.number === '03' ? 'object-right' : ''}`} />
+                        {step.image ? (
+                          <img src={visual(step.image)} alt={step.imageAlt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${step.number === '03' ? 'object-right' : ''}`} />
+                        ) : (
+                          <BriefPreview />
+                        )}
                       </div>
                       <div className="relative px-6 pb-6">
 

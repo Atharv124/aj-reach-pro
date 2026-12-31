@@ -10,7 +10,7 @@ import { LeafletDistributionSection } from '@/components/home/LeafletDistributio
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { AreasWeCover } from '@/components/home/AreasWeCover';
 import { GpsTrackedRoutes } from '@/components/distribution/GpsTrackedRoutes';
-import { visual } from '@/components/Visuals';
+import { SectionScene, visual } from '@/components/Visuals';
 
 const features = [
   {
@@ -36,6 +36,7 @@ const features = [
     step: '03',
     image: 'delivery-9',
     imageAlt: 'A distributor holding a set of leaflets on a round',
+    imageClass: 'object-[center_28%]',
     title: 'Managed Campaigns',
     description: 'One team looks after your campaign from planning to the final letterbox, and keeps you updated throughout.',
     points: ['Dedicated, experienced distributors', 'GPS-tracked on every round', 'Route maps and photos shared after delivery'],
@@ -68,12 +69,12 @@ const benefits = [
 function DistributionHero() {
   return (
     <section className="relative pt-36 lg:pt-40 pb-20 bg-gradient-to-br from-violet-50 via-purple-50/80 to-blue-50 overflow-hidden">
-      <VioletHeroBackground showPins compact />
+      <VioletHeroBackground compact scene="street-map" />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -112,7 +113,8 @@ function FeatureBlocks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-white">
+    <section ref={ref} className="relative isolate py-20 bg-background">
+      <SectionScene name="leaflet-sheets" />
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-16"
@@ -138,7 +140,7 @@ function FeatureBlocks() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <div className="h-60 overflow-hidden">
-                <img src={visual(feature.image)} alt={feature.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src={visual(feature.image)} alt={feature.imageAlt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${feature.imageClass ?? ''}`} />
               </div>
               <div className="relative px-8 pb-8">
               <span className="absolute right-6 top-4 text-5xl leading-none font-black text-primary/10 select-none">{feature.step}</span>
@@ -168,7 +170,8 @@ function WhyItWorks() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-white relative overflow-hidden">
+    <section ref={ref} className="isolate py-20 bg-gradient-to-b from-violet-50/50 to-purple-50/30 relative overflow-hidden">
+      <SectionScene name="leaflet-sheets" />
       {/* Subtle orb */}
       <motion.div
         className="absolute top-10 right-[5%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-200/20 to-violet-300/10 blur-3xl"

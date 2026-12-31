@@ -5,6 +5,7 @@ import { Check, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SampleSlideshow } from '@/components/ui/SampleSlideshow';
 import { posterSamples } from '@/lib/designSamples';
+import { visual } from '@/components/Visuals';
 
 const features = [
   'Full-colour printing on 90gsm, 130gsm, 170gsm & 250gsm paper',
@@ -22,8 +23,11 @@ export function PrintingServices() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-14 sm:py-20 overflow-x-clip bg-gradient-to-br from-violet-50/40 to-purple-50/20">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="relative py-14 sm:py-20 overflow-hidden bg-violet-900">
+      {/* The client's own printed menus and leaflets */}
+      <img src={visual('print-wall')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-violet-800/90 to-violet-950/80" />
+      <div className="container relative mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start max-w-6xl mx-auto [&>*]:min-w-0">
           {/* Content */}
           <motion.div
@@ -31,13 +35,13 @@ export function PrintingServices() {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 1, x: -30 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-2 rounded-full bg-white/15 text-white text-sm font-medium mb-4">
               Premium Quality
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
               High-Quality Printing Services
             </h2>
-            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+            <p className="text-white/90 text-lg mb-8 leading-relaxed">
               Crisp, full-colour printing on various paper weights — 90gsm, 130gsm, 170gsm and 250gsm. Choose your size, finish and folding options, with quality-checked print runs.
             </p>
 
@@ -50,10 +54,10 @@ export function PrintingServices() {
                   animate={isInView ? { opacity: 1, x: 0 } : { opacity: 1, x: -20 }}
                   transition={{ duration: 0.4, delay: 0.2 + index * 0.05 }}
                 >
-                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-4 h-4 text-primary" />
+                  <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-white" />
                   </div>
-                  <span className="text-foreground font-medium">{feature}</span>
+                  <span className="text-white font-medium">{feature}</span>
                 </motion.li>
               ))}
             </ul>
@@ -64,7 +68,7 @@ export function PrintingServices() {
                 whileTap={{ scale: 0.98 }}
                 className="inline-block"
               >
-                <Button size="lg" className="text-lg px-8 shadow-elevated">
+                <Button size="lg" variant="secondary" className="text-lg px-8 bg-white text-primary shadow-elevated hover:bg-white/90">
                   Get a Printing Quote
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>

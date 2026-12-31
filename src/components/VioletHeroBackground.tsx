@@ -1,15 +1,19 @@
 import { motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
+import { HeroScene } from '@/components/Visuals';
 
 interface VioletHeroBackgroundProps {
   showWaves?: boolean;
   showPins?: boolean;
   compact?: boolean;
+  /** Illustrated backdrop; replaces the plain grid. */
+  scene?: 'street-map' | 'leaflet-sheets';
 }
 
-export function VioletHeroBackground({ showWaves = true, showPins = false, compact = false }: VioletHeroBackgroundProps) {
+export function VioletHeroBackground({ showWaves = true, showPins = false, compact = false, scene }: VioletHeroBackgroundProps) {
   return (
     <div className="absolute inset-0 overflow-hidden">
+      {scene && <HeroScene name={scene} />}
       {/* Base gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/30 to-white/60" />
 
@@ -57,7 +61,7 @@ export function VioletHeroBackground({ showWaves = true, showPins = false, compa
       ))}
 
       {/* Subtle grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+      {!scene && <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />}
 
       {/* Wave at bottom */}
       {showWaves && (

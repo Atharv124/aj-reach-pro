@@ -3,7 +3,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
 import { MapPin, Target, Users, ClipboardCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PhoneMap } from '@/components/Visuals';
+import { PhoneMap, visual } from '@/components/Visuals';
 
 const benefits = [
   {
@@ -32,8 +32,9 @@ export function LeafletDistributionSection() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-primary via-violet-700 to-violet-900">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="relative overflow-hidden py-20 bg-gradient-to-br from-primary via-violet-700 to-violet-900">
+      <img src={visual('map-29')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-luminosity" />
+      <div className="container relative mx-auto px-4">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 1, y: 20 }}
@@ -56,7 +57,7 @@ export function LeafletDistributionSection() {
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.title}
-              className="group relative h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-colors hover:border-primary/30"
+              className="group relative h-full rounded-2xl bg-white p-6 shadow-xl shadow-violet-950/20"
               initial={{ opacity: 1, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 30 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}

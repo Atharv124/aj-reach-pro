@@ -27,7 +27,7 @@ export function AboutSection() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="py-20 bg-white relative overflow-hidden">
+    <section ref={ref} className="isolate py-20 bg-gradient-to-b from-violet-50/30 to-purple-50/20 relative overflow-hidden">
       <motion.div
         className="absolute bottom-20 right-[8%] w-40 h-40 rounded-full bg-gradient-to-br from-violet-200/15 to-purple-300/10 blur-3xl"
         animate={{ y: [0, 12, 0] }}

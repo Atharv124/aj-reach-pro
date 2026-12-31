@@ -4,7 +4,7 @@ import { Paintbrush, Printer, Truck, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import BorderGlow from '@/components/ui/BorderGlow';
-import { visual } from '@/components/Visuals';
+import { SectionScene, visual } from '@/components/Visuals';
 
 interface ServiceButton {
   icon: LucideIcon;
@@ -17,8 +17,8 @@ interface ServiceButton {
 
 const SERVICES: ServiceButton[] = [
   { icon: Paintbrush, label: 'Design', description: 'Eye-catching artwork tailored to your brand', href: '/printing', image: 'simple-star', imageAlt: 'Folded menu artwork designed for Simple Star' },
-  { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', href: '/printing', image: 'burgers', imageAlt: 'Full-colour printed burger poster for Grovebite' },
-  { icon: Truck, label: 'Deliver', description: 'GPS-Tracked Leaflet Distribution', href: '/distribution', image: 'clayton-close', imageAlt: 'Leaflets out for delivery on Clayton Close' },
+  { icon: Printer, label: 'Print', description: 'Full-colour printing on quality paper stocks', href: '/printing', image: 'printed-leaflets', imageAlt: 'A handful of freshly printed full-colour leaflets' },
+  { icon: Truck, label: 'Deliver', description: 'GPS-Tracked Door-to-Door Leaflet Distribution', href: '/distribution', image: 'clayton-close', imageAlt: 'Leaflets out for delivery on Clayton Close' },
 ];
 
 export function BrandValueStrip() {
@@ -26,7 +26,8 @@ export function BrandValueStrip() {
 
 
   return (
-    <section ref={ref} className="py-16 bg-background">
+    <section ref={ref} className="relative isolate py-16 bg-background">
+      <SectionScene name="delivery-route" />
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center"
