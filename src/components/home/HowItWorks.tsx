@@ -29,6 +29,7 @@ const steps = [
     icon: Palette,
     number: '03',
     image: 'cube',
+    imageClass: 'object-right',
     imageAlt: 'A3 folded menu designed and printed for Cube Desserts',
     title: 'Design & Print',
     description: 'Professional design and high-quality printing handled for you.',
@@ -39,6 +40,7 @@ const steps = [
     icon: Truck,
     number: '04',
     image: 'delivery-5',
+    imageClass: 'object-[center_12%]',
     imageAlt: 'Leaflets being delivered on a residential street',
     title: 'Door-to-Door Distribution',
     description: 'Your leaflets delivered to the right doors at the right time.',
@@ -135,7 +137,7 @@ export function HowItWorks() {
 
                       <div className="h-44 overflow-hidden">
                         {step.image ? (
-                          <img src={visual(step.image)} alt={step.imageAlt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${step.number === '03' ? 'object-right' : ''}`} />
+                          <img src={visual(step.image)} alt={step.imageAlt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${step.imageClass ?? ''}`} />
                         ) : (
                           <BriefPreview />
                         )}

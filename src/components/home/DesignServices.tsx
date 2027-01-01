@@ -13,14 +13,15 @@ import { sampleAspect, samplePreviewWidth, sampleThumbWidth } from '@/lib/sample
 function SizeGuide({ active, onSelect }: { active: SampleSize; onSelect: (size: SampleSize) => void }) {
   return (
     <div className="mt-12 hidden items-end gap-5 lg:flex">
-      {designSamples.map(({ id, dimensions }) => {
+      {designSamples.map(({ id, dimensions, layout }) => {
         // A4 Extended has no fixed measurements, so it takes the proportions of the client's own samples.
-        const [width, height] = id === 'A4 Extended' ? [443, 210] : dimensions.match(/\d+/g)!.map(Number);
+        const [short, long] = id === 'A4 Extended' ? [210, 443] : dimensions.match(/\d+/g)!.map(Number);
+        const [width, height] = layout === 'portrait' ? [short, long] : [long, short];
         const on = id === active;
         return (
           <button key={id} type="button" onClick={() => onSelect(id)} aria-pressed={on} aria-label={`Show ${id} designs`} className="group flex flex-col items-center gap-2">
             <span
-              style={{ width: width * 0.36, height: height * 0.36 }}
+              style={{ width: width * 0.3, height: height * 0.3 }}
               className={cn('block rounded-md border-2 transition-colors', on ? 'border-transparent bg-gradient-to-br from-primary to-violet-600 shadow-lg shadow-primary/25' : 'border-violet-200 bg-white group-hover:border-primary/50')}
             />
             <span className={cn('whitespace-nowrap text-xs font-semibold', on ? 'text-primary' : 'text-muted-foreground')}>{id}</span>
