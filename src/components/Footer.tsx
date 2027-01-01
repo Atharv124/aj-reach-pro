@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Phone, Mail, Facebook, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ajLogo from '@/assets/aj-logo.webp';
 
@@ -55,13 +55,6 @@ export function Footer() {
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full border border-border text-muted-foreground flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -123,10 +116,7 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="bg-foreground">
-        <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-center sm:text-left">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-background/70">
-            <a href="/distribution" className="hover:text-background transition-colors">What We Do</a>
-          </div>
+        <div className="container mx-auto px-4 py-5 text-center">
           <p className="text-background/60 text-xs sm:text-sm">
             © {currentYear} A&amp;J Leaflet Distribution. All rights reserved.
           </p>

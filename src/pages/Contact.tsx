@@ -18,24 +18,29 @@ const clientLogos = clients.map(({ src, name }) => ({ src, alt: name }));
 
 function ContactClientLogos() {
   return (
-    <section className="py-14 bg-white border-b border-violet-100/60 overflow-hidden">
-      <div className="container mx-auto px-4">
-        <h2 className="text-center text-2xl sm:text-3xl font-bold text-foreground mb-8">
+    <section className="relative py-16 sm:py-20 bg-violet-900 overflow-hidden">
+      {/* The client's own printed menus and leaflets, as on the Printing page */}
+      <img src={visual('print-wall')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-violet-800/90 to-violet-950/80" />
+      <div className="container relative mx-auto px-4">
+        <h2 className="text-center text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-8 sm:mb-10">
           Trusted by Local Businesses
         </h2>
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-white py-8 shadow-elevated">
+          <LogoLoop
+            logos={clientLogos}
+            speed={60}
+            direction="left"
+            logoHeight={96}
+            gap={96}
+            fadeOut
+            fadeOutColor="#ffffff"
+            scaleOnHover
+            pauseOnHover
+            ariaLabel="Clients we've worked with"
+          />
+        </div>
       </div>
-      <LogoLoop
-        logos={clientLogos}
-        speed={60}
-        direction="left"
-        logoHeight={96}
-        gap={96}
-        fadeOut
-        fadeOutColor="#ffffff"
-        scaleOnHover
-        pauseOnHover
-        ariaLabel="Clients we've worked with"
-      />
     </section>
   );
 }
@@ -238,11 +243,10 @@ function ContactInfoCards() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="pb-20 bg-background">
+    <section ref={ref} className="py-16 sm:py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {contactCards.map((card, i) => {
-            const isHighlight = i === 2;
             const Wrapper = card.action ? 'a' : 'div';
             return (
               <motion.div
@@ -253,15 +257,9 @@ function ContactInfoCards() {
               >
                 <Wrapper
                   {...(card.action ? { href: card.action } : {})}
-                  className={`flex gap-4 items-start rounded-2xl p-6 h-full transition-all hover:-translate-y-1 hover:shadow-lg ${
-                    isHighlight
-                      ? 'bg-card border-2 border-primary/20 shadow-soft'
-                      : 'bg-violet-50 border border-violet-100'
-                  }`}
+                  className="flex gap-4 items-start rounded-2xl border border-violet-100 bg-white shadow-soft p-6 h-full transition-all hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 ${
-                    isHighlight ? 'bg-gradient-to-br from-primary to-violet-600 text-white' : 'bg-white text-primary shadow-soft'
-                  }`}>
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-primary to-violet-600 text-white">
                     <card.icon className="w-6 h-6" />
                   </div>
                   <div className="min-w-0">
