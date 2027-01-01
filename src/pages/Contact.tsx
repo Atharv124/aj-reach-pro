@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Phone, Mail, MapPin, Send, ChevronsRight, Sparkles, CheckCircle2 } from 'lucide-react';
-import { sendQuoteRequest, QUOTE_EMAIL } from '@/lib/quoteEmail';
+import { quoteLinks, sendQuoteRequest, type QuoteRequest } from '@/lib/quoteEmail';
 import { useState } from 'react';
 import { VioletHeroBackground } from '@/components/VioletHeroBackground';
 import LogoLoop from '@/components/ui/LogoLoop';
@@ -140,6 +140,8 @@ function ContactFormSection() {
   const { ref, isInView } = useScrollAnimation();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [services, setServices] = useState<string[]>([]);
+  const [unsent, setUnsent] = useState<QuoteRequest | null>(null);
+  const links = unsent && quoteLinks(unsent);
 
   const toggleService = (s: string) =>
     setServices((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
@@ -149,22 +151,25 @@ function ContactFormSection() {
     const form = e.currentTarget;
     const fd = new FormData(form);
     if (fd.get('_honey')) return; // spam bot filled the hidden field
+    const request: QuoteRequest = {
+      name: String(fd.get('name') ?? ''),
+      business: String(fd.get('business') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      phone: String(fd.get('phone') ?? ''),
+      services,
+      quantity: String(fd.get('quantity') ?? ''),
+      area: String(fd.get('area') ?? ''),
+      message: String(fd.get('message') ?? ''),
+    };
     setStatus('sending');
+    setUnsent(null);
     try {
-      await sendQuoteRequest({
-        name: String(fd.get('name') ?? ''),
-        business: String(fd.get('business') ?? ''),
-        email: String(fd.get('email') ?? ''),
-        phone: String(fd.get('phone') ?? ''),
-        services,
-        quantity: String(fd.get('quantity') ?? ''),
-        area: String(fd.get('area') ?? ''),
-        message: String(fd.get('message') ?? ''),
-      });
+      await sendQuoteRequest(request);
       form.reset();
       setServices([]);
       setStatus('sent');
     } catch {
+      setUnsent(request);
       setStatus('error');
     }
   };
@@ -220,10 +225,17 @@ function ContactFormSection() {
               {status === 'sent' && (
                 <p role="status" className="flex items-center gap-2 text-sm font-medium text-green-700"><CheckCircle2 className="w-5 h-5" />Thanks! Your quote request has been sent — we'll be in touch shortly.</p>
               )}
-              {status === 'error' && (
-                <p role="alert" className="text-sm font-medium text-destructive">Sorry, that didn't send. Please try again, or email us at <a className="underline" href={`mailto:${QUOTE_EMAIL}`}>{QUOTE_EMAIL}</a>.</p>
-              )}
             </div>
+            {status === 'error' && links && (
+              <div role="alert" className="rounded-2xl border border-violet-200 bg-white p-5 shadow-soft">
+                <p className="font-semibold text-foreground">One more step to send your request</p>
+                <p className="mt-1 text-sm text-muted-foreground">Your details are ready. Choose WhatsApp or Email, then press send.</p>
+                <div className="mt-4 flex flex-col sm:flex-row gap-3">
+                  <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1fb855]"><WhatsAppIcon className="h-5 w-5" />Send on WhatsApp</a>
+                  <a href={links.email} className="flex items-center justify-center gap-2 rounded-xl border-2 border-primary px-5 py-3 font-semibold text-primary transition-colors hover:bg-violet-50"><Mail className="h-5 w-5" />Send by Email</a>
+                </div>
+              </div>
+            )}
           </form>
           </div>
           <aside className="relative min-h-[28rem] overflow-hidden rounded-3xl shadow-elevated">

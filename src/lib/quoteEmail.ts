@@ -1,7 +1,10 @@
-// Quote requests are emailed to the business through FormSubmit (https://formsubmit.co), since the site has no server.
-// The first submission makes FormSubmit send a one-time activation email to this inbox; requests arrive after it is confirmed.
+// Quote requests are emailed to the business through Web3Forms (https://web3forms.com), since the site has no server.
+// The access key only lets a form email this inbox, so Web3Forms documents it as safe to publish.
+// If sending fails, the form offers the same details as a ready-written WhatsApp message or email.
 export const QUOTE_EMAIL = 'info@ajdistribution.co.uk';
-const ENDPOINT = `https://formsubmit.co/ajax/${QUOTE_EMAIL}`;
+const WHATSAPP_NUMBER = '447429477541';
+const ACCESS_KEY: string = '135bac88-ca52-4321-9de0-3c850577ebb4';
+const ENDPOINT = 'https://api.web3forms.com/submit';
 
 export interface QuoteRequest {
   name: string;
@@ -14,26 +17,43 @@ export interface QuoteRequest {
   message: string;
 }
 
-export async function sendQuoteRequest(q: QuoteRequest): Promise<void> {
+const subjectFor = (q: QuoteRequest) => `New quote request — ${q.business || q.name}`;
+
+const detailsFor = (q: QuoteRequest): Record<string, string> => ({
+  Name: q.name,
+  'Business Name': q.business || 'Not provided',
+  Email: q.email,
+  'Contact Number': q.phone,
+  'Services Required': q.services.join(', ') || 'Not specified',
+  Quantity: q.quantity || 'Not specified',
+  'Delivery Areas / Postcodes': q.area || 'Not specified',
+  'Campaign Details': q.message,
+});
+
+/** Links that open WhatsApp or the visitor's email app with the whole request already written. */
+export function quoteLinks(q: QuoteRequest): { whatsapp: string; email: string } {
+  const text = Object.entries(detailsFor(q)).map(([label, value]) => `${label}: ${value}`).join('\n');
+  return {
+    whatsapp: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Quote request\n\n${text}`)}`,
+    email: `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subjectFor(q))}&body=${encodeURIComponent(text)}`,
+  };
+}
+
+export async function sendQuoteRequest(q: QuoteRequest, accessKey = ACCESS_KEY): Promise<void> {
+  if (!accessKey) throw new Error('No Web3Forms access key set');
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
-      _subject: `New quote request — ${q.business || q.name}`,
-      _template: 'table',
-      _replyto: q.email,
-      Name: q.name,
-      'Business Name': q.business || 'Not provided',
-      Email: q.email,
-      'Contact Number': q.phone,
-      'Services Required': q.services.join(', ') || 'Not specified',
-      Quantity: q.quantity || 'Not specified',
-      'Delivery Areas / Postcodes': q.area || 'Not specified',
-      'Campaign Details': q.message,
+      access_key: accessKey,
+      subject: subjectFor(q),
+      from_name: 'A&J website',
+      replyto: q.email,
+      ...detailsFor(q),
     }),
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok || String(body.success) === 'false') {
-    throw new Error(body.message || `Request failed (${res.status})`);
+  if (!res.ok || body.success !== true) {
+    throw new Error(body.body?.message || body.message || `Request failed (${res.status})`);
   }
 }
